@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { pickSuggestions, SUGGESTIONS } from './suggestions.ts';
+import {
+  PICTURE_SUGGESTIONS,
+  pickSuggestionIndexes,
+  pickSuggestions,
+  SUGGESTIONS,
+  visibleSuggestions,
+} from './suggestions.ts';
 
 describe('pickSuggestions', () => {
   it('picks three different suggestions from the pool', () => {
@@ -19,5 +25,26 @@ describe('pickSuggestions', () => {
   it('has the same number of ideas in both languages', () => {
     expect(SUGGESTIONS.en.length).toBe(SUGGESTIONS.de.length);
     expect(SUGGESTIONS.en.length).toBeGreaterThanOrEqual(20);
+  });
+
+  it('marks the picture ideas in every language', () => {
+    for (const lang of ['en', 'de', 'fr', 'it'] as const) {
+      expect(SUGGESTIONS[lang].length).toBe(SUGGESTIONS.en.length);
+      for (const i of PICTURE_SUGGESTIONS) {
+        expect(SUGGESTIONS[lang][i]).toMatch(
+          /draw|photo|mal|foto|dessine|photo|disegna|acquerell/i,
+        );
+      }
+    }
+  });
+
+  it('leaves picture ideas out when the hub has no pictures', () => {
+    for (let n = 0; n < 50; n++) {
+      const order = pickSuggestionIndexes(SUGGESTIONS.en.length);
+      const without = visibleSuggestions(order, false);
+      expect(without).toHaveLength(3);
+      for (const i of without) expect(PICTURE_SUGGESTIONS.has(i)).toBe(false);
+      expect(visibleSuggestions(order, true)).toEqual(order.slice(0, 3));
+    }
   });
 });

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { prettyModelName } from '@hemmia/relay-protocol/names';
 import type { ModelUpdateItem } from '@hemmia/shared';
 import { ApiError } from '../api/client.ts';
 import { type TFunction, useI18n } from '../i18n/index.tsx';
@@ -66,8 +67,8 @@ function UpdateCard({
     <li className="py-3">
       <p className="font-semibold">
         {update.kind === 'version'
-          ? t('updates.version', { to: update.label[language], from: update.from })
-          : t('updates.weights', { model: update.from })}
+          ? t('updates.version', { to: update.label[language], from: prettyModelName(update.from) })
+          : t('updates.weights', { model: prettyModelName(update.from) })}
       </p>
       {!update.installed && (
         <p className="text-sm text-muted">
@@ -139,12 +140,15 @@ function SwitchedCard({ done }: { done: Switched }) {
   return (
     <li className="py-3">
       <p role="status" className="text-sm text-ok">
-        {t('updates.done', { model: done.to })}
+        {t('updates.done', { model: prettyModelName(done.to) })}
       </p>
       {done.kind === 'version' && old && !kept && !remove.isSuccess && (
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <span className="text-sm">
-            {t('updates.deleteOld', { model: done.from, size: String(old.sizeGiB) })}
+            {t('updates.deleteOld', {
+              model: prettyModelName(done.from),
+              size: String(old.sizeGiB),
+            })}
           </span>
           <Button
             variant="secondary"
@@ -167,7 +171,7 @@ function SwitchedCard({ done }: { done: Switched }) {
       )}
       {remove.isSuccess && (
         <p role="status" className="mt-1 text-sm text-muted">
-          {t('updates.deleted', { model: done.from })}
+          {t('updates.deleted', { model: prettyModelName(done.from) })}
         </p>
       )}
       {remove.error && (

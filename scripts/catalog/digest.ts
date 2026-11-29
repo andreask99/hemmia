@@ -85,10 +85,15 @@ function successor(
 ): CatalogModel | null {
   const p = parseModelName(withTag(model));
   if (!p.version.length) return null;
+  // A clearly smaller newer version is a step down while the model in use fits.
+  const current = catalog.find((e) => withTag(e.ollamaModel) === withTag(model));
+  const currentFits = !current || current.minTotalMemoryGiB <= memory;
   const newer = catalog.filter((e) => {
     if (e.minTotalMemoryGiB > memory) return false;
     const q = parseModelName(e.ollamaModel);
-    return q.family === p.family && compareModelVersions(q.version, p.version) > 0;
+    const stepDown =
+      currentFits && p.paramsB !== null && q.paramsB !== null && q.paramsB < p.paramsB * 0.75;
+    return q.family === p.family && compareModelVersions(q.version, p.version) > 0 && !stepDown;
   });
   const named = catalog.filter(
     (e) => e.minTotalMemoryGiB <= memory && e.supersedes.some((s) => withTag(s) === withTag(model)),

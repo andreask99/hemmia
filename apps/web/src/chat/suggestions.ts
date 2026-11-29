@@ -115,6 +115,21 @@ export const SUGGESTIONS: Record<Language, readonly string[]> = {
  * `count` different positions in the pool, in random order. Positions rather than texts,
  * so a language switch shows the same ideas translated (both pools are parallel).
  */
+/**
+ * Ideas that need pictures (draw, turn a photo into a painting): left out when this hub can't
+ * make pictures (8 GB Macs, VM test 2026-11-29). Same positions in every language.
+ */
+export const PICTURE_SUGGESTIONS: ReadonlySet<number> = new Set([2, 8, 19]);
+
+/** `count` ideas from a shuffled order of all of them, without picture ideas when `pictures` is off. */
+export function visibleSuggestions(
+  order: readonly number[],
+  pictures: boolean,
+  count = 3,
+): number[] {
+  return order.filter((i) => pictures || !PICTURE_SUGGESTIONS.has(i)).slice(0, count);
+}
+
 export function pickSuggestionIndexes(count = 3, random: () => number = Math.random): number[] {
   const pool = SUGGESTIONS.en.map((_, i) => i);
   // Partial Fisher–Yates shuffle: the first `count` entries are a uniform random pick.

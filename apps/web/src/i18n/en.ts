@@ -204,6 +204,7 @@ export const en = {
   'attach.sheets': '{pages} sheets',
   'chat.greeting': 'What can I help with?',
   'chat.hint': 'Ask anything, send a photo or a PDF, or ask for a picture.',
+  'chat.hintNoPictures': 'Ask anything, or send a photo or a PDF.',
   'image.created': 'Created with {model}',
   'image.edited': 'Edited from your photo',
   'admin.installed': 'Installed in Ollama, not offered yet',
@@ -560,6 +561,7 @@ export const en = {
   'search.turnOn': 'Turn on web search',
   'search.installing': 'Installing web search… This takes a minute or two.',
   'search.starting': 'Web search is starting…',
+  'search.ready': 'Web search is on. Who may use it: Settings → Models.',
   'search.failedDownload': 'The download failed. Check the internet connection and try again.',
   'search.failedCheck':
     'A downloaded file didn’t pass Hemmia’s safety check, so nothing was installed. Try again later.',

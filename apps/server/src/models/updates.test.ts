@@ -42,6 +42,18 @@ describe('successorOf', () => {
     expect(successorOf('gpt-oss:20b', CATALOG, 32)).toBeNull();
   });
 
+  it('never offers a clearly smaller model while the one in use fits', () => {
+    // VM test 2026-11-29: the recommended Qwen 3 4B on 8 GB, "replaced" by Qwen 3.5 2B.
+    const cat = [entry('qwen3.5:2b', { minTotalMemoryGiB: 8 }), entry('qwen3.5:9b')];
+    expect(successorOf('qwen3:4b-instruct', cat, 8)).toBeNull();
+    // Same size or bigger is still an update; a bit smaller (27b → 26b) too.
+    expect(successorOf('qwen3:2b', cat, 8)?.ollamaModel).toBe('qwen3.5:2b');
+    expect(successorOf('qwen3:4b', cat, 32)?.ollamaModel).toBe('qwen3.5:9b');
+    expect(successorOf('gemma3:27b', CATALOG, 32)?.ollamaModel).toBe('gemma4:26b');
+    // A model in the catalogue that doesn't fit this computer may step down (see above).
+    expect(successorOf('qwen3.8:27b', CATALOG, 16)?.ollamaModel).toBe('qwen3.9:4b');
+  });
+
   it('takes the biggest that fits when the installed size is unknown', () => {
     expect(successorOf('qwen3.8', CATALOG, 256)?.ollamaModel).toBe('qwen3.9:122b');
   });

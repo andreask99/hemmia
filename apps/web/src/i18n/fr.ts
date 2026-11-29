@@ -205,6 +205,7 @@ export const fr: Messages = {
   'attach.sheets': '{pages} feuilles',
   'chat.greeting': 'Comment puis-je t’aider ?',
   'chat.hint': 'Pose n’importe quelle question, envoie une photo ou un PDF, ou demande une image.',
+  'chat.hintNoPictures': 'Pose n’importe quelle question ou envoie une photo ou un PDF.',
   'image.created': 'Créé avec {model}',
   'image.edited': 'Modifié à partir de ta photo',
   'admin.installed': 'Installé dans Ollama, pas encore proposé',
@@ -571,6 +572,7 @@ export const fr: Messages = {
   'search.turnOn': 'Activer la recherche web',
   'search.installing': 'Installation de la recherche web… Cela prend une minute ou deux.',
   'search.starting': 'La recherche web démarre…',
+  'search.ready': 'La recherche web est activée. Qui peut l’utiliser : Réglages → Modèles.',
   'search.failedDownload': 'Le téléchargement a échoué. Vérifie la connexion internet et réessaie.',
   'search.failedCheck':
     'Un fichier téléchargé n’a pas passé le contrôle de sécurité de Hemmia, rien n’a donc été installé. Réessaie plus tard.',

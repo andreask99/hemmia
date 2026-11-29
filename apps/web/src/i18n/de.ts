@@ -206,6 +206,7 @@ export const de: Messages = {
   'attach.sheets': '{pages} Tabellen',
   'chat.greeting': 'Wobei kann ich helfen?',
   'chat.hint': 'Frag etwas, schick ein Foto oder PDF, oder bitte um ein Bild.',
+  'chat.hintNoPictures': 'Frag etwas oder schick ein Foto oder PDF.',
   'image.created': 'Erstellt mit {model}',
   'image.edited': 'Aus deinem Foto bearbeitet',
   'admin.installed': 'In Ollama installiert, noch nicht angeboten',
@@ -571,6 +572,7 @@ export const de: Messages = {
   'search.turnOn': 'Websuche einschalten',
   'search.installing': 'Die Websuche wird installiert … Das dauert ein bis zwei Minuten.',
   'search.starting': 'Die Websuche startet …',
+  'search.ready': 'Die Websuche ist eingeschaltet. Wer sie nutzen darf: Einstellungen → Modelle.',
   'search.failedDownload':
     'Der Download ist fehlgeschlagen. Prüfe die Internetverbindung und versuch es noch einmal.',
   'search.failedCheck':

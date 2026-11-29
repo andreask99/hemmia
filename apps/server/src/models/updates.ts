@@ -97,6 +97,18 @@ function closeness(a: number | null, b: number | null): number {
   return Math.abs(Math.log(a / b));
 }
 
+/**
+ * A newer version that is clearly smaller (under three quarters of the parameters) is a step
+ * down, not an update, unless the model in use doesn't fit this computer anyway. A fresh 8 GB
+ * hub was told to replace the recommended Qwen 3 4B with Qwen 3.5 2B (VM test 2026-11-29).
+ */
+export function isStepDown(model: string, candidate: string, currentFits: boolean): boolean {
+  if (!currentFits) return false;
+  const a = parseModelName(withTag(model)).paramsB;
+  const b = parseModelName(withTag(candidate)).paramsB;
+  return a !== null && b !== null && b < a * 0.75;
+}
+
 /** The newest catalogue tag that replaces `model` on a computer with `memoryGiB`, or null. */
 export function successorOf(
   model: string,
@@ -107,10 +119,17 @@ export function successorOf(
   const p = parseModelName(name);
   const fits = catalog.filter((e) => e.minTotalMemoryGiB <= memoryGiB);
   const named = fits.filter((e) => e.remote?.supersedes.some((s) => withTag(s) === name));
+  // Not in the catalogue: it was offered for this computer, so it counts as fitting.
+  const current = catalog.find((e) => isBuildOf(name, e.ollamaModel));
+  const currentFits = !current || current.minTotalMemoryGiB <= memoryGiB;
   const newer = p.version.length
     ? fits.filter((e) => {
         const q = parseModelName(e.ollamaModel);
-        return q.family === p.family && compareModelVersions(q.version, p.version) > 0;
+        return (
+          q.family === p.family &&
+          compareModelVersions(q.version, p.version) > 0 &&
+          !isStepDown(name, e.ollamaModel, currentFits)
+        );
       })
     : [];
   const all = [...named, ...newer];

@@ -201,6 +201,7 @@ export const it: Messages = {
   'attach.sheets': '{pages} fogli',
   'chat.greeting': 'Come posso aiutarti?',
   'chat.hint': 'Chiedi qualsiasi cosa, invia una foto o un PDF, o chiedi un’immagine.',
+  'chat.hintNoPictures': 'Chiedi qualsiasi cosa o invia una foto o un PDF.',
   'image.created': 'Creata con {model}',
   'image.edited': 'Modificata dalla tua foto',
   'admin.installed': 'Installato in Ollama, non ancora offerto',
@@ -565,6 +566,7 @@ export const it: Messages = {
   'search.turnOn': 'Attiva la ricerca web',
   'search.installing': 'Installo la ricerca web… Ci vuole un minuto o due.',
   'search.starting': 'La ricerca web si sta avviando…',
+  'search.ready': 'La ricerca web è attiva. Chi può usarla: Impostazioni → Modelli.',
   'search.failedDownload':
     'Il download non è riuscito. Controlla la connessione internet e riprova.',
   'search.failedCheck':

@@ -276,9 +276,14 @@ function FamilyModels({ onAdd }: { onAdd: () => void }) {
   const catalog = useCatalog().data;
   const update = useUpdateModels();
   const [menu, setMenu] = useState<string | null>(null);
+  const caps = useCapabilities().data;
   if (!data) return null;
 
-  const local = data.models.filter((m) => m.available && !m.cloud);
+  // Picture models stay out of the list while this Mac can't make pictures: PicturesSetup below
+  // says why (an 8 GB Mac showed them switched on, VM test 2026-11-29).
+  const local = data.models.filter(
+    (m) => m.available && !m.cloud && !(m.kind === 'image' && caps?.images === false),
+  );
   const save = (change: { id: string; on: boolean } | { defaultChat: string }) => {
     update.mutate(nextSettings(data, change));
   };

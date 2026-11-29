@@ -58,22 +58,22 @@ describe('ModelUpdates', () => {
       return undefined;
     });
     renderIt(<ModelUpdates />);
-    expect(await screen.findByText('qwen3.9 27B replaces qwen3.8:27b')).toBeDefined();
+    expect(await screen.findByText('qwen3.9 27B replaces Qwen 3.8 27B')).toBeDefined();
     await waitFor(() => {
       expect(calls.some((c) => c.url === '/api/admin/models/updates/seen')).toBe(true);
     });
 
     fireEvent.click(screen.getByRole('button', { name: 'Update' }));
-    expect(await screen.findByText('Done: the family now uses qwen3.9:27b.')).toBeDefined();
+    expect(await screen.findByText('Done: the family now uses Qwen 3.9 27B.')).toBeDefined();
     const replace = calls.find((c) => c.url === '/api/admin/models/replace');
     expect(JSON.parse(replace?.init?.body as string)).toEqual({
       from: 'qwen3.8:27b',
       to: 'qwen3.9:27b',
     });
 
-    expect(await screen.findByText('Delete qwen3.8:27b to free 17 GB?')).toBeDefined();
+    expect(await screen.findByText('Delete Qwen 3.8 27B to free 17 GB?')).toBeDefined();
     fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
-    expect(await screen.findByText('qwen3.8:27b deleted.')).toBeDefined();
+    expect(await screen.findByText('Qwen 3.8 27B deleted.')).toBeDefined();
     const remove = calls.find((c) => c.url === '/api/admin/models/remove');
     expect(JSON.parse(remove?.init?.body as string)).toEqual({ model: 'qwen3.8:27b' });
   });

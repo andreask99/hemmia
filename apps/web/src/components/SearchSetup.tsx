@@ -1,10 +1,11 @@
 /**
  * Web search on a Mac without SearXNG: offers Hemmia's own (system/search.ts on the hub) and
- * shows the progress. Nothing is shown when search works; where Hemmia can't set it up (Docker
- * without the searxng profile), the plain note stays.
+ * shows the progress. Nothing is shown when search already worked; after setting it up here it
+ * says so (in setup the card used to just disappear, VM test 2026-11-29). Where Hemmia can't set
+ * it up (Docker without the searxng profile), the plain note stays.
  */
 import { useQueryClient } from '@tanstack/react-query';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Button } from '@hemmia/ui';
 import { useI18n } from '../i18n/index.tsx';
 import { useInstallSearch, useSearchSetup } from '../settings/hooks.ts';
@@ -17,13 +18,23 @@ export function SearchSetup() {
   const state = data?.state;
 
   const previous = useRef(state);
+  const [turnedOn, setTurnedOn] = useState(false);
   useEffect(() => {
     if (previous.current !== 'ready' && previous.current !== undefined && state === 'ready') {
+      setTurnedOn(true);
       void queryClient.invalidateQueries({ queryKey: ['capabilities'] });
     }
     previous.current = state;
   }, [state, queryClient]);
 
+  if (state === 'ready' && turnedOn) {
+    return (
+      <section className="rounded-2xl border border-line bg-card p-4" aria-live="polite">
+        <h3 className="font-semibold text-ink">{t('search.title')}</h3>
+        <p className="mt-1 text-sm text-muted">✓ {t('search.ready')}</p>
+      </section>
+    );
+  }
   if (!data || state === 'ready') return null;
   if (state === 'unsupported') {
     return <p className="text-sm text-muted">{t('admin.webSearchUnavailable')}</p>;

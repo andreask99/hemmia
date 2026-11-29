@@ -70,7 +70,9 @@ const admin = (over: object = {}) => ({
   ...over,
 });
 
-function setup(o: { role?: 'admin' | 'member'; local?: boolean; refuseDelete?: boolean } = {}) {
+function setup(
+  o: { role?: 'admin' | 'member'; local?: boolean; refuseDelete?: boolean; images?: boolean } = {},
+) {
   const local = o.local ?? true;
   return stubFetch((url, init) => {
     const method = init?.method ?? 'GET';
@@ -96,6 +98,17 @@ function setup(o: { role?: 'admin' | 'member'; local?: boolean; refuseDelete?: b
       });
     }
     if (url === '/api/chats') return json({ chats: [] });
+    if (url === '/api/capabilities' && o.images !== undefined) {
+      return json({
+        platform: 'darwin',
+        arch: 'arm64',
+        memoryGiB: 8,
+        diskFreeGiB: 12,
+        ollama: { reachable: true, version: '0.40.15' },
+        images: o.images,
+        webSearch: true,
+      });
+    }
     if (url === '/api/admin/models' && method === 'PUT') {
       return json(admin(JSON.parse(init?.body as string) as object));
     }
@@ -197,6 +210,22 @@ describe('Settings → Models', () => {
       ]);
     });
     expect(screen.queryByRole('button', { name: 'Save models' })).toBeNull();
+  });
+
+  it('leaves picture models out while this Mac can’t make pictures', async () => {
+    setup({ images: false });
+    renderRoute('/settings?tab=models');
+    const list = (await screen.findByRole('heading', { name: 'Models for the family' })).closest(
+      'section',
+    );
+    if (!list) throw new Error('no list');
+    await waitFor(() => {
+      expect(
+        within(list)
+          .getAllByRole('switch')
+          .map((r) => r.getAttribute('aria-label')),
+      ).toEqual(['Offer Gemma 4 26B', 'Offer Qwen 3.8 27B']);
+    });
   });
 
   it('makes a model the family default and asks before deleting it', async () => {

@@ -24,7 +24,7 @@ import { useAgents } from '../agents/hooks.ts';
 import { useDaily, useWeek } from '../daily/hooks.ts';
 import { AgentChips, AgentSheet } from '../components/AgentPicker.tsx';
 import { ChatActions } from '../components/ChatActions.tsx';
-import { pickSuggestionIndexes, SUGGESTIONS } from '../chat/suggestions.ts';
+import { pickSuggestionIndexes, SUGGESTIONS, visibleSuggestions } from '../chat/suggestions.ts';
 import { Composer } from '../components/Composer.tsx';
 import { ArrowUpRightIcon, CloseIcon, SparkIcon } from '@hemmia/ui';
 import { PageHeader } from '../components/layout.tsx';
@@ -163,8 +163,12 @@ export function ChatPage() {
     if (searchParams.has('agent')) setSearchParams({}, { replace: true });
   }, [searchParams, setSearchParams]);
   // Different ideas each time the start screen opens (the page renders fresh for a new chat).
-  const [suggestionIndexes] = useState(() => pickSuggestionIndexes());
-  const suggestions = suggestionIndexes.map((i) => SUGGESTIONS[language][i] ?? '');
+  const [suggestionOrder] = useState(() => pickSuggestionIndexes(SUGGESTIONS.en.length));
+  // No drawing ideas on a hub that can't make pictures (null: off, or not for this account).
+  const pictures = (models.data?.defaultImageModel ?? null) !== null;
+  const suggestions = visibleSuggestions(suggestionOrder, pictures).map(
+    (i) => SUGGESTIONS[language][i] ?? '',
+  );
 
   const listed = chatId ? chats.data?.chats.find((c) => c.id === chatId) : undefined;
   // Planner chats aren't in the list: load them on their own.
@@ -466,7 +470,7 @@ export function ChatPage() {
                 {agent ? agent.name : t('chat.greeting')}
               </h2>
               <p className="max-w-sm text-[15px] text-balance text-muted">
-                {agent ? agent.description || t('chat.hint') : t('chat.hint')}
+                {(agent?.description ?? '') || t(pictures ? 'chat.hint' : 'chat.hintNoPictures')}
               </p>
               {!chatId && (
                 <div className="w-full">
