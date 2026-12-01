@@ -42,7 +42,7 @@ The app can keep several hubs, for example yours and your parents'. **Add anothe
 
 ## Without the app
 
-Hemmia also works in the phone's browser. Open the copied link in Safari (or Chrome on Android), then add it to the home screen: in Safari, **Share → Add to Home Screen**. Turn on notifications there under **Settings → Account → Notifications**.
+Hemmia also works in the phone's browser, without the app. Open the copied link in Safari (or Chrome on Android) and add it to the home screen: see [Hemmia in your phone's browser](/guides/browser/).
 
 ## Removing a phone
 

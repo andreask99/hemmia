@@ -241,6 +241,16 @@ export const fr: Messages = {
   'notify.denied':
     'Les notifications sont bloquées pour Hemmia. Autorise-les dans Réglages → Notifications → Hemmia.',
   'notify.unsupported': 'Ce navigateur ne peut pas afficher de notifications.',
+  'install.title': 'Garde Hemmia sur ton écran d’accueil',
+  'install.ios':
+    'Touche Partager, puis Sur l’écran d’accueil. Hemmia s’ouvre alors comme une app, en plein écran, et peut envoyer des notifications.',
+  'install.android':
+    'Dans le menu ⋮ du navigateur, touche Ajouter à l’écran d’accueil ou Installer l’application. Hemmia s’ouvre alors comme une app, en plein écran.',
+  'install.androidPrompt':
+    'Installe Hemmia et il s’ouvre comme une app, en plein écran, depuis sa propre icône.',
+  'install.install': 'Installer',
+  'install.how': 'Comment faire',
+  'install.dismiss': 'Masquer cette astuce',
   'chat.background': 'Toujours en cours…',
   'search.searched': 'Recherche sur le web',
   'search.searching': 'Recherche de « {query} » sur le web…',
@@ -822,7 +832,7 @@ export const fr: Messages = {
   'setup.connectFailed': 'Connect n’a pas pu être activé. Réessaie, ou choisis une autre solution.',
   'setup.phoneTitle': 'Ajoute ton téléphone',
   'setup.phoneIntro':
-    'Ouvre l’app Hemmia sur ton téléphone et scanne le code. Ton téléphone se connecte en tant que {name}, sans phrase de passe à taper.',
+    'Scanne le code avec l’appareil photo de ton téléphone. Il ouvre l’app Hemmia si tu l’as, sinon Hemmia dans le navigateur du téléphone : pas besoin d’app. Ton téléphone se connecte en tant que {name}, sans phrase de passe à taper.',
   'setup.systemInfo': 'Informations système',
   'setup.ready': 'Prêt',
   'setup.readyAccount': 'Compte {name} (admin)',

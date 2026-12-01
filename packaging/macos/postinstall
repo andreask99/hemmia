@@ -10,6 +10,11 @@ APP="$BASE/current"
 ln -sfhn "$VERSION_DIR" "$APP"
 chown -R root:wheel "$VERSION_DIR"
 chmod -R go-w "$VERSION_DIR"
+# The installer removes the files of the version this one replaces but leaves its folders
+# (clean-Mac test 2026-11-29: an empty 0.1.0 tree after updating to 0.5.1). Only folders
+# named like a version, never `current` (a symlink) or anything else here.
+find "$BASE" -mindepth 1 -maxdepth 1 -type d -name '[0-9]*.[0-9]*.[0-9]*' \
+  ! -name "__VERSION__" -exec rm -rf {} + 2>/dev/null || true
 
 USER_NAME=$(stat -f %Su /dev/console)
 if [ -z "$USER_NAME" ] || [ "$USER_NAME" = "root" ] || [ "$USER_NAME" = "loginwindow" ]; then

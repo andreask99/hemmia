@@ -20,8 +20,13 @@
       play: 'Bei Google Play laden',
       step2: '2. Komm zurück und tippe',
       open: 'Einladung in Hemmia öffnen',
-      web: 'Lieber im Browser?',
-      webLink: 'Im Web weitermachen',
+      web: 'Oder ohne App, im Browser:',
+      webLink: 'Im Browser nutzen',
+      go: 'Weiter zu Hemmia',
+      hintIos:
+        'Danach in Safari auf Teilen → Zum Home-Bildschirm tippen: Dann öffnet sich Hemmia wie eine App und kann Mitteilungen schicken.',
+      hintAndroid:
+        'Danach im Menü ⋮ auf Zum Startbildschirm hinzufügen tippen: Dann öffnet sich Hemmia wie eine App.',
       note: 'Der Code bleibt auf dieser Seite: Er wird nie an diesen Server geschickt.',
       bad: 'Dieser Link funktioniert nicht. Bitte um einen neuen.',
     },
@@ -35,8 +40,13 @@
       play: 'Disponible sur Google Play',
       step2: '2. Reviens ici et touche',
       open: 'Ouvrir l’invitation dans Hemmia',
-      web: 'Tu préfères le navigateur ?',
-      webLink: 'Continuer sur le web',
+      web: 'Ou sans app, dans le navigateur :',
+      webLink: 'L’utiliser dans le navigateur',
+      go: 'Continuer vers Hemmia',
+      hintIos:
+        'Ensuite, dans Safari, touche Partager → Sur l’écran d’accueil : Hemmia s’ouvre alors comme une app et peut envoyer des notifications.',
+      hintAndroid:
+        'Ensuite, dans le menu ⋮, touche Ajouter à l’écran d’accueil : Hemmia s’ouvre alors comme une app.',
       note: 'Le code reste sur cette page : il n’est jamais envoyé à ce serveur.',
       bad: 'Ce lien n’est pas valable. Demandes-en un nouveau.',
     },
@@ -50,8 +60,12 @@
       play: 'Disponibile su Google Play',
       step2: '2. Torna qui e tocca',
       open: 'Apri l’invito in Hemmia',
-      web: 'Preferisci il browser?',
-      webLink: 'Continua sul web',
+      web: 'Oppure senza app, nel browser:',
+      webLink: 'Usalo nel browser',
+      go: 'Continua su Hemmia',
+      hintIos:
+        'Poi, in Safari, tocca Condividi → Aggiungi alla schermata Home: Hemmia si apre come un’app e può inviare notifiche.',
+      hintAndroid: 'Poi, nel menu ⋮, tocca Aggiungi a schermata Home: Hemmia si apre come un’app.',
       note: 'Il codice resta su questa pagina: non viene mai inviato a questo server.',
       bad: 'Questo link non è valido. Chiedine uno nuovo.',
     },
@@ -65,8 +79,12 @@
       play: 'Get it on Google Play',
       step2: '2. Come back and tap',
       open: 'Open the invite in Hemmia',
-      web: 'Rather use the browser?',
-      webLink: 'Continue on the web',
+      web: 'Or without the app, in the browser:',
+      webLink: 'Use it in the browser',
+      go: 'Continue to Hemmia',
+      hintIos:
+        'Then, in Safari, tap Share → Add to Home Screen: Hemmia opens like an app and can send notifications.',
+      hintAndroid: 'Then, in the menu ⋮, tap Add to Home screen: Hemmia opens like an app.',
       note: 'The code stays on this page: it is never sent to this server.',
       bad: 'This link isn’t valid. Ask for a new one.',
     },
@@ -108,6 +126,10 @@
     g.textContent = T.play;
     g.setAttribute('href', playStore);
   }
+  // On a phone, the hint for keeping the web app on the home screen (the hub's app repeats it).
+  var hint = ios ? T.hintIos : android ? T.hintAndroid : '';
+  text('webhint', hint);
+  show('webhint', !!hint);
   show('appstore', !!appStore && !android);
   show('play', !!playStore && !ios);
   var open = document.getElementById('open');
@@ -127,7 +149,13 @@
     show('appcard', false);
     show('opencard', false);
     show('web', false);
-    if (web) web.className = 'button';
+    if (web) {
+      web.className = 'button';
+      web.textContent = T.go;
+    }
+    var card = document.getElementById('webcard');
+    // Without the app steps, the browser is the main way in: no card around it.
+    if (card) card.className = 'stack';
   }
   show('content', true);
 })();

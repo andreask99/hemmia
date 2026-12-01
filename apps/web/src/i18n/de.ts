@@ -242,6 +242,16 @@ export const de: Messages = {
   'notify.denied':
     'Mitteilungen für Hemmia sind blockiert. Erlaube sie unter Einstellungen → Mitteilungen → Hemmia.',
   'notify.unsupported': 'Dieser Browser kann keine Mitteilungen anzeigen.',
+  'install.title': 'Hemmia auf den Home-Bildschirm legen',
+  'install.ios':
+    'Tippe auf Teilen und dann auf Zum Home-Bildschirm. Dann öffnet sich Hemmia wie eine App, im Vollbild, und kann Mitteilungen schicken.',
+  'install.android':
+    'Tippe im Browser-Menü ⋮ auf Zum Startbildschirm hinzufügen oder App installieren. Dann öffnet sich Hemmia wie eine App, im Vollbild.',
+  'install.androidPrompt':
+    'Installiere Hemmia, dann öffnet es sich wie eine App, im Vollbild, über ein eigenes Symbol.',
+  'install.install': 'Installieren',
+  'install.how': 'So geht’s',
+  'install.dismiss': 'Tipp ausblenden',
   'chat.background': 'Arbeitet noch daran…',
   'search.searched': 'Im Web gesucht',
   'search.searching': 'Suche im Web nach „{query}“…',
@@ -825,7 +835,7 @@ export const de: Messages = {
     'Connect konnte nicht eingeschaltet werden. Versuche es noch einmal oder wähle eine andere Methode.',
   'setup.phoneTitle': 'Telefon hinzufügen',
   'setup.phoneIntro':
-    'Öffne die Hemmia-App auf deinem Telefon und scanne den Code. Dein Telefon meldet sich als {name} an, es muss keine Passphrase eingegeben werden.',
+    'Scanne den Code mit der Kamera deines Telefons. Er öffnet die Hemmia-App, wenn du sie hast, sonst Hemmia im Browser des Telefons: Eine App ist nicht nötig. Dein Telefon meldet sich als {name} an, es muss keine Passphrase eingegeben werden.',
   'setup.systemInfo': 'Systeminformationen',
   'setup.ready': 'Eingerichtet',
   'setup.readyAccount': 'Konto {name} (Admin)',

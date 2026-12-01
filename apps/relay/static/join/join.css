@@ -67,6 +67,11 @@ p {
   flex-direction: column;
   gap: 10px;
 }
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
 .button {
   display: block;
   min-height: 48px;

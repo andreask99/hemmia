@@ -26,6 +26,7 @@ Step by step, in plain words.
 - wave | [Invite your family](/guides/family/) | Accounts for everyone, restricted accounts for teens, devices.
 - pot | [Shopping list](/guides/shopping/) | Recipes from any country become a list for your shops, with what you have at home set aside.
 - key | [Connect your phone](/guides/phone-to-hub/) | Pair the app with a QR code, sign in more devices, switch between hubs.
+- sun | [Hemmia in your phone's browser](/guides/browser/) | No app needed: open your hub in Safari or Chrome and add it to the home screen.
 - glass | [Away from home](/guides/remote/) | Reach your hub with Hemmia Connect or Tailscale, and what the relay can't see.
 <!-- /cards -->
 

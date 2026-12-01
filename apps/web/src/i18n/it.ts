@@ -237,6 +237,16 @@ export const it: Messages = {
   'notify.denied':
     'Le notifiche sono bloccate per Hemmia. Consentile in Impostazioni → Notifiche → Hemmia.',
   'notify.unsupported': 'Questo browser non può mostrare notifiche.',
+  'install.title': 'Tieni Hemmia sulla schermata Home',
+  'install.ios':
+    'Tocca Condividi, poi Aggiungi alla schermata Home. Hemmia si apre come un’app, a schermo intero, e può inviare notifiche.',
+  'install.android':
+    'Nel menu ⋮ del browser, tocca Aggiungi a schermata Home o Installa app. Hemmia si apre come un’app, a schermo intero.',
+  'install.androidPrompt':
+    'Installa Hemmia e si apre come un’app, a schermo intero, dalla sua icona.',
+  'install.install': 'Installa',
+  'install.how': 'Come funziona',
+  'install.dismiss': 'Nascondi il suggerimento',
   'chat.background': 'Ci sto ancora lavorando…',
   'search.searched': 'Ricerca sul web',
   'search.searching': 'Cerco «{query}» sul web…',
@@ -816,7 +826,7 @@ export const it: Messages = {
   'setup.connectFailed': 'Non è stato possibile attivare Connect. Riprova o scegli un’altra via.',
   'setup.phoneTitle': 'Aggiungi il tuo telefono',
   'setup.phoneIntro':
-    'Apri l’app Hemmia sul telefono e scansiona il codice. Il telefono accede come {name}, senza passphrase da digitare.',
+    'Inquadra il codice con la fotocamera del telefono. Apre l’app Hemmia se ce l’hai, altrimenti Hemmia nel browser del telefono: nessuna app necessaria. Il telefono accede come {name}, senza passphrase da digitare.',
   'setup.systemInfo': 'Informazioni di sistema',
   'setup.ready': 'Pronto',
   'setup.readyAccount': 'Account {name} (admin)',

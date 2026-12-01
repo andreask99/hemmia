@@ -9,6 +9,7 @@ import { createAppRouter } from './router.tsx';
 import { MIN_SHELL_LEVEL } from '@hemmia/shared';
 import { native } from './native/bridge.ts';
 import { AppOutdated } from './native/AppOutdated.tsx';
+import { captureInstallPrompt } from './push/install.ts';
 import './index.css';
 
 // iOS WebKit applies :active (the press feedback in theme.css) only with a touch listener.
@@ -39,6 +40,9 @@ createRoot(root).render(
     </QueryClientProvider>
   </StrictMode>,
 );
+
+// Android's install prompt can come before the first render; keep it for the home-screen hint.
+if (!native) captureInstallPrompt(window);
 
 // Register service worker for PWA in production (not in the native app, which has its own push)
 if (import.meta.env.PROD && !native && 'serviceWorker' in navigator) {

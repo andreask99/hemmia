@@ -26,6 +26,7 @@ Passo per passo, in parole semplici.
 - wave | [Invitare la famiglia](/it/guides/family/) | Account per tutti, account limitati per i ragazzi, dispositivi.
 - pot | [Lista della spesa](/it/guides/shopping/) | Le ricette di ogni paese diventano una lista per i tuoi negozi, ciò che hai in casa è messo da parte.
 - key | [Collegare il telefono](/it/guides/phone-to-hub/) | Associa l’app con un codice QR, fai accedere altri dispositivi, passa da un hub all’altro.
+- sun | [Hemmia nel browser del telefono](/it/guides/browser/) | Senza app: apri il tuo hub in Safari o Chrome e aggiungilo alla schermata Home.
 - glass | [Fuori casa](/it/guides/remote/) | Raggiungi il tuo hub con Hemmia Connect o Tailscale, e cosa il relay non può vedere.
 <!-- /cards -->
 

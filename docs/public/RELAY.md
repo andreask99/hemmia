@@ -389,9 +389,11 @@ parser, the app and the web app):
   other hosts).
 
 `join.js`: parses `location.hash`; shows M6 with "Download on the App Store" / "Get it on
-Google Play" (by user agent; both on desktop), "Open in Hemmia" (`hemmia://join#<payload>`) and
-"Continue on the web" (`https://<hubHost>/join#<kind>~<code>`). Texts in English or German by
-`navigator.language`.
+Google Play" (by user agent; both on desktop), "Open in Hemmia" (`hemmia://join#<payload>`) and,
+as an equal card, "Use it in the browser" (`https://<hubHost>/join#<kind>~<code>`) with a
+one-line home-screen hint on iPhone and Android. Without a store app for the device (desktop, or
+Android before a Play release) only the browser button remains ("Continue to Hemmia"). Texts in
+English, German, French or Italian by `navigator.language`.
 
 ## 9. Limits and quotas
 

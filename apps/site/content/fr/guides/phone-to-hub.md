@@ -42,7 +42,7 @@ L’app peut garder plusieurs hubs, par exemple le tien et celui de tes parents.
 
 ## Sans l’app
 
-Hemmia fonctionne aussi dans le navigateur du téléphone. Ouvre le lien copié dans Safari (ou Chrome sur Android), puis ajoute-le à l’écran d’accueil : dans Safari, **Partager → Sur l’écran d’accueil**. Active les notifications là-bas dans **Réglages → Compte → Notifications**.
+Hemmia fonctionne aussi sans app, dans le navigateur du téléphone. Ouvre le lien copié dans Safari (ou Chrome sur Android) et ajoute-le à l’écran d’accueil : voir [Hemmia dans le navigateur du téléphone](/fr/guides/browser/).
 
 ## Retirer un téléphone
 

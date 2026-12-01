@@ -26,6 +26,7 @@ Pas à pas, en mots simples.
 - wave | [Inviter ta famille](/fr/guides/family/) | Des comptes pour tout le monde, des comptes restreints pour les ados, les appareils.
 - pot | [Liste de courses](/fr/guides/shopping/) | Les recettes de n’importe quel pays deviennent une liste pour tes magasins, ce que tu as déjà est mis à part.
 - key | [Connecter ton téléphone](/fr/guides/phone-to-hub/) | Associe l’app avec un code QR, connecte d’autres appareils, passe d’un hub à l’autre.
+- sun | [Hemmia dans le navigateur du téléphone](/fr/guides/browser/) | Sans app : ouvre ton hub dans Safari ou Chrome et ajoute-le à l’écran d’accueil.
 - glass | [Hors de la maison](/fr/guides/remote/) | Joins ton hub avec Hemmia Connect ou Tailscale, et ce que le relais ne peut pas voir.
 <!-- /cards -->
 

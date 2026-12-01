@@ -238,6 +238,16 @@ export const en = {
   'notify.denied':
     'Notifications are blocked for Hemmia. Allow them in Settings → Notifications → Hemmia.',
   'notify.unsupported': 'This browser can’t show notifications.',
+  'install.title': 'Keep Hemmia on your home screen',
+  'install.ios':
+    'Tap Share, then Add to Home Screen. Hemmia then opens like an app, full screen, and can send notifications.',
+  'install.android':
+    'In the browser menu ⋮, tap Add to Home screen or Install app. Hemmia then opens like an app, full screen.',
+  'install.androidPrompt':
+    'Install Hemmia and it opens like an app, full screen, from its own icon.',
+  'install.install': 'Install',
+  'install.how': 'How it works',
+  'install.dismiss': 'Hide this tip',
   'chat.background': 'Still working on it…',
   'search.searched': 'Searched the web',
   'search.searching': 'Searching the web for “{query}”…',
@@ -802,7 +812,7 @@ export const en = {
   'setup.connectFailed': 'Connect could not be turned on. Try again, or choose another way.',
   'setup.phoneTitle': 'Add your phone',
   'setup.phoneIntro':
-    'Open the Hemmia app on your phone and scan the code. Your phone signs in as {name}, so there’s no passphrase to type.',
+    'Scan the code with your phone’s camera. It opens the Hemmia app if you have it, or Hemmia in the phone’s browser: no app needed. Your phone signs in as {name}, so there’s no passphrase to type.',
   'setup.systemInfo': 'System information',
   'setup.ready': 'Ready',
   'setup.readyAccount': 'Account {name} (admin)',

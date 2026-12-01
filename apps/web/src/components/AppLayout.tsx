@@ -10,6 +10,7 @@ import { DrawerContext } from './layout.tsx';
 import { resyncPush } from '../push/push.ts';
 import { useNativePushTaps } from '../native/hooks.ts';
 import { IconButton, Logo } from '@hemmia/ui';
+import { InstallHint } from './InstallHint.tsx';
 
 /** Avatar and name; opens a small menu with the language and sign out. */
 function AccountMenu() {
@@ -244,6 +245,7 @@ export function AppLayout() {
           </div>
         )}
         <main className="flex min-w-0 flex-1 flex-col">
+          <InstallHint />
           <Outlet />
         </main>
       </div>

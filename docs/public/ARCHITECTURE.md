@@ -318,6 +318,13 @@ share), "Sign in another device" (QR of a sign-in link). New component `QrCode` 
 
 Strings in English and German as everywhere else (`i18n/en.ts`, `i18n/de.ts`).
 
+**Home-screen web app as an equal option (2026-12-01).** In a phone's browser (not the native
+shell, not from the home screen, not the demo) the signed-in app shows a one-time hint at the top
+(`components/InstallHint.tsx`, `push/install.ts`): the Share → Add to Home Screen steps on
+iPhone/iPad, and on Android an Install button when Chrome's `beforeinstallprompt` was caught
+(captured in `main.tsx` before the first render), otherwise the menu steps. Dismissed or installed
+→ `localStorage` `hemmia.installHint`. It links to the website guide `/guides/browser/`.
+
 ## 6a. Website (`apps/site`)
 
 Static, prerendered, bilingual website with user guides, privacy explanations, downloads and

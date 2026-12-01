@@ -938,10 +938,14 @@ export async function buildApp(config: Config, overrides: AppOverrides = {}): Pr
         owns: (model) => ownsModel('ollama', model),
       })
     : null;
+  // Ollama not running (or not installed yet, during setup) is normal: say so once, not as an
+  // error every minute (clean-Mac test 2026-11-29).
+  let ollamaAway = false;
   const leakSweep = setInterval(() => {
     void leakGuard
       ?.check()
       .then((freed) => {
+        ollamaAway = false;
         for (const f of freed)
           app.log.info(
             { model: f.model, cleanGiB: f.baseGiB.toFixed(1), grownGiB: f.nowGiB.toFixed(1) },
@@ -949,6 +953,11 @@ export async function buildApp(config: Config, overrides: AppOverrides = {}): Pr
           );
       })
       .catch((err: unknown) => {
+        if (err instanceof LlmError && err.code === 'unavailable') {
+          if (!ollamaAway) app.log.info('leak guard: Ollama not reachable, checking again later');
+          ollamaAway = true;
+          return;
+        }
         app.log.error({ err }, 'leak guard failed');
       });
   }, 60_000);

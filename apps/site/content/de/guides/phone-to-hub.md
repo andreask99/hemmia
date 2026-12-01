@@ -42,7 +42,7 @@ Die App kann mehrere Hubs speichern, zum Beispiel deinen und den deiner Eltern. 
 
 ## Ohne die App
 
-Hemmia funktioniert auch im Browser des Telefons. Öffne den kopierten Link in Safari (oder Chrome auf Android) und leg ihn auf den Home-Bildschirm: in Safari **Teilen → Zum Home-Bildschirm**. Mitteilungen schaltest du dort unter **Einstellungen → Konto → Mitteilungen** ein.
+Hemmia funktioniert auch ohne App im Browser des Telefons. Öffne den kopierten Link in Safari (oder Chrome auf Android) und leg ihn auf den Home-Bildschirm: siehe [Hemmia im Browser des Telefons](/de/guides/browser/).
 
 ## Ein Telefon entfernen
 
