@@ -1,7 +1,8 @@
 # Dependency and security updates (GitHub Dependabot). Versions in package.json are pinned
 # exactly. Until this repository is the main one, it is an exported snapshot: version-update
 # pull requests are off (open-pull-requests-limit: 0) and updates are made at the source.
-# Security alerts and security-update pull requests stay on (they ignore this limit).
+# Security alerts stay on; security-update pull requests are off in the repository settings
+# (2026-12-04), since an export overwrites the branch and they could never be merged.
 version: 2
 updates:
   - package-ecosystem: npm
