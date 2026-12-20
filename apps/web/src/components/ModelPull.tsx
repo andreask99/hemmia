@@ -12,6 +12,8 @@ function errorText(code: Extract<PullEvent, { type: 'error' }>['code'], t: TFunc
       return t('pull.errorDisk');
     case 'not_found':
       return t('pull.errorNotFound');
+    case 'ollama_too_old':
+      return t('pull.errorOllamaOld');
     case 'cancelled':
       return t('pull.cancelled');
     default:

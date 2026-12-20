@@ -58,14 +58,14 @@ export interface HomeText {
 export const HOME: Record<Lang, HomeText> = {
   en: {
     hero: {
-      eyebrow: 'Free · iPhone app (beta) · Hemmia at home on a Mac or with Docker',
+      eyebrow: 'Free · iPhone app · Hemmia at home on a Mac or with Docker',
       title: 'Your AI,',
       titleEm: 'at home.',
       lede: 'Hemmia is a private AI for the whole family. It runs on a computer in your house, or simply on your phone, with the AI models you choose. Everyone gets their own account and their own chats.',
       start: 'Get started',
       how: 'Questions and answers',
       demo: 'Try the demo',
-      store: 'iPhone app coming soon',
+      store: 'Get the iPhone app in the App Store',
       pills: [
         'No account with us',
         'No ads',
@@ -299,14 +299,14 @@ export const HOME: Record<Lang, HomeText> = {
   },
   de: {
     hero: {
-      eyebrow: 'Kostenlos · iPhone-App (Beta) · Hemmia zu Hause auf einem Mac oder mit Docker',
+      eyebrow: 'Kostenlos · iPhone-App · Hemmia zu Hause auf einem Mac oder mit Docker',
       title: 'Deine KI,',
       titleEm: 'zu Hause.',
       lede: 'Hemmia ist eine private KI für die ganze Familie. Sie läuft auf einem Computer bei dir zu Hause oder einfach auf deinem Telefon, mit den KI-Modellen, die du wählst. Alle bekommen ihr eigenes Konto und ihre eigenen Chats.',
       start: 'Loslegen',
       how: 'Fragen und Antworten',
       demo: 'Demo ansehen',
-      store: 'iPhone-App bald verfügbar',
+      store: 'iPhone-App im App Store laden',
       pills: [
         'Kein Konto bei uns',
         'Keine Werbung',
@@ -543,14 +543,14 @@ export const HOME: Record<Lang, HomeText> = {
   },
   fr: {
     hero: {
-      eyebrow: 'Gratuit · App iPhone (bêta) · Hemmia à la maison sur un Mac ou avec Docker',
+      eyebrow: 'Gratuit · App iPhone · Hemmia à la maison sur un Mac ou avec Docker',
       title: 'Ton IA,',
       titleEm: 'à la maison.',
       lede: 'Hemmia est une IA privée pour toute la famille. Elle tourne sur un ordinateur chez toi, ou tout simplement sur ton téléphone, avec les modèles d’IA que tu choisis. Chacun a son propre compte et ses propres discussions.',
       start: 'Commencer',
       how: 'Questions et réponses',
       demo: 'Essayer la démo',
-      store: 'App iPhone bientôt disponible',
+      store: 'Télécharger l’app iPhone sur l’App Store',
       pills: [
         'Pas de compte chez nous',
         'Pas de publicité',
@@ -791,14 +791,14 @@ export const HOME: Record<Lang, HomeText> = {
   },
   it: {
     hero: {
-      eyebrow: 'Gratis · App per iPhone (beta) · Hemmia a casa su un Mac o con Docker',
+      eyebrow: 'Gratis · App per iPhone · Hemmia a casa su un Mac o con Docker',
       title: 'La tua IA,',
       titleEm: 'a casa.',
       lede: 'Hemmia è un’IA privata per tutta la famiglia. Gira su un computer di casa tua, o semplicemente sul tuo telefono, con i modelli di IA che scegli. Ognuno ha il proprio account e le proprie chat.',
       start: 'Inizia',
       how: 'Domande e risposte',
       demo: 'Prova la demo',
-      store: 'App per iPhone in arrivo',
+      store: 'Scarica l’app per iPhone dall’App Store',
       pills: [
         'Nessun account da noi',
         'Niente pubblicità',

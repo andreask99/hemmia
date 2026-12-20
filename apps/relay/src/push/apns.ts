@@ -15,12 +15,17 @@ export function apnsJwt(key: KeyObject, keyId: string, teamId: string, iat: numb
   return `${head}.${sig.toString('base64url')}`;
 }
 
+const PLANNER_KINDS: ReadonlySet<string> = new Set(['daily', 'week', 'evening']);
+
 export function apnsBody(m: PushMessage): string {
   return JSON.stringify({
     aps: {
       alert: { 'title-loc-key': `push_${m.kind}_title`, 'loc-key': `push_${m.kind}_body` },
       sound: 'default',
       'thread-id': m.hubId,
+      // Planner notices pass through the app's notification service extension first, which asks
+      // the hub to prepare the briefing (the hub can't: the chat key needs the device's session).
+      ...(PLANNER_KINDS.has(m.kind) ? { 'mutable-content': 1 } : {}),
     },
     k: m.kind,
     r: m.ref,

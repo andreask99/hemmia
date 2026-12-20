@@ -3,7 +3,8 @@ import { generateKeyPairSync, verify } from 'node:crypto';
 import http2 from 'node:http2';
 import type { AddressInfo } from 'node:net';
 import { createTestCa, hasOpenssl, type TestCa } from '../../test/ca.ts';
-import { createApnsSender } from './apns.ts';
+import { apnsBody, createApnsSender } from './apns.ts';
+import type { PushMessage } from './sender.ts';
 
 const TOKEN = 'ab'.repeat(32);
 const MESSAGE = {
@@ -97,6 +98,15 @@ const MESSAGE = {
       h: 'zt0jr4qknd6e.h.relay.test',
     });
     s.close();
+  });
+
+  it('lets the app prepare planner notices (mutable-content), and only those', () => {
+    const body = (kind: PushMessage['kind']) =>
+      (JSON.parse(apnsBody({ ...MESSAGE, kind })) as { aps: Record<string, unknown> }).aps;
+    expect(body('week')['mutable-content']).toBe(1);
+    expect(body('daily')['mutable-content']).toBe(1);
+    expect(body('evening')['mutable-content']).toBe(1);
+    expect(body('reply')['mutable-content']).toBeUndefined();
   });
 
   it('maps 410 and bad tokens to gone, retries 5xx once, then reports errors', async () => {

@@ -56,6 +56,14 @@ export interface PushOptions {
   fetch?: typeof fetch;
 }
 
+/** Push ref target of a planner notice: `planner:<kind>` instead of a chat id. */
+export const PLANNER_REF = 'planner:';
+const PLANNER_KINDS = ['daily', 'week', 'evening'] as const;
+export type PlannerKind = (typeof PLANNER_KINDS)[number];
+export function isPlannerKind(kind: string): kind is PlannerKind {
+  return (PLANNER_KINDS as readonly string[]).includes(kind);
+}
+
 export function createPush(options: PushOptions) {
   const { db, log } = options;
   const now = options.now ?? Date.now;
@@ -141,7 +149,10 @@ export function createPush(options: PushOptions) {
       const r = await client.pushSend({
         handle,
         kind,
-        ref: native.refs.encryptRef(payload.chatId),
+        // Planner notices open their briefing; the hub resolves the target on tap.
+        ref: native.refs.encryptRef(
+          isPlannerKind(payload.kind) ? `${PLANNER_REF}${payload.kind}` : payload.chatId,
+        ),
       });
       if (r === 'gone') {
         db.prepare('DELETE FROM push_subscriptions WHERE id = ?').run(id);

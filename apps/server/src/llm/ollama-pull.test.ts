@@ -26,11 +26,23 @@ beforeAll(async () => {
     req.on('end', () => {
       const parsed = JSON.parse(body) as { model: string };
       bodies.push(parsed);
-      res.writeHead(200, { 'content-type': 'application/x-ndjson' });
+      if (parsed.model !== 'new:2b') res.writeHead(200, { 'content-type': 'application/x-ndjson' });
       if (parsed.model === 'nope:1b') {
         res.end(
           `${JSON.stringify({ status: 'pulling manifest' })}\n${JSON.stringify({ error: 'pull model manifest: file does not exist' })}\n`,
         );
+        return;
+      }
+      // Ollama 0.40.13 asked for qwen4 (2026-12-19), in the stream and as an HTTP error.
+      if (parsed.model === 'new:1b') {
+        res.end(
+          `${JSON.stringify({ status: 'pulling manifest' })}\n${JSON.stringify({ error: 'model requires ollama version v0.40.22 or newer (current version is v0.40.13)' })}\n`,
+        );
+        return;
+      }
+      if (parsed.model === 'new:2b') {
+        res.writeHead(412, { 'content-type': 'application/json' });
+        res.end(JSON.stringify({ error: 'model requires ollama version v0.40.22 or newer' }));
         return;
       }
       if (parsed.model === 'cut:1b') {
@@ -90,6 +102,15 @@ describe('ollama pull', () => {
     await expect(collect(pull('nope:1b', new AbortController().signal))).rejects.toMatchObject({
       code: 'model_not_found',
     });
+  });
+
+  it('reports a model that needs a newer Ollama as engine_too_old', async () => {
+    const pull = pullFrom(url);
+    for (const model of ['new:1b', 'new:2b']) {
+      await expect(collect(pull(model, new AbortController().signal))).rejects.toMatchObject({
+        code: 'engine_too_old',
+      });
+    }
   });
 
   it('fails when the stream ends without success', async () => {

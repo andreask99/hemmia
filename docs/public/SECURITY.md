@@ -285,6 +285,34 @@ prompts except through `show_shopping_list` in the user's own chat.
 - Screens with a recovery code or a QR of a sign-in link set `FLAG_SECURE` on Android and hide
   content in the iOS app switcher snapshot (P5.6).
 
+### 7.0 Notification service extension (iOS, build 8, 2026-12-15)
+
+Planner notices (morning, week, evening) should open on a prepared briefing. The hub can't
+prepare it alone: the chat is encrypted with the user's DEK, which only a live session token
+unwraps (`docs/SECURITY.md`, Key hierarchy). The web app's service worker asks the hub with its cookie; the iOS
+app's JavaScript doesn't run in the background, so a notification service extension does it:
+
+- The relay marks only planner notices `mutable-content`; iOS then runs the extension (at most
+  ~30 s) before showing the notice. It reads the kind (`k`) and hub host (`h`) from the
+  payload, both content-free, and sends `POST https://<h>/api/briefings/prepare {kind}` with
+  `Origin: https://<h>`, the stored cookies and an ephemeral URL session that follows no redirects (the
+  cookies go to that host only). The notice is always shown unchanged.
+- **Token copy:** when the app goes to the background, it copies each hub's session and device
+  cookies (`__Host-hemmia_session`, `__Host-hemmia_device`, legacy names) from its web view into
+  the Keychain: access group `<team>.app.hemmia.hubsessions` (only the app and its own
+  extension, same team, carry it), `AfterFirstUnlockThisDeviceOnly`, not synchronized, so not
+  in backups or on other devices. Each copy replaces all items, so a hub signed out of is
+  removed at the next backgrounding. The app's own items stay in its default group (listed
+  first in `keychain-access-groups`).
+- **Exposure:** the same token already sits in the web view's cookie store on the device; the
+  Keychain copy is no easier to read. The extension can only use it towards the paired hub host
+  named in a push the relay delivered for that hub; `h` is checked as a host name, and the hub
+  still checks Host, Origin, the device gate and the session. A forged push would need the
+  team's APNs key.
+- **Side effect:** each prepared briefing counts as use of the session, so a phone that only
+  receives planner notices keeps its session from idle expiry (30 days); the 90-day absolute
+  limit still ends it.
+
 ### 7.1 Phone mode
 
 Design in [PHONE-MODE.md](PHONE-MODE.md) §5–§7. Rules:

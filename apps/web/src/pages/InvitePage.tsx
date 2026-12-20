@@ -1,5 +1,5 @@
 import { useEffect, useState, type SubmitEvent } from 'react';
-import { useLocation, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { useQueryClient } from '@tanstack/react-query';
 import { errorMessage } from '../auth/errorMessage.ts';
 import { ME_QUERY_KEY, useAcceptInvite } from '../auth/hooks.ts';
@@ -111,6 +111,12 @@ export function InvitePage() {
           </Button>
         </form>
       </Card>
+      <p className="text-center text-sm text-muted">
+        {t('invite.haveAccount')}{' '}
+        <Link to="/login" className="font-medium text-forest underline-offset-4 hover:underline">
+          {t('login.submit')}
+        </Link>
+      </p>
     </AuthShell>
   );
 }

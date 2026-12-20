@@ -43,6 +43,22 @@ class HubBridgeViewController: CAPBridgeViewController {
             self, selector: #selector(coverIfSensitive), name: UIApplication.willResignActiveNotification, object: nil)
         center.addObserver(
             self, selector: #selector(uncover), name: UIApplication.didBecomeActiveNotification, object: nil)
+        center.addObserver(
+            self, selector: #selector(shareSessions), name: UIApplication.didEnterBackgroundNotification,
+            object: nil)
+    }
+
+    /// Copies the hubs' sign-in cookies for the notification service extension (HubSessionShare),
+    /// so a planner notice can have its briefing prepared while the app is closed.
+    @objc private func shareSessions() {
+        guard let store = webView?.configuration.websiteDataStore.httpCookieStore else { return }
+        let app = UIApplication.shared
+        var task = UIBackgroundTaskIdentifier.invalid
+        task = app.beginBackgroundTask { app.endBackgroundTask(task) }
+        store.getAllCookies { cookies in
+            HubSessionShare.replaceAll(with: cookies)
+            app.endBackgroundTask(task)
+        }
     }
 
     @objc private func coverIfSensitive() {

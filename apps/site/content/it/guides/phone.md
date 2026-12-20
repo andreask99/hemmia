@@ -15,7 +15,7 @@ I tuoi messaggi vanno direttamente dal telefono al fornitore che hai scelto, sec
 
 <!-- steps -->
 ## Installa l’app
-Hemmia per iPhone è in beta e in test su TestFlight; richiede iOS 15 o successivo. Per partecipare, scrivi a [andreas.apps@icloud.com](mailto:andreas.apps@icloud.com) e ricevi un invito via e-mail. L’app per Android arriverà più tardi. Vuoi prima dare un’occhiata? La [demo](/demo/?lang=it) mostra Hemmia con una famiglia inventata.
+Hemmia per iPhone è nell’[App Store](https://apps.apple.com/app/id6832075318); richiede iOS 15 o successivo. L’app per Android arriverà più tardi. Vuoi prima dare un’occhiata? La [demo](/demo/?lang=it) mostra Hemmia con una famiglia inventata.
 
 ## Scegli «Solo io, su questo telefono»
 Nella prima schermata, tocca **Solo io, su questo telefono**.

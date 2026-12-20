@@ -103,6 +103,33 @@
       "think": true,
       "unloadAfterUse": false,
       "memoryGiB": 26
+    },
+    {
+      "id": "qwen4-35b",
+      "label": {
+        "en": "Qwen 4 35B",
+        "de": "Qwen 4 35B",
+        "fr": "Qwen 4 35B",
+        "it": "Qwen 4 35B"
+      },
+      "description": {
+        "en": "Newest and fast, needs the whole computer",
+        "de": "Das neueste und schnell, braucht den ganzen Computer",
+        "fr": "Le plus récent et rapide, prend tout l’ordinateur",
+        "it": "Il più recente e veloce, occupa tutto il computer"
+      },
+      "details": {
+        "en": "Uses 3B of its 57B parameters per word · ~35–110 words/s · 26+ GB, other models are unloaded first",
+        "de": "Nutzt 3B seiner 57B Parameter pro Wort · ~35–110 Wörter/s · 26+ GB, andere Modelle werden zuerst entladen",
+        "fr": "Utilise 3B de ses 57B paramètres par mot · ~35–110 mots/s · 26+ Go, les autres modèles sont d’abord déchargés",
+        "it": "Usa 3B dei suoi 57B parametri per parola · ~35–110 parole/s · 26+ GB, gli altri modelli vengono prima scaricati"
+      },
+      "ollamaModel": "qwen4:latest",
+      "contextTokens": 16384,
+      "historyBudgetTokens": 8000,
+      "think": false,
+      "unloadAfterUse": false,
+      "memoryGiB": 28
     }
   ],
   "cloudModels": [

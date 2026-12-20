@@ -42,6 +42,7 @@ export const fr: Messages = {
   'invite.mismatch': 'Les phrases de passe ne correspondent pas.',
   'invite.submit': 'Créer le compte',
   'invite.submitting': 'Création du compte…',
+  'invite.haveAccount': 'Déjà un compte ?',
   'recovery.title': 'Ton code de récupération',
   'recovery.intro':
     'Si tu oublies ta phrase de passe, ce code est le seul moyen de revenir dans ton compte. Personne d’autre ne peut la réinitialiser pour toi, pas même l’admin.',
@@ -704,6 +705,8 @@ export const fr: Messages = {
   'pull.errorPaused': 'Hemmia est en pause',
   'pull.errorOllama': 'Ollama ne tourne pas sur cet ordinateur',
   'pull.errorNotFound': 'Ollama ne connaît pas ce modèle',
+  'pull.errorOllamaOld':
+    'Ce modèle demande un Ollama plus récent. Mets Ollama à jour sur cet ordinateur, puis réessaie',
   'pull.errorFailed': 'Le téléchargement a échoué',
   'join.title': 'Ouverture de ton lien',
   'join.opening': 'Un instant…',

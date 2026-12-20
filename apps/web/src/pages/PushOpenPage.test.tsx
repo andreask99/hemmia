@@ -29,6 +29,20 @@ describe('PushOpenPage', () => {
     expect(window.location.hash).toBe('');
   });
 
+  it('opens a planner briefing, but no other query', async () => {
+    const a = open('W', '/daily?kind=week');
+    await waitFor(() => {
+      expect(a.router.state.location.pathname).toBe('/daily');
+      expect(a.router.state.location.search).toBe('?kind=week');
+    });
+    a.unmount();
+    const b = open('Z', '/daily?next=//evil.example');
+    await waitFor(() => {
+      expect(b.calls.some((c) => c.url === '/api/push/resolve')).toBe(true);
+      expect(b.router.state.location.pathname).toBe('/');
+    });
+  });
+
   it('goes home for unknown refs and refuses paths to other sites', async () => {
     const a = open('X', null);
     await waitFor(() => {

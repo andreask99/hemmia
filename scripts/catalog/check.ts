@@ -24,6 +24,8 @@ interface Options {
   /** Per request; downloads get `pullTimeoutMs`. */
   timeoutMs?: number;
   pullTimeoutMs?: number;
+  /** Pause between memory readings (tests). */
+  psIntervalMs?: number;
   log?: (line: string) => void;
 }
 
@@ -126,15 +128,23 @@ export async function checkModel(model: string, o: Options): Promise<CheckResult
     const content = str(hello, 'message', 'content');
     if (!/\bok\b/i.test(content)) throw new Error('no answer');
 
-    const ps = await call(base, '/api/ps', undefined, 10_000, 'GET');
-    const loaded = field(ps, 'models');
-    if (Array.isArray(loaded)) {
+    // Right after loading, Ollama's /api/ps sometimes lists a model without its size or with a
+    // fraction of it (2026-12-20: qwen4 none, earlier 24B models at 1-2 GiB): read it a few
+    // times and keep the largest.
+    let bytes = 0;
+    for (let i = 0; i < 5; i++) {
+      if (i > 0) await new Promise((r) => setTimeout(r, o.psIntervalMs ?? 2000));
+      const ps = await call(base, '/api/ps', undefined, 10_000, 'GET').catch(() => null);
+      const loaded = field(ps, 'models');
+      if (!Array.isArray(loaded)) continue;
       const me: unknown = loaded.find(
         (m: unknown) => field(m, 'name') === model || field(m, 'model') === model,
       );
       const size = field(me, 'size');
-      if (typeof size === 'number') result.memoryGiB = Math.round((size / 1024 ** 3) * 10) / 10;
+      if (typeof size === 'number' && size > bytes) bytes = size;
     }
+    if (bytes > 0) result.memoryGiB = Math.round((bytes / 1024 ** 3) * 10) / 10;
+    else log(`no memory reading for ${model}`);
     result.ok = true;
 
     if (o.claimsTools) {

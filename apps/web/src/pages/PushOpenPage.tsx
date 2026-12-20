@@ -7,8 +7,9 @@ import { Navigate } from 'react-router';
 import { ResolvePushResponse } from '@hemmia/shared';
 import { api } from '../api/client.ts';
 
-/** Only same-app paths: one leading slash, no scheme or host. */
-const safePath = (p: string) => (/^\/(?!\/)[A-Za-z0-9/_-]*$/.test(p) ? p : '/');
+/** Only same-app paths: one leading slash, no scheme or host; a planner kind as the only query. */
+const safePath = (p: string) =>
+  /^\/(?!\/)[A-Za-z0-9/_-]*(\?kind=(week|evening))?$/.test(p) ? p : '/';
 
 export function PushOpenPage() {
   const [ref] = useState(() => window.location.hash.slice(1));

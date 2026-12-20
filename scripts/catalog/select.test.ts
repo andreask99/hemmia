@@ -11,6 +11,7 @@ import {
   memoryClass,
   memoryFor,
   sizeTags,
+  testedMemory,
 } from './select.ts';
 
 const TODAY = '2026-11-21';
@@ -127,6 +128,41 @@ describe('tags and memory', () => {
     expect(sizeTags(lib('m', { sizes: ['8b', 'cloud'] }), tags).map((t) => t.model)).toEqual([
       'm:8b',
     ]);
+  });
+
+  it('takes the sizes from the tags page when the library card shows none (qwen4)', () => {
+    const tag = (model: string, cloud = false) => ({
+      model,
+      digest12: model,
+      sizeBytes: cloud ? 0 : 36e9,
+      contextTokens: 1,
+      vision: true,
+      cloud,
+    });
+    const tags = [
+      tag('qwen4:latest'),
+      tag('qwen4:35b-a3b'),
+      tag('qwen4:35b-a3b-bf16'),
+      tag('qwen4:35b-a3b-nvfp4'),
+      tag('qwen4:9b'),
+      tag('qwen4:480b-cloud', true),
+    ];
+    const qwen4 = lib('qwen4', { sizes: [] });
+    expect(eligible(qwen4, TODAY)).toBe(true);
+    expect(sizeTags(qwen4, tags).map((t) => t.model)).toEqual(['qwen4:35b-a3b', 'qwen4:9b']);
+  });
+
+  it('uses the measured memory only for models that load much less than they download', () => {
+    const gb = (n: number) => n * 1e9;
+    // qwen4: 37 GB download (estimate 41.6 GiB), 26 GiB loaded → 30.6 GiB, a 48 GB computer.
+    expect(testedMemory(41.6, 26, gb(37))).toBe(30.6);
+    expect(memoryClass(testedMemory(41.6, 26, gb(37)))).toBe(48);
+    // A dense model loads about what it downloads: the estimate stays (qwen3.8 27B).
+    expect(testedMemory(22.3, 17.2, gb(19))).toBe(22.3);
+    // An implausibly small measurement is ignored (devstral 24B "1.7 GiB").
+    expect(testedMemory(18.3, 1.7, gb(15.2))).toBe(18.3);
+    // Never below what the test measured plus 1 GiB.
+    expect(testedMemory(20, 23, gb(17))).toBe(24);
   });
 
   it('estimates memory and the smallest computer', () => {

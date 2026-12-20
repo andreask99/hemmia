@@ -114,7 +114,14 @@ export const PullEvent = z.discriminatedUnion('type', [
   z.object({ type: z.literal('done'), modelId: z.string() }),
   z.object({
     type: z.literal('error'),
-    code: z.enum(['not_found', 'disk_full', 'unavailable', 'cancelled', 'failed']),
+    code: z.enum([
+      'not_found',
+      'ollama_too_old',
+      'disk_full',
+      'unavailable',
+      'cancelled',
+      'failed',
+    ]),
   }),
 ]);
 export type PullEvent = z.infer<typeof PullEvent>;

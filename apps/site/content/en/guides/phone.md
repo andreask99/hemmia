@@ -15,7 +15,7 @@ Your messages go straight from your phone to the provider you chose, under that 
 
 <!-- steps -->
 ## Install the app
-Hemmia for iPhone is in beta and tested on TestFlight; it needs iOS 15 or later. To join, write to [andreas.apps@icloud.com](mailto:andreas.apps@icloud.com) and you get an invitation by email. The Android app comes later. Want to look around first? The [demo](/demo/?lang=en) shows Hemmia with a made-up family.
+Get Hemmia for iPhone in the [App Store](https://apps.apple.com/app/id6832075318); it needs iOS 15 or later. The Android app comes later. Want to look around first? The [demo](/demo/?lang=en) shows Hemmia with a made-up family.
 
 ## Choose "Just me, on this phone"
 On the first screen, tap **Just me, on this phone**.

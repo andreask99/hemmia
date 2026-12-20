@@ -45,6 +45,7 @@ export const en = {
   'invite.mismatch': 'The passphrases don’t match.',
   'invite.submit': 'Create account',
   'invite.submitting': 'Creating account…',
+  'invite.haveAccount': 'Already have an account?',
   'recovery.title': 'Your recovery code',
   'recovery.intro':
     'If you forget your passphrase, this code is the only way back into your account. Nobody else can reset it for you, not even the admin.',
@@ -692,6 +693,8 @@ export const en = {
   'pull.errorPaused': 'Hemmia is paused',
   'pull.errorOllama': 'Ollama is not running on this computer',
   'pull.errorNotFound': 'Ollama does not know this model',
+  'pull.errorOllamaOld':
+    'This model needs a newer Ollama. Update Ollama on this computer, then try again',
   'pull.errorFailed': 'The download failed',
   'join.title': 'Opening your link',
   'join.opening': 'One moment…',

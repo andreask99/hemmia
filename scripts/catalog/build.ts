@@ -33,8 +33,10 @@ import {
   dedupe,
   displayName,
   guard,
+  OWNER_CLASSES,
   memoryClass,
   memoryFor,
+  testedMemory,
   sizeTags,
 } from './select.ts';
 
@@ -54,7 +56,10 @@ const KEY_FILE =
 const RELAY_SSH = process.env['HEMMIA_RELAY_SSH'] ?? 'ubuntu@api.hemmia.app';
 const RELAY_KEY = process.env['HEMMIA_RELAY_SSH_KEY'] ?? join(homedir(), '.ssh/hemmia-relay.key');
 const UA = 'hemmia-catalog/1 (+https://hemmia.app)';
-/** Tests download at most this much per model; bigger tags rely on a tested sibling. */
+/**
+ * Tests download at most this much per model; bigger tags rely on a tested sibling, or are
+ * tested when already installed on this Mac (no download).
+ */
 const TEST_MAX_BYTES = 20 * 1024 ** 3;
 /** Pass a model's test once, and it counts for this long (re-tested when its digest changes). */
 const TEST_VALID_DAYS = 90;
@@ -185,6 +190,8 @@ async function main(): Promise<void> {
   // 2. Tags, sizes and digests.
   const entries: CatalogModel[] = [];
   const modelOf = new Map<string, Chosen>();
+  /** Tags that are the same build as the model's "latest" tag (same digest on its tags page). */
+  const latestOf = new Map<string, string>();
   for (const c of chosen) {
     await sleep(400);
     let tags;
@@ -194,7 +201,9 @@ async function main(): Promise<void> {
       say(`  skipped ${c.model.name}: ${e instanceof Error ? e.message : 'failed'}`);
       continue;
     }
+    const latest = tags.find((t) => t.model === `${c.model.name}:latest`);
     for (const t of sizeTags(c.model, tags)) {
+      if (latest && latest.digest12 === t.digest12) latestOf.set(t.model, latest.model);
       const facts = await registryFacts(t.model);
       if (!facts) {
         say(`  no registry facts for ${t.model}`);
@@ -234,10 +243,22 @@ async function main(): Promise<void> {
     );
     return fresh.map(([, r]) => r).find((r) => r.ok) ?? fresh.map(([, r]) => r)[0] ?? null;
   };
+  // An installed model counts by its own name or as the "latest" tag it is the same build as
+  // (qwen4:latest installed here, catalogued as qwen4:35b-a3b); the test then runs that name.
+  const installed = new Set(await installedModels());
+  const installedAs = (e: CatalogModel): string | null => {
+    if (installed.has(e.ollamaModel)) return e.ollamaModel;
+    const latest = latestOf.get(e.ollamaModel);
+    return latest && installed.has(latest) ? latest : null;
+  };
+  const isInstalled = (e: CatalogModel) => installedAs(e) !== null;
   const toTest = [...byBase.entries()]
     .filter(([base]) => !validTest(base))
-    .map(([, es]) => [...es].sort((a, b) => a.downloadBytes - b.downloadBytes)[0])
-    .filter((e): e is CatalogModel => e !== undefined && e.downloadBytes <= TEST_MAX_BYTES)
+    .map(([, es]) => {
+      const sorted = [...es].sort((a, b) => a.downloadBytes - b.downloadBytes);
+      return sorted.find((e) => e.downloadBytes <= TEST_MAX_BYTES) ?? sorted.find(isInstalled);
+    })
+    .filter((e): e is CatalogModel => e !== undefined)
     .sort((a, b) => b.pulls - a.pulls);
 
   if (values['no-checks']) {
@@ -251,14 +272,21 @@ async function main(): Promise<void> {
     sh('kchat-pause', ['acquire', 'hemmia-catalog']);
     try {
       for (const e of toTest) {
-        if (e.downloadBytes > budget) continue;
+        const download = isInstalled(e) ? 0 : e.downloadBytes;
+        if (download > budget) continue;
         const free = statfsSync(homedir());
-        if (free.bavail * free.bsize < e.downloadBytes + 30 * 1024 ** 3) {
+        if (free.bavail * free.bsize < download + 30 * 1024 ** 3) {
           say('Checks: stopped, less than 30 GB disk space would be left.');
           break;
         }
-        budget -= e.downloadBytes;
-        const r = await checkModel(e.ollamaModel, { claimsTools: e.tools, claimsVision: e.vision });
+        budget -= download;
+        const r = await checkModel(installedAs(e) ?? e.ollamaModel, {
+          claimsTools: e.tools,
+          claimsVision: e.vision,
+          log: (line) => {
+            say(`  ${line}`);
+          },
+        });
         state.tests[e.ollamaModel] = { ...r, digest: e.digest, at: today };
         saveState(state);
         run.tests.push({
@@ -292,8 +320,10 @@ async function main(): Promise<void> {
       const own = state.tests[e.ollamaModel];
       const tested = own?.ok === true && own.digest === e.digest;
       const memoryGiB =
-        tested && own.memoryGiB ? Math.max(e.memoryGiB, own.memoryGiB + 1) : e.memoryGiB;
-      const cls = memoryClass(memoryGiB);
+        tested && own.memoryGiB
+          ? testedMemory(e.memoryGiB, own.memoryGiB, e.downloadBytes)
+          : e.memoryGiB;
+      const cls = OWNER_CLASSES[e.ollamaModel] ?? memoryClass(memoryGiB);
       if (cls === null) continue;
       published.push({
         ...e,

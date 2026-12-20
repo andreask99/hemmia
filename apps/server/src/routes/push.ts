@@ -13,7 +13,7 @@ import {
 import type { DB } from '../db/database.ts';
 import { RelayApiError } from '../relay/client.ts';
 import type { PushRefs } from '../security/pushref.ts';
-import { type Push, PushRejectedError } from '../security/push.ts';
+import { isPlannerKind, PLANNER_REF, type Push, PushRejectedError } from '../security/push.ts';
 import { currentUser, HttpError, requireUser } from '../security/http.ts';
 
 export function registerPushRoutes(
@@ -49,6 +49,11 @@ export function registerPushRoutes(
       const chatId = deps.refs?.decryptRef(ref) ?? null;
       if (chatId === null) throw new HttpError(404, 'not_found');
       if (chatId === '') return { path: '/' };
+      if (chatId.startsWith(PLANNER_REF)) {
+        const kind = chatId.slice(PLANNER_REF.length);
+        if (!isPlannerKind(kind)) throw new HttpError(404, 'not_found');
+        return { path: kind === 'daily' ? '/daily' : `/daily?kind=${kind}` };
+      }
       const own = deps.db
         ?.prepare('SELECT 1 FROM chats WHERE id = ? AND user_id = ?')
         .get(chatId, user.userId);

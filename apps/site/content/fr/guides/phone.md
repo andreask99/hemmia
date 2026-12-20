@@ -15,7 +15,7 @@ Tes messages vont directement de ton téléphone au fournisseur que tu as choisi
 
 <!-- steps -->
 ## Installe l’app
-Hemmia pour iPhone est en bêta et testé via TestFlight ; il faut iOS 15 ou plus récent. Pour participer, écris à [andreas.apps@icloud.com](mailto:andreas.apps@icloud.com) et tu recevras une invitation par e-mail. L’app Android viendra plus tard. Tu veux d’abord jeter un œil ? La [démo](/demo/?lang=fr) montre Hemmia avec une famille inventée.
+Hemmia pour iPhone est sur l’[App Store](https://apps.apple.com/app/id6832075318) ; il faut iOS 15 ou plus récent. L’app Android viendra plus tard. Tu veux d’abord jeter un œil ? La [démo](/demo/?lang=fr) montre Hemmia avec une famille inventée.
 
 ## Choisis « Juste moi, sur ce téléphone »
 Sur le premier écran, touche **Juste moi, sur ce téléphone**.

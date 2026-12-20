@@ -455,6 +455,10 @@ main.main-wide {
   font-size: 0.9rem;
   color: var(--muted);
 }
+.h-soon a {
+  color: var(--forest);
+  font-weight: 600;
+}
 .h-pills {
   display: flex;
   flex-wrap: wrap;
@@ -954,4 +958,14 @@ section:not(.h-alt) .h-card {
 .feedback-small {
   font-size: 0.85rem;
   color: var(--muted);
+}
+
+/* Apple's App Store badge: used as delivered, at least 40 px high (Apple's guidelines). */
+.store-badge {
+  display: inline-block;
+  line-height: 0;
+}
+.store-badge img {
+  height: 48px;
+  width: auto;
 }

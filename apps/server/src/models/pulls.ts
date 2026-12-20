@@ -85,6 +85,8 @@ export function createPullManager(deps: PullDeps) {
         finish(p, { type: 'error', code: 'cancelled' });
       } else if (err instanceof LlmError && err.code === 'model_not_found') {
         finish(p, { type: 'error', code: 'not_found' });
+      } else if (err instanceof LlmError && err.code === 'engine_too_old') {
+        finish(p, { type: 'error', code: 'ollama_too_old' });
       } else if (err instanceof LlmError && err.code === 'unavailable') {
         finish(p, { type: 'error', code: 'unavailable' });
       } else {

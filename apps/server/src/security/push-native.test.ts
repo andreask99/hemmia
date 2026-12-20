@@ -81,6 +81,11 @@ describe('native push', () => {
     expect(send.kind).toBe('reply');
     expect(send.ref).not.toContain('chat-123');
     expect(refs.decryptRef(send.ref)).toBe('chat-123');
+    // Planner notices name their briefing instead of a chat.
+    await push.notify(session.userId, { kind: 'week', chatId: '', lang: 'en' });
+    const week = relay.calls.at(-1)?.body as { kind: string; ref: string };
+    expect(week.kind).toBe('week');
+    expect(refs.decryptRef(week.ref)).toBe('planner:week');
     await push.notify(session.userId, { kind: 'maintenance', chatId: '', lang: 'en', ok: false });
     expect((relay.calls.at(-1)?.body as { kind: string }).kind).toBe('maintenance_failed');
     // A new token for the same session replaces the old handle.
@@ -131,6 +136,14 @@ describe('native push', () => {
       });
     expect((await resolve(refs.encryptRef(chat.id))).json()).toEqual({ path: `/chats/${chat.id}` });
     expect((await resolve(refs.encryptRef(''))).json()).toEqual({ path: '/' });
+    expect((await resolve(refs.encryptRef('planner:daily'))).json()).toEqual({ path: '/daily' });
+    expect((await resolve(refs.encryptRef('planner:week'))).json()).toEqual({
+      path: '/daily?kind=week',
+    });
+    expect((await resolve(refs.encryptRef('planner:evening'))).json()).toEqual({
+      path: '/daily?kind=evening',
+    });
+    expect((await resolve(refs.encryptRef('planner:other'))).statusCode).toBe(404);
     expect((await resolve('A'.repeat(60))).statusCode).toBe(404);
     // Another user's chat: 404.
     const invite = built.auth.createInvite({ role: 'member', restricted: false, createdBy: null });

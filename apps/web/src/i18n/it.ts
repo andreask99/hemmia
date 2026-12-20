@@ -41,6 +41,7 @@ export const it: Messages = {
   'invite.mismatch': 'Le passphrase non coincidono.',
   'invite.submit': 'Crea account',
   'invite.submitting': 'Creazione dell’account…',
+  'invite.haveAccount': 'Hai già un account?',
   'recovery.title': 'Il tuo codice di recupero',
   'recovery.intro':
     'Se dimentichi la passphrase, questo codice è l’unico modo per rientrare nel tuo account. Nessun altro può reimpostarla per te, nemmeno l’admin.',
@@ -699,6 +700,8 @@ export const it: Messages = {
   'pull.errorPaused': 'Hemmia è in pausa',
   'pull.errorOllama': 'Ollama non è in esecuzione su questo computer',
   'pull.errorNotFound': 'Ollama non conosce questo modello',
+  'pull.errorOllamaOld':
+    'Questo modello richiede un Ollama più recente. Aggiorna Ollama su questo computer, poi riprova',
   'pull.errorFailed': 'Il download non è riuscito',
   'join.title': 'Apertura del tuo link',
   'join.opening': 'Un momento…',

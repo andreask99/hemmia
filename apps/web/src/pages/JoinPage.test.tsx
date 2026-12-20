@@ -28,6 +28,16 @@ describe('JoinPage', () => {
     expect(screen.queryByText('This invite link is incomplete. Ask for a new one.')).toBeNull();
   });
 
+  it('lets someone who already has an account sign in from the invite screen', async () => {
+    stubFetch((url) => (url === '/api/links/redeem' ? json({ next: 'invite' }) : undefined));
+    const { router } = open(`i~${CODE}`);
+    expect(await screen.findByText('Already have an account?')).toBeDefined();
+    screen.getByRole('link', { name: 'Sign in' }).click();
+    await waitFor(() => {
+      expect(router.state.location.pathname).toBe('/login');
+    });
+  });
+
   it('signs in with a sign-in link', async () => {
     stubFetch((url) => (url === '/api/links/redeem' ? json({ next: 'app' }) : undefined));
     const { router } = open(`l~${CODE}`);

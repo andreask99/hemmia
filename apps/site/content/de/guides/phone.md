@@ -15,7 +15,7 @@ Deine Nachrichten gehen direkt von deinem Telefon zum Anbieter, den du gewählt 
 
 <!-- steps -->
 ## App installieren
-Hemmia fürs iPhone ist in der Beta und wird über TestFlight getestet; du brauchst iOS ab Version 15. Schreib an [andreas.apps@icloud.com](mailto:andreas.apps@icloud.com), dann bekommst du eine Einladung per E-Mail. Die Android-App kommt später. Erst mal reinschauen? Die [Demo](/demo/?lang=de) zeigt Hemmia mit einer erfundenen Familie.
+Hemmia fürs iPhone gibt es im [App Store](https://apps.apple.com/app/id6832075318); du brauchst iOS ab Version 15. Die Android-App kommt später. Erst mal reinschauen? Die [Demo](/demo/?lang=de) zeigt Hemmia mit einer erfundenen Familie.
 
 ## „Nur ich, auf diesem Telefon“ wählen
 Tippe auf dem ersten Bildschirm auf **Nur ich, auf diesem Telefon**.

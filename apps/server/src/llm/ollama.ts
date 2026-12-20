@@ -13,6 +13,9 @@ import {
   type PullProgress,
 } from './types.ts';
 
+/** Ollama's answer when a model needs a newer Ollama ("model requires ollama version v0.40.22 …"). */
+const TOO_OLD = /requires ollama version|newer version of ollama/i;
+
 const ChatLine = z.object({
   error: z.string().optional(),
   message: z
@@ -235,7 +238,8 @@ export function createOllamaClient(baseUrl: string): LlmClient {
       const res = await postJson('/api/pull', { model, stream: true }, signal);
       if (res.status === 404) throw new LlmError('model_not_found');
       if (!res.ok || !res.body) {
-        await res.body?.cancel().catch(() => undefined);
+        const text = await res.text().catch(() => '');
+        if (TOO_OLD.test(text.slice(0, 2000))) throw new LlmError('engine_too_old');
         throw new LlmError(res.status >= 500 ? 'unavailable' : 'bad_response');
       }
       const layers = new Map<string, { total: number; completed: number }>();
@@ -256,9 +260,11 @@ export function createOllamaClient(baseUrl: string): LlmClient {
         const p = parsed.data;
         if (p.error !== undefined) {
           throw new LlmError(
-            /not found|does not exist|manifest unknown/i.test(p.error)
-              ? 'model_not_found'
-              : 'bad_response',
+            TOO_OLD.test(p.error)
+              ? 'engine_too_old'
+              : /not found|does not exist|manifest unknown/i.test(p.error)
+                ? 'model_not_found'
+                : 'bad_response',
           );
         }
         if (p.digest && p.total !== undefined) {

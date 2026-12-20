@@ -30,10 +30,10 @@ const NAMES: Record<Lang, Record<Platform, string>> = {
 };
 
 const T = {
-  en: { download: 'Download', soon: 'Coming soon' },
-  de: { download: 'Herunterladen', soon: 'Demnächst' },
-  fr: { download: 'Télécharger', soon: 'Bientôt' },
-  it: { download: 'Scarica', soon: 'In arrivo' },
+  en: { download: 'Download', soon: 'Coming soon', appStore: 'Download on the App Store' },
+  de: { download: 'Herunterladen', soon: 'Demnächst', appStore: 'Laden im App Store' },
+  fr: { download: 'Télécharger', soon: 'Bientôt', appStore: 'Télécharger dans l’App Store' },
+  it: { download: 'Scarica', soon: 'In arrivo', appStore: 'Scarica su App Store' },
 } as const;
 
 export function DownloadCards({ items, lang }: { items: Download[]; lang: Lang }) {
@@ -48,6 +48,11 @@ export function DownloadCards({ items, lang }: { items: Download[]; lang: Lang }
             <span className="button button-disabled" aria-disabled="true">
               {t.soon}
             </span>
+          ) : d.platform === 'ios' ? (
+            // Apple's official badge, unchanged (public/img, from Apple's marketing tools).
+            <a className="store-badge" href={d.url}>
+              <img src={`/img/app-store-badge-${lang}.svg`} alt={t.appStore} height={48} />
+            </a>
           ) : (
             <a className="button" href={d.url}>
               {d.version ? `${t.download} ${d.version}` : t.download}

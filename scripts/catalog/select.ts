@@ -37,14 +37,20 @@ function ageDays(day: string, today: string): number {
 const SPECIALIST =
   /(^|-)(guard|guardian|ocr|embed|embedding|rerank|reranker|audio|omni|tts|asr)($|-)|^(translate|med)[a-z]/;
 
-/** A chat model Hemmia can offer: not embedding/decision-only, has local sizes, recent. */
+/**
+ * A chat model Hemmia can offer: not embedding/decision-only, has local sizes, recent. A local
+ * model whose library card shows no size (qwen4, 2026-12) gets its sizes from its tags page.
+ */
 export function eligible(m: LibraryModel, today: string): boolean {
   if (m.capabilities.includes('embedding') || m.capabilities.includes('decision')) return false;
   if (SPECIALIST.test(m.name.replace(/[\d.]+/g, '-'))) return false;
-  if (m.sizes.length === 0) return false;
+  if (m.sizes.length === 0 && m.cloud) return false;
   if (!m.updatedAt || ageDays(m.updatedAt, today) > SELECT.maxAgeDays) return false;
   return LibraryModelName.safeParse(`${m.name}:${m.sizes[0] ?? 'x'}`).success;
 }
+
+/** A size tag ("8b", "e4b", "35b-a3b"), not a variant like "35b-a3b-bf16" or "latest". */
+const SIZE_TAG = /^e?\d+(?:\.\d+)?[bm](?:-a\d+(?:\.\d+)?b)?$/;
 
 export interface Chosen {
   model: LibraryModel;
@@ -79,7 +85,11 @@ export function chooseModels(
 /** The size tags of a model ("qwen3:30b") that run locally, as listed on its tags page. */
 export function sizeTags(model: LibraryModel, tags: LibraryTag[]): LibraryTag[] {
   const byName = new Map(tags.map((t) => [t.model, t]));
-  return model.sizes
+  const sizes =
+    model.sizes.length > 0
+      ? model.sizes
+      : tags.map((t) => t.model.slice(model.name.length + 1)).filter((s) => SIZE_TAG.test(s));
+  return sizes
     .map((s) => byName.get(`${model.name}:${s}`))
     .filter((t): t is LibraryTag => t !== undefined && !t.cloud && t.sizeBytes > 0)
     .filter((t) => LibraryModelName.safeParse(t.model).success);
@@ -90,6 +100,32 @@ export function memoryFor(downloadBytes: number): number {
   const gib = downloadBytes / 1024 ** 3;
   return Math.round((gib * 1.15 + 2) * 10) / 10;
 }
+
+/**
+ * Memory of a tested model: the download estimate, or what the test measured plus 1 GiB when
+ * that is more. A model that loaded 50-80% of its download (parts load on demand: qwen4, 37 GB
+ * download, 26 GiB loaded) gets the measurement plus room for a 16k context instead. Lower
+ * shares are not trusted: Ollama has reported 1-2 GiB for loaded 24B models.
+ */
+export function testedMemory(
+  estimateGiB: number,
+  measuredGiB: number,
+  downloadBytes: number,
+): number {
+  const share = measuredGiB / (downloadBytes / 1024 ** 3);
+  const floor = Math.max(estimateGiB, measuredGiB + 1);
+  if (share < 0.5 || share > 0.8) return floor;
+  return Math.min(floor, Math.round((measuredGiB * 1.1 + 2) * 10) / 10);
+}
+
+/**
+ * The owner's choice of the smallest computer for a tag, where real use beats the 70% rule
+ * (DECISIONS.md 2026-12-20): qwen4 needs ~26 GiB and runs well on 32 GB Macs, which then
+ * unload other models first.
+ */
+export const OWNER_CLASSES: Readonly<Record<string, number>> = {
+  'qwen4:35b-a3b': 32,
+};
 
 /** The smallest computer (total memory, GB) that runs it, or null when it's too big. */
 export function memoryClass(memoryGiB: number): number | null {

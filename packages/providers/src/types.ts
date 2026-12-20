@@ -68,6 +68,8 @@ export type LlmErrorCode =
   | 'unavailable'
   /** The model isn't installed. */
   | 'model_not_found'
+  /** The engine is too old for this model (Ollama: "requires ollama version …"). */
+  | 'engine_too_old'
   /** The engine answered with an error or something unparseable. */
   | 'bad_response'
   /** The model can't do what the request asks (Ollama MLX models: no structured output). */

@@ -73,7 +73,9 @@ export function Home({
                 {t.hero.demo}
               </a>
             </div>
-            <p className="h-soon">{t.hero.store}</p>
+            <p className="h-soon">
+              <a href="https://apps.apple.com/app/id6832075318">{t.hero.store}</a>
+            </p>
             <ul className="h-pills">
               {t.hero.pills.map((p) => (
                 <li key={p}>{p}</li>

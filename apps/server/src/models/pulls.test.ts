@@ -131,4 +131,14 @@ describe('pull manager', () => {
     await pull.step();
     expect(seen.at(-1)).toEqual({ type: 'error', code: 'not_found' });
   });
+
+  it('reports a model that needs a newer Ollama', async () => {
+    const { m, pull } = manager();
+    const { pullId } = await m.start('qwen4:35b-a3b');
+    const seen: PullEvent[] = [];
+    m.watch(pullId, (e) => seen.push(e));
+    pull.failWith(new LlmError('engine_too_old'));
+    await pull.step();
+    expect(seen.at(-1)).toEqual({ type: 'error', code: 'ollama_too_old' });
+  });
 });
