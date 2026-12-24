@@ -47,3 +47,5 @@ Hemmia funziona anche senza app, nel browser del telefono. Apri il link copiato 
 ## Rimuovere un telefono
 
 In **Impostazioni → Account → Dispositivi**, rimuovi un telefono che non usi più o che hai perso. Viene disconnesso subito e ha bisogno di un nuovo codice per tornare.
+
+Usi già Ollama? [Usare Ollama sull’iPhone, per tutta la famiglia](/it/learn/ollama-on-iphone/)

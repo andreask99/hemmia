@@ -44,3 +44,5 @@ Chacun voit ses appareils dans **Réglages → Compte → Appareils**, peut en a
 ## Supprimer un compte
 
 Chacun peut supprimer son propre compte avec tout son contenu dans **Réglages → Compte → Supprimer le compte**, avec sa phrase de passe. Un admin peut supprimer le compte de quelqu’un d’autre dans **Réglages → Famille → Supprimer**, avec sa propre phrase de passe. La suppression est définitive. Un hub garde toujours au moins un admin.
+
+Ce qu’un compte ado limite, et ce qu’il ne peut pas faire : [L’IA pour les ados à la maison](/fr/learn/ai-for-teenagers/)

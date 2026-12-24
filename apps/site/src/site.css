@@ -1007,3 +1007,11 @@ section:not(.h-alt) .h-card {
 .prose th {
   font-weight: 700;
 }
+.prose section > h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 2rem 0 0;
+}
+.home .h-ask h3 a {
+  color: var(--forest-text);
+}

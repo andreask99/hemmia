@@ -56,3 +56,5 @@ Under **Monthly limit in US dollars**, Hemmia can stop using cloud models for yo
 <!-- note -->
 Only chats where you pick a cloud model go to the provider, with what the model needs to answer: the chat so far and its photos and documents. Chats with local models never leave the house.
 <!-- /note -->
+
+Sizes and memory needs of 50 models: [Which AI models run on 8, 16, 24 or 32 GB?](/learn/models-by-memory/)

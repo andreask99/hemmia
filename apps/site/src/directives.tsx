@@ -5,6 +5,7 @@
  *   <!-- note -->…<!-- /note -->        a highlighted note
  *   <!-- screenshot name="m4-connected" alt="…" -->
  *   <!-- download -->                   the download buttons
+ *   <!-- models table="memory" -->      a table from content/models.json (memory or speed)
  *   <!-- diagram name="how" -->         an inline SVG diagram (src/diagrams.tsx)
  *   <!-- cards -->…<!-- /cards -->      link cards, one per line inside:
  *                                       "- <pose> | [Title](/path/) | Description"
@@ -15,6 +16,8 @@ import remarkGfm from 'remark-gfm';
 import type { Lang } from './content.ts';
 import { DIAGRAMS, type DiagramName, isDiagram } from './diagrams.tsx';
 import { GhostPose, isPose, type Pose } from './ghosts.tsx';
+import { MemoryTables, SpeedTable } from './ModelTables.tsx';
+import type { SiteModels } from './models.ts';
 import { type ShotSize, shotPath } from './screenshots.ts';
 
 export type Block =
@@ -23,6 +26,7 @@ export type Block =
   | { kind: 'note'; text: string }
   | { kind: 'screenshot'; name: string; alt: string }
   | { kind: 'download' }
+  | { kind: 'models'; table: 'memory' | 'speed' }
   | { kind: 'diagram'; name: DiagramName }
   | { kind: 'cards'; cards: Card[] };
 
@@ -33,7 +37,7 @@ export interface Card {
   text: string;
 }
 
-const OPEN = /<!--\s*(steps|note|screenshot|download|diagram|cards)\b([^>]*?)-->/;
+const OPEN = /<!--\s*(steps|note|screenshot|download|models|diagram|cards)\b([^>]*?)-->/;
 
 /** The lines of a cards block: "- <pose> | [Title](/path/) | Description". */
 export function parseCards(inner: string): Card[] {
@@ -73,6 +77,12 @@ export function parseBlocks(md: string): Block[] {
       out.push({ kind: 'diagram', name: n });
       continue;
     }
+    if (name === 'models') {
+      const table = /table="(memory|speed)"/.exec(m[2] ?? '')?.[1];
+      if (table !== 'memory' && table !== 'speed') throw new Error('models needs table="…"');
+      out.push({ kind: 'models', table });
+      continue;
+    }
     if (name === 'download') {
       out.push({ kind: 'download' });
       continue;
@@ -103,12 +113,15 @@ export function Blocks({
   lang,
   download,
   shots,
+  models,
 }: {
   blocks: Block[];
   lang: Lang;
   download?: ReactNode;
   /** Screenshots that have images, with their size; others render a placeholder (WEBSITE.md §7). */
   shots?: Readonly<Record<string, ShotSize>>;
+  /** Data of the model tables. */
+  models?: SiteModels;
 }) {
   return (
     <>
@@ -160,6 +173,11 @@ export function Blocks({
           }
           case 'download':
             return <div key={i}>{download}</div>;
+          case 'models': {
+            if (!models) throw new Error('models data missing');
+            const Table = b.table === 'memory' ? MemoryTables : SpeedTable;
+            return <Table key={i} data={models} lang={lang} />;
+          }
           case 'diagram': {
             const D = DIAGRAMS[b.name];
             return <D key={i} lang={lang} />;

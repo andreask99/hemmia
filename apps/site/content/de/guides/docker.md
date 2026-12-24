@@ -47,3 +47,5 @@ Läuft Ollama schon auf dem Computer, starte mit `./start.sh --no-ollama` und sc
 ## Aktualisieren und sichern
 
 Siehe [Aktualisieren und deinstallieren](/de/guides/updates/) und [Sicherung und Wiederherstellung](/de/guides/backup/). Alle Daten des Hubs liegen im Docker-Volume `hemmia-data`.
+
+Was die Verschlüsselung pro Person schützt: [Eigener KI-Chat für mehrere Personen](/de/learn/self-hosted-ai-chat/)

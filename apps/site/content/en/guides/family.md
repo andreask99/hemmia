@@ -44,3 +44,5 @@ Each person can see their devices under **Settings → Account → Devices**, ad
 ## Deleting an account
 
 Anyone can delete their own account with everything in it under **Settings → Account → Delete account**, with their passphrase. An admin can delete someone else's account under **Settings → Family → Delete**, with the admin's own passphrase. Deleting can't be undone. A hub always keeps at least one admin.
+
+What a teen account limits, and what it can’t do: [AI for teenagers at home](/learn/ai-for-teenagers/)

@@ -57,3 +57,5 @@ Treat the key like a password: anyone who has it can use your credit. Never send
 - On the phone, Hemmia keeps the key in the phone's secure keychain and shows it only shortened. It is not in chat exports.
 - If you think someone else has your key, delete it in the provider's console and create a new one. Then use **Replace** in Hemmia's settings.
 - Use one key per device or hub. Then you can delete one without affecting the others.
+
+A worked example for four people: [What does AI cost a family?](/learn/what-ai-costs-a-family/)

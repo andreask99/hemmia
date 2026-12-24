@@ -57,3 +57,5 @@ Traite la clé comme un mot de passe : quiconque l’a peut utiliser ton crédit
 - Sur le téléphone, Hemmia garde la clé dans le trousseau sécurisé du téléphone et ne l’affiche que raccourcie. Elle n’est pas dans les exports de discussions.
 - Si tu penses que quelqu’un d’autre a ta clé, supprime-la dans la console du fournisseur et crée-en une nouvelle. Utilise ensuite **Remplacer** dans les réglages de Hemmia.
 - Utilise une clé par appareil ou par hub. Tu pourras ainsi en supprimer une sans toucher aux autres.
+
+Un exemple chiffré pour quatre personnes : [Combien coûte l’IA pour une famille ?](/fr/learn/what-ai-costs-a-family/)

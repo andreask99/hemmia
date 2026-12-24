@@ -53,6 +53,13 @@ export interface HomeText {
   };
   faq: { title: string; items: { q: string; a: string }[]; more: string };
   next: { title: string; text: string };
+  /** Links to the "Good to know" pages; shown when they exist. */
+  learn: {
+    title: string;
+    intro: string;
+    items: { slug: string; title: string; text: string }[];
+    more: string;
+  };
   cta: { title: string; text: string; start: string };
 }
 
@@ -292,9 +299,36 @@ export const HOME: Record<Lang, HomeText> = {
       title: 'Coming next',
       text: 'Planned, without dates: the Android app, and spaces the family shares.',
     },
+    learn: {
+      title: 'Good to know',
+      intro: 'Straight answers to the questions people ask before they set up an AI at home.',
+      items: [
+        {
+          slug: 'learn/private-ai-for-families',
+          title: 'How can a family use AI privately?',
+          text: 'Three ways compared: what each costs, who can read the chats and how much work it is.',
+        },
+        {
+          slug: 'learn/models-by-memory',
+          title: 'Which AI models run on your computer?',
+          text: 'Popular local models for 8, 16, 24 and 32 GB of memory, with their sizes.',
+        },
+        {
+          slug: 'learn/ai-for-teenagers',
+          title: 'AI for teenagers at home',
+          text: 'What a teen account limits, and what no setting can do for you.',
+        },
+        {
+          slug: 'learn/what-ai-costs-a-family',
+          title: 'What does AI cost a family?',
+          text: 'A worked example for four people, with prices and sources.',
+        },
+      ],
+      more: 'All topics',
+    },
     cta: {
       title: 'Bring a private AI home.',
-      text: 'Hemmia is in beta. Hemmia at home is free, as an installer for your Mac or with Docker; you use it in the browser and in the iPhone app, which is in testing now.',
+      text: 'Hemmia is in beta. Hemmia at home is free, as an installer for your Mac or with Docker; you use it in the browser and in the free iPhone app from the App Store.',
       start: 'Get started',
     },
   },
@@ -536,9 +570,36 @@ export const HOME: Record<Lang, HomeText> = {
       title: 'Als Nächstes',
       text: 'Geplant, ohne Termine: die Android-App und Bereiche, die die Familie teilt.',
     },
+    learn: {
+      title: 'Gut zu wissen',
+      intro: 'Klare Antworten auf die Fragen, die sich vor der eigenen KI zu Hause stellen.',
+      items: [
+        {
+          slug: 'learn/private-ai-for-families',
+          title: 'Wie nutzt eine Familie KI privat?',
+          text: 'Drei Wege im Vergleich: was sie kosten, wer die Chats lesen kann und wie viel Arbeit sie machen.',
+        },
+        {
+          slug: 'learn/models-by-memory',
+          title: 'Welche KI-Modelle laufen auf deinem Computer?',
+          text: 'Beliebte lokale Modelle für 8, 16, 24 und 32 GB Arbeitsspeicher, mit ihrer Größe.',
+        },
+        {
+          slug: 'learn/ai-for-teenagers',
+          title: 'KI für Teenager zu Hause',
+          text: 'Was ein Teenager-Konto einschränkt, und was keine Einstellung leisten kann.',
+        },
+        {
+          slug: 'learn/what-ai-costs-a-family',
+          title: 'Was kostet KI für eine Familie?',
+          text: 'Ein Rechenbeispiel für vier Personen, mit Preisen und Quellen.',
+        },
+      ],
+      more: 'Alle Themen',
+    },
     cta: {
       title: 'Hol dir eine private KI nach Hause.',
-      text: 'Hemmia ist in der Beta. Hemmia zu Hause ist kostenlos, als Installationspaket für deinen Mac oder mit Docker; du nutzt es im Browser und in der iPhone-App, die gerade getestet wird.',
+      text: 'Hemmia ist in der Beta. Hemmia zu Hause ist kostenlos, als Installationspaket für deinen Mac oder mit Docker; du nutzt es im Browser und in der kostenlosen iPhone-App aus dem App Store.',
       start: 'Loslegen',
     },
   },
@@ -784,9 +845,37 @@ export const HOME: Record<Lang, HomeText> = {
       title: 'Prochainement',
       text: 'Prévu, sans dates : l’app Android, et des espaces partagés par la famille.',
     },
+    learn: {
+      title: 'Bon à savoir',
+      intro:
+        'Des réponses claires aux questions qu’on se pose avant d’installer une IA à la maison.',
+      items: [
+        {
+          slug: 'learn/private-ai-for-families',
+          title: 'Comment utiliser l’IA en famille, en privé ?',
+          text: 'Trois solutions comparées : leur coût, qui peut lire les discussions et le travail à prévoir.',
+        },
+        {
+          slug: 'learn/models-by-memory',
+          title: 'Quels modèles d’IA tournent sur ton ordinateur ?',
+          text: 'Des modèles locaux populaires pour 8, 16, 24 et 32 Go de mémoire, avec leur taille.',
+        },
+        {
+          slug: 'learn/ai-for-teenagers',
+          title: 'L’IA pour les ados à la maison',
+          text: 'Ce que limite un compte ado, et ce qu’aucun réglage ne peut faire.',
+        },
+        {
+          slug: 'learn/what-ai-costs-a-family',
+          title: 'Combien coûte l’IA pour une famille ?',
+          text: 'Un exemple chiffré pour quatre personnes, avec prix et sources.',
+        },
+      ],
+      more: 'Tous les sujets',
+    },
     cta: {
       title: 'Une IA privée à la maison.',
-      text: 'Hemmia est en bêta. Hemmia à la maison est gratuit, avec un installateur pour ton Mac ou avec Docker ; tu l’utilises dans le navigateur et dans l’app iPhone, actuellement en test.',
+      text: 'Hemmia est en bêta. Hemmia à la maison est gratuit, avec un installateur pour ton Mac ou avec Docker ; tu l’utilises dans le navigateur et dans l’app iPhone gratuite de l’App Store.',
       start: 'Commencer',
     },
   },
@@ -1032,9 +1121,36 @@ export const HOME: Record<Lang, HomeText> = {
       title: 'Prossimamente',
       text: 'Previsti, senza date: l’app per Android e spazi condivisi dalla famiglia.',
     },
+    learn: {
+      title: 'Buono a sapersi',
+      intro: 'Risposte chiare alle domande che ci si fa prima di mettere un’IA in casa.',
+      items: [
+        {
+          slug: 'learn/private-ai-for-families',
+          title: 'Come può una famiglia usare l’IA in privato?',
+          text: 'Tre soluzioni a confronto: quanto costano, chi può leggere le chat e quanto lavoro richiedono.',
+        },
+        {
+          slug: 'learn/models-by-memory',
+          title: 'Quali modelli di IA girano sul tuo computer?',
+          text: 'Modelli locali popolari per 8, 16, 24 e 32 GB di memoria, con le loro dimensioni.',
+        },
+        {
+          slug: 'learn/ai-for-teenagers',
+          title: 'L’IA per i ragazzi a casa',
+          text: 'Che cosa limita un account ragazzi, e che cosa nessuna impostazione può fare.',
+        },
+        {
+          slug: 'learn/what-ai-costs-a-family',
+          title: 'Quanto costa l’IA a una famiglia?',
+          text: 'Un esempio di calcolo per quattro persone, con prezzi e fonti.',
+        },
+      ],
+      more: 'Tutti gli argomenti',
+    },
     cta: {
       title: 'Porta a casa un’IA privata.',
-      text: 'Hemmia è in beta. Hemmia a casa è gratis, con un programma di installazione per il tuo Mac o con Docker; lo usi nel browser e nell’app per iPhone, ora in fase di test.',
+      text: 'Hemmia è in beta. Hemmia a casa è gratis, con un programma di installazione per il tuo Mac o con Docker; lo usi nel browser e nell’app gratuita per iPhone dall’App Store.',
       start: 'Inizia',
     },
   },

@@ -42,3 +42,5 @@ Si tu n’as pas d’ordinateur qui peut rester allumé, l’app Hemmia fonction
 Tu pourras ajouter un hub plus tard.
 
 [La confidentialité, expliquée](/fr/privacy/) · [Questions et réponses](/fr/faq/)
+
+D’autres solutions, comparées : [Comment utiliser l’IA en famille, en privé ?](/fr/learn/private-ai-for-families/)

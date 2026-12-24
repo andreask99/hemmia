@@ -42,3 +42,5 @@ If you don't have a computer that can stay on, the Hemmia app also works on its 
 You can add a hub later.
 
 [Privacy, explained](/privacy/) · [Questions and answers](/faq/)
+
+Other ways, compared: [How can a family use AI privately?](/learn/private-ai-for-families/)

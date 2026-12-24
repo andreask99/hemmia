@@ -29,6 +29,7 @@ interface RenderModule {
     data: {
       downloads: unknown[];
       shots: Readonly<Record<string, { width: number; height: number }>>;
+      models: unknown;
       titles: Readonly<Record<string, string>>;
     },
   ) => string;
@@ -46,6 +47,9 @@ interface RenderModule {
     body: string;
   };
   llmsTxt: (pages: unknown[]) => string;
+  SiteModels: { parse: (data: unknown) => unknown };
+  modelsCsv: (data: unknown) => string;
+  CSV_PATH: string;
   pagePath: (lang: Lang, slug: string) => string;
   LANGS: readonly Lang[];
 }
@@ -99,8 +103,13 @@ for (const lang of mod.LANGS) {
     const slug = rel === 'index' ? '' : rel.replace(/\/index$/, '');
     const { header, body } = mod.parseContent(readFileSync(file, 'utf8'), relative(ROOT, file));
     if (header.draft === 'true' && process.env.SITE_DRAFTS !== '1') continue;
-    // The home page's words are in home.ts.
-    const updated = lastChange(file, ...(slug === '' ? [join(ROOT, 'src', 'home.ts')] : []));
+    // The home page's words are in home.ts, the model tables in models.json.
+    const more: Record<string, string> = {
+      '': join(ROOT, 'src', 'home.ts'),
+      'learn/models-by-memory': join(ROOT, 'content', 'models.json'),
+    };
+    const extra = more[slug];
+    const updated = lastChange(file, ...(extra ? [extra] : []));
     pages.push({ lang, slug, header, body, updated });
   }
 }
@@ -111,6 +120,10 @@ const downloads = mod.parseDownloads(
 );
 const shotsFile = join(ROOT, 'content', 'screenshots.json');
 const shots = mod.Screenshots.parse(JSON.parse(readFileSync(shotsFile, 'utf8')));
+const modelsFile = join(ROOT, 'content', 'models.json');
+const models = mod.SiteModels.parse(JSON.parse(readFileSync(modelsFile, 'utf8')));
+mkdirSync(dirname(join(DIST, mod.CSV_PATH)), { recursive: true });
+writeFileSync(join(DIST, mod.CSV_PATH), mod.modelsCsv(models));
 const existing = new Set(pages.filter((p) => p.lang === 'en').map((p) => p.slug));
 for (const page of pages) {
   const { lang, slug, header } = page;
@@ -120,7 +133,7 @@ for (const page of pages) {
   const path = mod.pagePath(lang, slug);
   const out = join(DIST, path, 'index.html');
   mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, mod.renderPage(page, assets, existing, { downloads, shots, titles }));
+  writeFileSync(out, mod.renderPage(page, assets, existing, { downloads, shots, models, titles }));
   urls.push({ path, updated: page.updated });
   if (slug.startsWith('news/') && header.date)
     news.push({ lang, path, title: header.title, date: header.date });

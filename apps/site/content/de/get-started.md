@@ -33,3 +33,5 @@ Richte einen Hub auf einem Computer ein, der eingeschaltet bleibt. Er nutzt loka
 | Wer es nutzen kann | Nur du | Die ganze Familie, auf jedem Gerät |
 | Lokale Modelle | Nein | Ja |
 | Wo deine Chats liegen | Auf deinem Telefon | Auf dem Hub |
+
+Noch unsicher? [Passt Hemmia zu dir?](/de/learn/is-hemmia-for-you/)

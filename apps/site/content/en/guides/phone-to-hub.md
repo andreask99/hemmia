@@ -47,3 +47,5 @@ Hemmia also works in the phone's browser, without the app. Open the copied link 
 ## Removing a phone
 
 In **Settings → Account → Devices**, remove a phone you no longer use or have lost. It is signed out at once and needs a new code to come back.
+
+Already using Ollama? [Use Ollama on your iPhone, for the whole family](/learn/ollama-on-iphone/)

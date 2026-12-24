@@ -33,3 +33,5 @@ Set up a hub on a computer that stays on. It runs local models, gives everyone i
 | Who can use it | Just you | The whole family, on every device |
 | Local models | No | Yes |
 | Where your chats are stored | On your phone | On the hub |
+
+Not sure yet? [Is Hemmia right for you?](/learn/is-hemmia-for-you/)

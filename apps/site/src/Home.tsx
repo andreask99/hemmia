@@ -47,6 +47,11 @@ export function Home({
   const how = link('how-it-works');
   const start = link('get-started') ?? how ?? pagePath(lang, '');
   const faq = link('faq');
+  const learn = link('learn');
+  const topics = t.learn.items.flatMap((i) => {
+    const href = link(i.slug);
+    return href ? [{ ...i, href }] : [];
+  });
   return (
     <div className="home">
       <section className="h-hero">
@@ -276,7 +281,31 @@ export function Home({
         </div>
       </section>
 
-      <section className="h-alt h-cta">
+      {learn && topics.length > 0 && (
+        <section className="h-alt">
+          <div className="h-wrap">
+            <div className="h-head">
+              <h2>{t.learn.title}</h2>
+              <p>{t.learn.intro}</p>
+            </div>
+            <div className="h-grid h-grid-2">
+              {topics.map((i) => (
+                <div key={i.slug} className="h-card h-ask">
+                  <h3>
+                    <a href={i.href}>{i.title}</a>
+                  </h3>
+                  <p>{i.text}</p>
+                </div>
+              ))}
+            </div>
+            <p className="h-more">
+              <a href={learn}>{t.learn.more} →</a>
+            </p>
+          </div>
+        </section>
+      )}
+
+      <section className={learn ? 'h-cta' : 'h-alt h-cta'}>
         <div className="h-wrap">
           <GhostPose pose="house" size={96} />
           <h2>{t.cta.title}</h2>

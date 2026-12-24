@@ -56,3 +56,5 @@ In **Limite mensile in dollari USA**, Hemmia può smettere di usare i modelli cl
 <!-- note -->
 Solo le chat in cui scegli un modello cloud vanno al fornitore, con ciò che serve al modello per rispondere: la chat fino a quel punto, le sue foto e i documenti. Le chat con i modelli locali non lasciano mai la casa.
 <!-- /note -->
+
+Dimensioni e memoria necessaria di 50 modelli: [Quali modelli di IA girano con 8, 16, 24 o 32 GB?](/it/learn/models-by-memory/)

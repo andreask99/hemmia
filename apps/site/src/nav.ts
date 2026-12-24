@@ -38,6 +38,10 @@ export const HEADER_NAV: readonly NavItem[] = [
 export const FOOTER_NAV: readonly NavItem[] = [
   { target: 'faq', label: { en: 'FAQ', de: 'Fragen', fr: 'FAQ', it: 'FAQ' } },
   { target: 'help', label: { en: 'Help', de: 'Hilfe', fr: 'Aide', it: 'Aiuto' } },
+  {
+    target: 'learn',
+    label: { en: 'Good to know', de: 'Gut zu wissen', fr: 'Bon à savoir', it: 'Buono a sapersi' },
+  },
   { target: 'news', label: { en: 'News', de: 'Neuigkeiten', fr: 'Actualités', it: 'Novità' } },
   { target: 'press', label: { en: 'Press', de: 'Presse', fr: 'Presse', it: 'Stampa' } },
   {

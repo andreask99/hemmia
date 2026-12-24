@@ -33,3 +33,5 @@ Configura un hub su un computer che resta acceso. Esegue modelli locali, dà a o
 | Chi può usarlo | Solo tu | Tutta la famiglia, su ogni dispositivo |
 | Modelli locali | No | Sì |
 | Dove sono salvate le chat | Sul tuo telefono | Sull’hub |
+
+Ancora in dubbio? [Hemmia fa per te?](/it/learn/is-hemmia-for-you/)

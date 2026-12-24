@@ -44,3 +44,5 @@ Ognuno vede i propri dispositivi in **Impostazioni → Account → Dispositivi**
 ## Eliminare un account
 
 Ognuno può eliminare il proprio account con tutto il suo contenuto in **Impostazioni → Account → Elimina account**, con la propria passphrase. Un admin può eliminare l’account di un altro in **Impostazioni → Famiglia → Elimina**, con la propria passphrase. L’eliminazione è definitiva. Un hub ha sempre almeno un admin.
+
+Che cosa limita un account ragazzi, e che cosa non può fare: [L’IA per i ragazzi a casa](/it/learn/ai-for-teenagers/)

@@ -56,3 +56,5 @@ Sous **Limite mensuelle en dollars US**, Hemmia peut arrêter d’utiliser les m
 <!-- note -->
 Seules les discussions où tu choisis un modèle cloud partent chez le fournisseur, avec ce dont le modèle a besoin pour répondre : la discussion jusqu’ici, ses photos et documents. Les discussions avec les modèles locaux ne quittent jamais la maison.
 <!-- /note -->
+
+Taille et mémoire nécessaire de 50 modèles : [Quels modèles d’IA tournent avec 8, 16, 24 ou 32 Go ?](/fr/learn/models-by-memory/)

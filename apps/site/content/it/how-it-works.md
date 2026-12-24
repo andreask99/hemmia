@@ -42,3 +42,5 @@ Se non hai un computer che può restare acceso, l’app Hemmia funziona anche da
 Un hub puoi aggiungerlo più tardi.
 
 [La privacy, spiegata](/it/privacy/) · [Domande e risposte](/it/faq/)
+
+Altre soluzioni a confronto: [Come può una famiglia usare l’IA in privato?](/it/learn/private-ai-for-families/)

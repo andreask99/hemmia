@@ -57,3 +57,5 @@ Tratta la chiave come una password: chi ce l’ha può usare il tuo credito. Non
 - Sul telefono, Hemmia conserva la chiave nel portachiavi sicuro del telefono e la mostra solo accorciata. Non è nelle esportazioni delle chat.
 - Se pensi che qualcun altro abbia la tua chiave, eliminala nella console del fornitore e creane una nuova. Poi usa **Sostituisci** nelle impostazioni di Hemmia.
 - Usa una chiave per dispositivo o per hub. Così puoi eliminarne una senza toccare le altre.
+
+Un esempio di calcolo per quattro persone: [Quanto costa l’IA a una famiglia?](/it/learn/what-ai-costs-a-family/)

@@ -6,6 +6,7 @@ import { DownloadCards } from './DownloadCards.tsx';
 import { GhostPose } from './ghosts.tsx';
 import { Home } from './Home.tsx';
 import type { Download } from './downloads.ts';
+import type { SiteModels } from './models.ts';
 import type { ShotSize } from './screenshots.ts';
 import { type Crumb, jsonForScript, structuredData, updatedText } from './seo.ts';
 
@@ -14,6 +15,8 @@ export interface SiteData {
   downloads: Download[];
   /** Screenshots that have images, with their size (content/screenshots.json). */
   shots: Readonly<Record<string, ShotSize>>;
+  /** The model tables (content/models.json). */
+  models: SiteModels;
   /** Page titles by slug, in this page's language (for the breadcrumbs). */
   titles: Readonly<Record<string, string>>;
 }
@@ -68,6 +71,7 @@ export function renderPage(
             blocks={parseBlocks(page.body)}
             lang={page.lang}
             shots={data.shots}
+            models={data.models}
             download={<DownloadCards items={data.downloads} lang={page.lang} />}
           />
           {updated && <p className="updated">{updated}</p>}
@@ -115,4 +119,5 @@ export function renderNotFound(assets: RenderAssets, existing: ReadonlySet<strin
 export { parseContent, pagePath, LANGS } from './content.ts';
 export { parseDownloads } from './downloads.ts';
 export { Screenshots } from './screenshots.ts';
+export { CSV_PATH, modelsCsv, SiteModels } from './models.ts';
 export { llmsTxt } from './seo.ts';

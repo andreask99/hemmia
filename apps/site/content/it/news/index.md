@@ -1,0 +1,14 @@
+---
+title: Novità
+metaTitle: Novità di Hemmia: versioni e modifiche
+description: Le novità di Hemmia, la chat IA privata per le famiglie: versioni dell’app per iPhone e dell’hub per Mac e Docker, con le modifiche più importanti.
+nav: news
+order: 300
+---
+
+# Novità
+
+- **20 dicembre 2026:** [Hemmia 0.5.4: Qwen 4 e notifiche più affidabili](/it/news/hemmia-0-5-4/)
+- **19 dicembre 2026:** [L’app Hemmia è nell’App Store](/it/news/iphone-app-in-the-app-store/)
+
+Ogni versione con tutte le modifiche è [su GitHub](https://github.com/andreask99/hemmia/releases) (in inglese). C’è anche un [feed delle novità](/feed.xml).

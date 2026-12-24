@@ -33,3 +33,5 @@ Installe un hub sur un ordinateur qui reste allumé. Il fait tourner des modèle
 | Qui peut l’utiliser | Toi seul | Toute la famille, sur tous les appareils |
 | Modèles locaux | Non | Oui |
 | Où tes discussions sont stockées | Sur ton téléphone | Sur le hub |
+
+Tu hésites encore ? [Hemmia est-il fait pour toi ?](/fr/learn/is-hemmia-for-you/)

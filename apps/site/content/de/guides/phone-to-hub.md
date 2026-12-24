@@ -47,3 +47,5 @@ Hemmia funktioniert auch ohne App im Browser des Telefons. Öffne den kopierten 
 ## Ein Telefon entfernen
 
 Unter **Einstellungen → Konto → Geräte** entfernst du ein Telefon, das du nicht mehr nutzt oder verloren hast. Es wird sofort abgemeldet und braucht einen neuen Code, um sich wieder anzumelden.
+
+Nutzt du schon Ollama? [Ollama auf dem iPhone nutzen, für die ganze Familie](/de/learn/ollama-on-iphone/)

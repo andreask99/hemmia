@@ -23,6 +23,7 @@ export const Header = z
       'how',
       'privacy',
       'guides',
+      'learn',
       'download',
       'help',
       'faq',

@@ -47,3 +47,5 @@ Hemmia fonctionne aussi sans app, dans le navigateur du téléphone. Ouvre le li
 ## Retirer un téléphone
 
 Dans **Réglages → Compte → Appareils**, retire un téléphone que tu n’utilises plus ou que tu as perdu. Il est déconnecté tout de suite et a besoin d’un nouveau code pour revenir.
+
+Tu utilises déjà Ollama ? [Utiliser Ollama sur ton iPhone, pour toute la famille](/fr/learn/ollama-on-iphone/)

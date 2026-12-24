@@ -1,0 +1,456 @@
+{
+  "catalogueDate": "2026-12-23",
+  "models": [
+    {
+      "model": "deepseek-r1:1.5b",
+      "name": "Deepseek R1 1.5B",
+      "downloadBytes": 1117322768,
+      "estimateGiB": 3.2,
+      "computerGB": 8,
+      "vision": false,
+      "pulls": 96200000
+    },
+    {
+      "model": "deepseek-r1:8b",
+      "name": "Deepseek R1 8B",
+      "downloadBytes": 5225376047,
+      "estimateGiB": 7.6,
+      "computerGB": 12,
+      "vision": false,
+      "pulls": 96200000
+    },
+    {
+      "model": "deepseek-r1:14b",
+      "name": "Deepseek R1 14B",
+      "downloadBytes": 9000000000,
+      "estimateGiB": 11.6,
+      "computerGB": 24,
+      "vision": false,
+      "pulls": 96200000
+    },
+    {
+      "model": "deepseek-r1:32b",
+      "name": "Deepseek R1 32B",
+      "downloadBytes": 20000000000,
+      "estimateGiB": 23.4,
+      "computerGB": 48,
+      "vision": false,
+      "pulls": 96200000
+    },
+    {
+      "model": "deepseek-r1:70b",
+      "name": "Deepseek R1 70B",
+      "downloadBytes": 43000000000,
+      "estimateGiB": 48.1,
+      "computerGB": 96,
+      "vision": false,
+      "pulls": 96200000
+    },
+    {
+      "model": "qwen3:14b",
+      "name": "Qwen 3 14B",
+      "downloadBytes": 9300000000,
+      "estimateGiB": 12,
+      "computerGB": 24,
+      "vision": false,
+      "pulls": 48800000
+    },
+    {
+      "model": "qwen3:235b",
+      "name": "Qwen 3 235B",
+      "downloadBytes": 142154087123,
+      "estimateGiB": 154.3,
+      "computerGB": 256,
+      "vision": false,
+      "pulls": 48800000
+    },
+    {
+      "model": "gemma3:4b",
+      "name": "Gemma 3 4B",
+      "downloadBytes": 3400000000,
+      "estimateGiB": 4.4,
+      "computerGB": 8,
+      "vision": true,
+      "pulls": 42800000
+    },
+    {
+      "model": "mistral:7b",
+      "name": "Mistral 7B",
+      "downloadBytes": 4400000000,
+      "estimateGiB": 6.7,
+      "computerGB": 12,
+      "vision": false,
+      "pulls": 34500000
+    },
+    {
+      "model": "gemma4:e4b",
+      "name": "Gemma 4 E4B",
+      "downloadBytes": 9500000000,
+      "estimateGiB": 12.2,
+      "computerGB": 24,
+      "vision": true,
+      "pulls": 32000000
+    },
+    {
+      "model": "gemma4:12b",
+      "name": "Gemma 4 12B",
+      "downloadBytes": 8021618941,
+      "estimateGiB": 10.6,
+      "computerGB": 16,
+      "vision": true,
+      "pulls": 32000000
+    },
+    {
+      "model": "gemma4:26b",
+      "name": "Gemma 4 26B",
+      "downloadBytes": 19000000000,
+      "estimateGiB": 22.3,
+      "computerGB": 32,
+      "vision": true,
+      "pulls": 32000000
+    },
+    {
+      "model": "gemma4:31b",
+      "name": "Gemma 4 31B",
+      "downloadBytes": 20385458234,
+      "estimateGiB": 23.8,
+      "computerGB": 48,
+      "vision": true,
+      "pulls": 32000000
+    },
+    {
+      "model": "qwen3.5:2b",
+      "name": "Qwen 3.5 2B",
+      "downloadBytes": 3100000000,
+      "estimateGiB": 5.3,
+      "computerGB": 8,
+      "vision": true,
+      "pulls": 31000000
+    },
+    {
+      "model": "qwen3.5:4b",
+      "name": "Qwen 3.5 4B",
+      "downloadBytes": 4000000000,
+      "estimateGiB": 6.3,
+      "computerGB": 12,
+      "vision": true,
+      "pulls": 31000000
+    },
+    {
+      "model": "qwen3.5:9b",
+      "name": "Qwen 3.5 9B",
+      "downloadBytes": 7600000000,
+      "estimateGiB": 10.1,
+      "computerGB": 16,
+      "vision": true,
+      "pulls": 31000000
+    },
+    {
+      "model": "qwen3.5:122b",
+      "name": "Qwen 3.5 122B",
+      "downloadBytes": 81370036360,
+      "estimateGiB": 89.1,
+      "computerGB": 128,
+      "vision": true,
+      "pulls": 31000000
+    },
+    {
+      "model": "gpt-oss:20b",
+      "name": "GPT OSS 20B",
+      "downloadBytes": 14000000000,
+      "estimateGiB": 17,
+      "computerGB": 32,
+      "vision": false,
+      "pulls": 16800000
+    },
+    {
+      "model": "gpt-oss:120b",
+      "name": "GPT OSS 120B",
+      "downloadBytes": 65369819583,
+      "estimateGiB": 72,
+      "computerGB": 128,
+      "vision": false,
+      "pulls": 16800000
+    },
+    {
+      "model": "qwen3-coder:30b",
+      "name": "Qwen 3 Coder 30B",
+      "downloadBytes": 19000000000,
+      "estimateGiB": 22.3,
+      "computerGB": 32,
+      "vision": false,
+      "pulls": 12300000
+    },
+    {
+      "model": "qwen3-coder:480b",
+      "name": "Qwen 3 Coder 480B",
+      "downloadBytes": 290058836445,
+      "estimateGiB": 312.7,
+      "computerGB": 512,
+      "vision": false,
+      "pulls": 12300000
+    },
+    {
+      "model": "qwen3.8:27b",
+      "name": "Qwen 3.8 27B",
+      "downloadBytes": 19000000000,
+      "estimateGiB": 22.3,
+      "computerGB": 32,
+      "vision": true,
+      "pulls": 9400000
+    },
+    {
+      "model": "qwen3-vl:4b",
+      "name": "Qwen 3 VL 4B",
+      "downloadBytes": 3336619180,
+      "estimateGiB": 5.6,
+      "computerGB": 8,
+      "vision": true,
+      "pulls": 8400000
+    },
+    {
+      "model": "qwen3-vl:8b",
+      "name": "Qwen 3 VL 8B",
+      "downloadBytes": 6200000000,
+      "estimateGiB": 8.6,
+      "computerGB": 16,
+      "vision": true,
+      "pulls": 8400000
+    },
+    {
+      "model": "qwen3-vl:32b",
+      "name": "Qwen 3 VL 32B",
+      "downloadBytes": 21000000000,
+      "estimateGiB": 24.5,
+      "computerGB": 48,
+      "vision": true,
+      "pulls": 8400000
+    },
+    {
+      "model": "qwen3-vl:235b",
+      "name": "Qwen 3 VL 235B",
+      "downloadBytes": 143268653711,
+      "estimateGiB": 155.4,
+      "computerGB": 256,
+      "vision": true,
+      "pulls": 8400000
+    },
+    {
+      "model": "mistral-nemo:12b",
+      "name": "Mistral Nemo 12B",
+      "downloadBytes": 7100000000,
+      "estimateGiB": 9.6,
+      "computerGB": 16,
+      "vision": false,
+      "pulls": 5900000
+    },
+    {
+      "model": "devstral-small-2:24b",
+      "name": "Devstral Small 2 24B",
+      "downloadBytes": 15177374099,
+      "estimateGiB": 18.3,
+      "computerGB": 32,
+      "vision": true,
+      "pulls": 3000000
+    },
+    {
+      "model": "gemma3n:e2b",
+      "name": "Gemma3n E2B",
+      "downloadBytes": 7836324540,
+      "estimateGiB": 10.4,
+      "computerGB": 16,
+      "vision": true,
+      "pulls": 2700000
+    },
+    {
+      "model": "gemma3n:e4b",
+      "name": "Gemma3n E4B",
+      "downloadBytes": 9800000000,
+      "estimateGiB": 12.5,
+      "computerGB": 24,
+      "vision": true,
+      "pulls": 2700000
+    },
+    {
+      "model": "qwen4:35b-a3b",
+      "name": "Qwen 4 35B",
+      "downloadBytes": 37000000000,
+      "estimateGiB": 28.3,
+      "computerGB": 32,
+      "vision": true,
+      "pulls": 2000000
+    },
+    {
+      "model": "ministral-3:3b",
+      "name": "Ministral 3 3B",
+      "downloadBytes": 3000000000,
+      "estimateGiB": 5.2,
+      "computerGB": 8,
+      "vision": true,
+      "pulls": 1800000
+    },
+    {
+      "model": "ministral-3:8b",
+      "name": "Ministral 3 8B",
+      "downloadBytes": 6022236616,
+      "estimateGiB": 8.4,
+      "computerGB": 16,
+      "vision": true,
+      "pulls": 1800000
+    },
+    {
+      "model": "ministral-3:14b",
+      "name": "Ministral 3 14B",
+      "downloadBytes": 9100000000,
+      "estimateGiB": 11.7,
+      "computerGB": 24,
+      "vision": true,
+      "pulls": 1800000
+    },
+    {
+      "model": "lfm2.5-thinking:1.2b",
+      "name": "LFM 2.5 Thinking 1.2B",
+      "downloadBytes": 731163903,
+      "estimateGiB": 2.8,
+      "computerGB": 8,
+      "vision": false,
+      "pulls": 1300000
+    },
+    {
+      "model": "devstral:24b",
+      "name": "Devstral 24B",
+      "downloadBytes": 14333928046,
+      "estimateGiB": 17.4,
+      "computerGB": 32,
+      "vision": false,
+      "pulls": 1200000
+    },
+    {
+      "model": "lfm2:24b",
+      "name": "LFM 2 24B",
+      "downloadBytes": 14415742358,
+      "estimateGiB": 17.4,
+      "computerGB": 32,
+      "vision": false,
+      "pulls": 1200000
+    },
+    {
+      "model": "nemotron-3-nano:4b",
+      "name": "Nemotron 3 Nano 4B",
+      "downloadBytes": 2900000000,
+      "estimateGiB": 5.1,
+      "computerGB": 8,
+      "vision": false,
+      "pulls": 1100000
+    },
+    {
+      "model": "nemotron-3-nano:30b",
+      "name": "Nemotron 3 Nano 30B",
+      "downloadBytes": 24271934866,
+      "estimateGiB": 28,
+      "computerGB": 48,
+      "vision": false,
+      "pulls": 1100000
+    },
+    {
+      "model": "ornith:9b",
+      "name": "Ornith 9B",
+      "downloadBytes": 5629110568,
+      "estimateGiB": 8,
+      "computerGB": 12,
+      "vision": false,
+      "pulls": 889800
+    },
+    {
+      "model": "ornith:35b",
+      "name": "Ornith 35B",
+      "downloadBytes": 21166759599,
+      "estimateGiB": 24.7,
+      "computerGB": 48,
+      "vision": false,
+      "pulls": 889800
+    },
+    {
+      "model": "granite4.1:3b",
+      "name": "Granite 4.1 3B",
+      "downloadBytes": 2100000000,
+      "estimateGiB": 4.2,
+      "computerGB": 8,
+      "vision": false,
+      "pulls": 796400
+    },
+    {
+      "model": "granite4.1:8b",
+      "name": "Granite 4.1 8B",
+      "downloadBytes": 5347933017,
+      "estimateGiB": 7.7,
+      "computerGB": 12,
+      "vision": false,
+      "pulls": 796400
+    },
+    {
+      "model": "granite4.1:30b",
+      "name": "Granite 4.1 30B",
+      "downloadBytes": 17490259354,
+      "estimateGiB": 20.7,
+      "computerGB": 32,
+      "vision": false,
+      "pulls": 796400
+    },
+    {
+      "model": "lfm3:1.7b",
+      "name": "LFM 3 1.7B",
+      "downloadBytes": 1700000000,
+      "estimateGiB": 3.8,
+      "computerGB": 8,
+      "vision": false,
+      "pulls": 195300
+    },
+    {
+      "model": "lfm3-vl:2b",
+      "name": "LFM 3 VL 2B",
+      "downloadBytes": 1700000000,
+      "estimateGiB": 3.8,
+      "computerGB": 8,
+      "vision": true,
+      "pulls": 113900
+    },
+    {
+      "model": "bonsai-2:9b",
+      "name": "Bonsai 2 9B",
+      "downloadBytes": 3200000000,
+      "estimateGiB": 5.4,
+      "computerGB": 8,
+      "vision": true,
+      "pulls": 326100
+    },
+    {
+      "model": "bonsai-2:27b",
+      "name": "Bonsai 2 27B",
+      "downloadBytes": 8300000000,
+      "estimateGiB": 10.9,
+      "computerGB": 16,
+      "vision": true,
+      "pulls": 326100
+    },
+    {
+      "model": "nemotron-3.5-bolt:e2b",
+      "name": "Nemotron 3.5 Bolt E2B",
+      "downloadBytes": 4100000000,
+      "estimateGiB": 6.4,
+      "computerGB": 12,
+      "vision": true,
+      "pulls": 170200
+    },
+    {
+      "model": "nemotron-3.5-bolt:e4b",
+      "name": "Nemotron 3.5 Bolt E4B",
+      "downloadBytes": 7908813050,
+      "estimateGiB": 10.5,
+      "computerGB": 16,
+      "vision": true,
+      "pulls": 170200
+    }
+  ],
+  "benchmark": null
+}

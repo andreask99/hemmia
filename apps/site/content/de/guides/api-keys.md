@@ -57,3 +57,5 @@ Behandle den Schlüssel wie ein Passwort: Wer ihn hat, kann dein Guthaben verbra
 - Auf dem Telefon bewahrt Hemmia den Schlüssel im sicheren Schlüsselbund des Telefons auf und zeigt ihn nur gekürzt. In Chat-Exporten ist er nicht enthalten.
 - Wenn du glaubst, dass jemand anderes deinen Schlüssel hat, lösche ihn in der Console des Anbieters und erstelle einen neuen. Tippe dann in Hemmias Einstellungen auf **Ersetzen** und füge den neuen ein.
 - Nimm einen Schlüssel pro Gerät oder Hub. Dann kannst du einen löschen, ohne dass die anderen betroffen sind.
+
+Ein Rechenbeispiel für vier Personen: [Was kostet KI für eine Familie?](/de/learn/what-ai-costs-a-family/)

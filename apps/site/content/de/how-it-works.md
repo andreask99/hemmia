@@ -42,3 +42,5 @@ Wenn du keinen Computer hast, der anbleiben kann, funktioniert die Hemmia-App au
 Einen Hub kannst du später dazunehmen.
 
 [Datenschutz, einfach erklärt](/de/privacy/) · [Fragen und Antworten](/de/faq/)
+
+Andere Wege im Vergleich: [Wie nutzt eine Familie KI privat?](/de/learn/private-ai-for-families/)

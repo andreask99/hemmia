@@ -56,3 +56,5 @@ Unter **Monatliches Limit in US-Dollar** hört Hemmia auf, Cloud-Modelle für di
 <!-- note -->
 Nur Chats, in denen du ein Cloud-Modell wählst, gehen an den Anbieter, mit dem, was das Modell zum Antworten braucht: dem bisherigen Chat samt Fotos und Dokumenten. Chats mit lokalen Modellen verlassen das Haus nie.
 <!-- /note -->
+
+Größe und Speicherbedarf von 50 Modellen: [Welche KI-Modelle laufen mit 8, 16, 24 oder 32 GB?](/de/learn/models-by-memory/)
