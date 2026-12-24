@@ -1,6 +1,7 @@
 ---
 title: Datenschutz und Sicherheit, einfach erklärt
-description: Was auf deinen Geräten bleibt, was an einen KI-Anbieter geht, was unser Relay sieht und was diese Website aufbewahrt.
+metaTitle: Privater KI-Chat: Wer sieht was? · Hemmia
+description: Wer kann deine KI-Chats lesen? Was auf deinen Geräten bleibt, was wann an einen KI-Anbieter geht und was unser Relay sieht und was nicht.
 nav: privacy
 order: 20
 ---

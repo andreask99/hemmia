@@ -1,13 +1,14 @@
 ---
 title: Familie einladen
-description: Gib jeder Person ihr eigenes Konto per QR-Code oder Link und verwalte Konten und Geräte.
+metaTitle: Eine KI, ein Konto für jedes Familienmitglied · Hemmia
+description: Eine KI zu Hause mit der Familie teilen: jede Person per QR-Code oder Link einladen, Grenzen für Jugendliche setzen, Konten und Geräte verwalten.
 nav: guides
 order: 70
 ---
 
 # Familie einladen
 
-Alle bekommen ihr eigenes Konto mit eigener Passphrase. Admins verwalten die Konten, aber niemand außer der Person selbst kann ihre Chats lesen.
+Mit Hemmia teilt sich eine Familie eine KI zu Hause, und jede Person hat ihr eigenes Konto, ihre eigene Passphrase und ihre privaten Chats. Du lädst sie per QR-Code oder Link ein. Admins verwalten die Konten, können aber die Chats der anderen nicht lesen.
 
 <!-- steps -->
 ## Einladung erstellen

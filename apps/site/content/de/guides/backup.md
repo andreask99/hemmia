@@ -7,6 +7,8 @@ order: 80
 
 # Sicherung und Wiederherstellung
 
+Zwei Dinge schützen deine Chats: dein Wiederherstellungscode, falls du die Passphrase vergisst, und eine Sicherung des Datenordners, falls der Computer kaputtgeht. Hier steht beides, und wie du auf einen neuen Computer umziehst.
+
 ## Dein Wiederherstellungscode
 
 Wenn du dein Konto anlegst, zeigt Hemmia einmal einen Wiederherstellungscode. Vergisst du deine Passphrase, ist dieser Code der einzige Weg zurück in dein Konto. Niemand sonst kann sie für dich zurücksetzen, auch kein Admin.

@@ -1,11 +1,14 @@
 ---
 title: Unterwegs
-description: Deinen Hub mit Hemmia Connect oder Tailscale von deinen Telefonen aus erreichen. Was das Relay sieht und was nicht.
+metaTitle: Die KI zu Hause von überall erreichen, ohne offene Ports · Hemmia
+description: Die KI auf deinem Computer zu Hause unterwegs auf dem Telefon nutzen, ohne Ports am Router zu öffnen: mit Hemmia Connect oder Tailscale.
 nav: guides
 order: 75
 ---
 
 # Unterwegs
+
+Du kannst deine KI zu Hause überall auf dem Telefon nutzen, ohne Ports am Router zu öffnen: Schalte Hemmia Connect ein oder nimm dein eigenes Tailscale-Netz.
 
 Dein Hub antwortet nur auf seinem eigenen Computer. Damit deine Telefone ihn erreichen, zu Hause und unterwegs, wählst du bei der Einrichtung (Schritt **Unterwegs**) oder später unter **Einstellungen → System → Fernzugriff** einen von drei Wegen.
 

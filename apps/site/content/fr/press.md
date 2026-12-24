@@ -3,14 +3,13 @@ title: Kit presse
 description: Des descriptions courtes de Hemmia, des faits, les fichiers du logo et des captures d’écran pour articles et vidéos.
 nav: press
 order: 95
-draft: true
 ---
 
 # Kit presse
 
 ## En une phrase
 
-Hemmia est une IA privée pour toi et ta famille, qui tourne sur ton propre ordinateur ou tout simplement sur ton téléphone, avec les modèles que tu choisis.
+Hemmia est un chat IA privé, gratuit et open source pour les familles. Il tourne à la maison sur un Mac ou avec Docker, utilise des modèles d’IA locaux via Ollama ou LM Studio et donne à chacun son propre compte chiffré. Une app iPhone est incluse.
 
 ## En un paragraphe
 
@@ -23,7 +22,9 @@ Hemmia est une IA privée pour toi et ta famille, à la maison. Elle tourne sur 
 - **Modèles :** des modèles locaux via Ollama ou LM Studio ; des modèles cloud d’Anthropic et d’OpenAI avec ta propre clé (sur un hub aussi OpenRouter).
 - **Plateformes :** iPhone (l’iPad fait tourner l’app iPhone) ; hub sur un Mac avec puce Apple, ou avec Docker sous Linux, Windows ou sur un NAS. Android est prévu.
 - **Langues :** anglais, allemand, français et italien.
-- **Prix :** gratuit. Si tu utilises des modèles cloud, tu paies directement le fournisseur ; Hemmia n’ajoute rien. <!-- CHECK: owner's decision on money (MARKETING.md §9) -->
+- **Prix :** gratuit. Le seul supplément payant facultatif est Hemmia Connect (gratuit pendant la bêta, puis 29 € par an et par hub, selon nos plans actuels). Les modèles cloud se paient directement au fournisseur ; Hemmia n’ajoute rien.
+- **Disponibilité :** en bêta depuis novembre 2026 ; l’app iPhone est dans l’[App Store](https://apps.apple.com/app/id6832075318) depuis décembre 2026.
+- **Créé par :** Andreas Kalkum, développeur indépendant.
 - **Licence :** AGPL-3.0, code source sur [GitHub](https://github.com/andreask99/hemmia).
 - **Pas de pistage :** pas de compte chez nous, pas de statistiques dans l’app ni sur ce site.
 
@@ -56,4 +57,4 @@ Prises dans la vraie app avec des données de démo inventées. Chacune est un f
 
 ## Contact
 
-<!-- CHECK: press contact address on the website domain (P10.7) -->
+Questions, interviews ou autres images : andreas.apps@icloud.com.

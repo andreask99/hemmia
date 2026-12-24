@@ -1,6 +1,7 @@
 ---
 title: Loslegen
-description: Hemmia auf dem Telefon mit deinem eigenen Schlüssel oder zu Hause für die ganze Familie. Was passt zu dir?
+metaTitle: Eigene private KI einrichten: zu Hause oder iPhone · Hemmia
+description: Zwei Wege zur privaten KI: auf dem iPhone mit deinem eigenen Schlüssel oder zu Hause für die ganze Familie mit lokalen Modellen. Was passt zu dir?
 nav: start
 order: 5
 ---

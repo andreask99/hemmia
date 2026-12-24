@@ -1,6 +1,7 @@
 ---
 title: How it works
-description: Your own AI on a computer at home, the Hemmia app on your phones, and the two ways they reach each other.
+metaTitle: How a private AI at home works · Hemmia
+description: How Hemmia works: AI models run on a computer in your home, the family uses them from phones and browsers, and an encrypted connection links the two.
 nav: how
 order: 10
 ---

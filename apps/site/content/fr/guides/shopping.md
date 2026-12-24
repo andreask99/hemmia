@@ -1,6 +1,7 @@
 ---
 title: Liste de courses
-description: Les recettes de n’importe quel pays deviennent une liste de courses pour tes magasins. La partager avec la famille et cocher ce que tu as déjà.
+metaTitle: D’une recette à une liste de courses partagée · Hemmia
+description: Demande une recette à l’IA et obtiens une liste de courses partagée en famille : quantités dans tes unités, emballages habituels, ce que tu as déjà coché.
 nav: guides
 order: 72
 ---

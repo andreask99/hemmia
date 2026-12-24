@@ -1,6 +1,7 @@
 ---
 title: Getting an API key
-description: Create a key at Anthropic or OpenAI, set a monthly spending limit and keep the key safe.
+metaTitle: Get an Anthropic or OpenAI API key, with a limit · Hemmia
+description: How to create an API key at Anthropic or OpenAI step by step, set a monthly spending limit, and keep the key safe.
 nav: guides
 order: 20
 ---

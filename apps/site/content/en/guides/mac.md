@@ -1,13 +1,14 @@
 ---
 title: Set up Hemmia on a Mac
-description: Install the hub on a Mac with Apple silicon, set it up in your browser and connect your phone.
+metaTitle: Run a private AI on your Mac for the whole family · Hemmia
+description: Step by step: install Hemmia on a Mac with Apple silicon, choose a local AI model that fits its memory, and connect the family’s phones.
 nav: guides
 order: 20
 ---
 
 # Set up Hemmia on a Mac
 
-The hub is the computer at home that runs Hemmia for your family. A Mac works well: it is quiet, uses little power, and Macs with Apple silicon run local AI models fast.
+With Hemmia, one Mac at home gives the whole family a private AI. The Mac runs the AI models and keeps the chats; everyone uses it from their phone or browser. We call that computer the hub. A Mac suits the job: it is quiet, uses little power, and Macs with Apple silicon run local AI models fast.
 
 ## What you need
 

@@ -71,3 +71,51 @@ export function missingTranslations(files: SiteFile[]): string[] {
   }
   return out;
 }
+
+/**
+ * What search engines need on every page (visibility plan 1.10): one heading, a title and a
+ * description of sensible length that no other page in the language has, valid structured data,
+ * a preview image that exists, and no accidental noindex. Skips the 404 page and the demo.
+ */
+export function searchProblems(files: SiteFile[], assets: Set<string>): string[] {
+  const out: string[] = [];
+  const seen = new Map<string, string>();
+  const decode = (s: string) =>
+    s
+      .replace(/&#x27;/g, "'")
+      .replace(/&quot;/g, '"')
+      .replace(/&amp;/g, '&');
+  for (const { path, html } of files) {
+    if (!path.endsWith('index.html') || path.startsWith('/demo/')) continue;
+    const say = (problem: string) => out.push(`${path}: ${problem}`);
+    const lang = /<html lang="(\w+)"/.exec(html)?.[1] ?? '';
+    const headings = html.match(/<h1[\s>]/g)?.length ?? 0;
+    if (headings !== 1) say(`${String(headings)} h1 headings`);
+    const title = decode(/<title>([^<]*)<\/title>/.exec(html)?.[1] ?? '');
+    const text = decode(/<meta name="description" content="([^"]*)"/.exec(html)?.[1] ?? '');
+    if (title.length < 10 || title.length > 75) say(`title has ${String(title.length)} characters`);
+    if (text.length < 50 || text.length > 180)
+      say(`description has ${String(text.length)} characters`);
+    for (const [kind, value] of [
+      ['title', title],
+      ['description', text],
+    ] as const) {
+      const key = `${lang} ${kind} ${value}`;
+      const other = seen.get(key);
+      if (other) say(`same ${kind} as ${other}`);
+      else seen.set(key, path);
+    }
+    if (/<meta name="robots"[^>]*noindex/i.test(html)) say('noindex');
+    const image = /<meta property="og:image" content="https:\/\/[^/"]+([^"]*)"/.exec(html)?.[1];
+    if (!image || !assets.has(image)) say('preview image missing');
+    const data = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)?.[1];
+    try {
+      const parsed: unknown = JSON.parse(data ?? '');
+      if (typeof parsed !== 'object' || parsed === null || !('@graph' in parsed))
+        say('structured data without a graph');
+    } catch {
+      say('invalid structured data');
+    }
+  }
+  return out;
+}

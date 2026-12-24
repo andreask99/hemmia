@@ -1,6 +1,7 @@
 ---
 title: Einkaufsliste
-description: Rezepte aus jedem Land werden zur Einkaufsliste für deine Läden. Mit der Familie teilen und abhaken, was du schon zu Hause hast.
+metaTitle: Vom Rezept zur gemeinsamen Einkaufsliste · Hemmia
+description: Frag die KI nach einem Rezept und bekomme eine Einkaufsliste für die Familie: Mengen in deinen Einheiten, übliche Packungen, Vorhandenes schon abgehakt.
 nav: guides
 order: 72
 ---

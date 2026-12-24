@@ -7,6 +7,8 @@ order: 80
 
 # Sauvegardes et récupération
 
+Deux choses protègent tes discussions : ton code de récupération, si tu oublies ta phrase de passe, et une sauvegarde du dossier de données du hub, si l’ordinateur tombe en panne. Ce guide explique les deux, et le passage à un nouvel ordinateur.
+
 ## Ton code de récupération
 
 Quand tu crées ton compte, Hemmia affiche une seule fois un code de récupération. Si tu oublies ta phrase de passe, ce code est le seul moyen de revenir dans ton compte. Personne d’autre ne peut la réinitialiser pour toi, pas même l’admin.

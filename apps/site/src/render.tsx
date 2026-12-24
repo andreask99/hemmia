@@ -7,12 +7,15 @@ import { GhostPose } from './ghosts.tsx';
 import { Home } from './Home.tsx';
 import type { Download } from './downloads.ts';
 import type { ShotSize } from './screenshots.ts';
+import { type Crumb, jsonForScript, structuredData, updatedText } from './seo.ts';
 
 /** Data files under content/ that pages render from. */
 export interface SiteData {
   downloads: Download[];
   /** Screenshots that have images, with their size (content/screenshots.json). */
   shots: Readonly<Record<string, ShotSize>>;
+  /** Page titles by slug, in this page's language (for the breadcrumbs). */
+  titles: Readonly<Record<string, string>>;
 }
 import { Layout } from './Layout.tsx';
 
@@ -31,6 +34,19 @@ export function renderPage(
   existing: ReadonlySet<string>,
   data: SiteData,
 ): string {
+  // Home, then every parent page that exists, then this page.
+  const parts = page.slug.split('/');
+  const crumbs: Crumb[] = [
+    { name: 'Hemmia', path: pagePath(page.lang, '') },
+    ...parts.flatMap((_, i) => {
+      const slug = parts.slice(0, i + 1).join('/');
+      const name = data.titles[slug];
+      return name ? [{ name, path: pagePath(page.lang, slug) }] : [];
+    }),
+  ];
+  const version = data.downloads.find((d) => d.version)?.version;
+  const updated = updatedText(page.lang, page.slug, page.updated);
+  const fullTitle = page.header.metaTitle ?? (page.slug === '' ? page.header.title : undefined);
   const html = renderToStaticMarkup(
     <Layout
       lang={page.lang}
@@ -41,7 +57,8 @@ export function renderPage(
       css={assets.css}
       scripts={assets.scripts}
       wide={page.slug === ''}
-      {...(page.slug === '' ? { fullTitle: page.header.title } : {})}
+      jsonLd={jsonForScript(structuredData(page, crumbs, version))}
+      {...(fullTitle ? { fullTitle } : {})}
     >
       {page.slug === '' ? (
         <Home lang={page.lang} shots={data.shots} existing={existing} />
@@ -53,6 +70,7 @@ export function renderPage(
             shots={data.shots}
             download={<DownloadCards items={data.downloads} lang={page.lang} />}
           />
+          {updated && <p className="updated">{updated}</p>}
         </article>
       )}
     </Layout>,
@@ -97,3 +115,4 @@ export function renderNotFound(assets: RenderAssets, existing: ReadonlySet<strin
 export { parseContent, pagePath, LANGS } from './content.ts';
 export { parseDownloads } from './downloads.ts';
 export { Screenshots } from './screenshots.ts';
+export { llmsTxt } from './seo.ts';

@@ -1,13 +1,14 @@
 ---
 title: Mit Docker einrichten
-description: Den Hemmia-Hub mit Docker unter Linux, Windows oder auf einem NAS betreiben, auf Wunsch mit lokalen Modellen und Websuche.
+metaTitle: Eigene KI mit Docker: Linux, Windows, NAS · Hemmia
+description: Den eigenen KI-Chat mit Docker unter Linux, Windows oder auf einem NAS betreiben: Ein Befehl startet Hemmia mit Ollama für lokale Modelle und Websuche.
 nav: guides
 order: 30
 ---
 
 # Mit Docker einrichten
 
-Mit Docker läuft der Hub unter Linux, unter Windows mit Docker Desktop oder auf einem NAS, das Docker unterstützt. Auf einem Mac ist das [Mac-Paket](/de/guides/mac/) einfacher.
+Mit Docker läuft Hemmia, ein privater KI-Chat für die Familie, unter Linux, unter Windows oder auf einem NAS. Ein Befehl startet es zusammen mit Ollama für lokale KI-Modelle und einer Websuche. Auf einem Mac ist das [Mac-Paket](/de/guides/mac/) einfacher.
 
 ## Was du brauchst
 

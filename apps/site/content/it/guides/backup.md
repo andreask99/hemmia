@@ -7,6 +7,8 @@ order: 80
 
 # Backup e recupero
 
+Due cose proteggono le tue chat: il codice di recupero, se dimentichi la passphrase, e un backup della cartella dei dati dell’hub, se il computer si rompe. Questa guida spiega entrambi, e il passaggio a un nuovo computer.
+
 ## Il tuo codice di recupero
 
 Quando crei l’account, Hemmia mostra una sola volta un codice di recupero. Se dimentichi la passphrase, questo codice è l’unico modo per rientrare nel tuo account. Nessun altro può reimpostarla per te, nemmeno l’admin.

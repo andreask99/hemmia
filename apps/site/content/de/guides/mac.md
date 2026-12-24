@@ -1,13 +1,14 @@
 ---
 title: Hemmia auf einem Mac einrichten
-description: Den Hub auf einem Mac mit Apple-Chip installieren, im Browser einrichten und dein Telefon verbinden.
+metaTitle: Private KI auf dem Mac für die ganze Familie · Hemmia
+description: Schritt für Schritt: Hemmia auf einem Mac mit Apple-Chip installieren, ein lokales KI-Modell wählen, das in den Speicher passt, und die Telefone verbinden.
 nav: guides
 order: 20
 ---
 
 # Hemmia auf einem Mac einrichten
 
-Der Hub ist der Computer zu Hause, auf dem Hemmia für deine Familie läuft. Ein Mac eignet sich gut: Er ist leise, braucht wenig Strom, und Macs mit Apple-Chip führen lokale KI-Modelle schnell aus.
+Mit Hemmia versorgt ein Mac zu Hause die ganze Familie mit einer privaten KI. Auf dem Mac laufen die KI-Modelle und liegen die Chats; alle nutzen ihn über Telefon oder Browser. Diesen Computer nennen wir den Hub. Ein Mac eignet sich gut: Er ist leise, braucht wenig Strom, und Macs mit Apple-Chip führen lokale KI-Modelle schnell aus.
 
 ## Was du brauchst
 

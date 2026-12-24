@@ -2,6 +2,7 @@
  * Prerenders every content page into dist/ (WEBSITE.md §2), plus sitemap.xml, feed.xml,
  * robots.txt and the _headers file (§8). Run after the client and SSR builds.
  */
+import { execFileSync } from 'node:child_process';
 import {
   copyFileSync,
   existsSync,
@@ -28,6 +29,7 @@ interface RenderModule {
     data: {
       downloads: unknown[];
       shots: Readonly<Record<string, { width: number; height: number }>>;
+      titles: Readonly<Record<string, string>>;
     },
   ) => string;
   renderNotFound: (
@@ -43,6 +45,7 @@ interface RenderModule {
     header: { title: string; description: string; draft: string; date?: string };
     body: string;
   };
+  llmsTxt: (pages: unknown[]) => string;
   pagePath: (lang: Lang, slug: string) => string;
   LANGS: readonly Lang[];
 }
@@ -65,7 +68,21 @@ function walk(dir: string): string[] {
   });
 }
 
-const urls: string[] = [];
+/** The day the last commit changed any of these files; undefined outside a git checkout. */
+function lastChange(...files: string[]): string | undefined {
+  try {
+    const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', ...files], {
+      cwd: ROOT,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    return out === '' ? undefined : out;
+  } catch {
+    return undefined;
+  }
+}
+
+const urls: { path: string; updated: string | undefined }[] = [];
 const news: { lang: string; path: string; title: string; date: string }[] = [];
 // First collect every page, so the navigation can link only to pages that exist.
 const pages: {
@@ -73,6 +90,7 @@ const pages: {
   slug: string;
   header: ReturnType<RenderModule['parseContent']>['header'];
   body: string;
+  updated: string | undefined;
 }[] = [];
 for (const lang of mod.LANGS) {
   const base = join(ROOT, 'content', lang);
@@ -81,7 +99,9 @@ for (const lang of mod.LANGS) {
     const slug = rel === 'index' ? '' : rel.replace(/\/index$/, '');
     const { header, body } = mod.parseContent(readFileSync(file, 'utf8'), relative(ROOT, file));
     if (header.draft === 'true' && process.env.SITE_DRAFTS !== '1') continue;
-    pages.push({ lang, slug, header, body });
+    // The home page's words are in home.ts.
+    const updated = lastChange(file, ...(slug === '' ? [join(ROOT, 'src', 'home.ts')] : []));
+    pages.push({ lang, slug, header, body, updated });
   }
 }
 const downloadsFile = join(ROOT, 'content', 'downloads.json');
@@ -92,15 +112,16 @@ const downloads = mod.parseDownloads(
 const shotsFile = join(ROOT, 'content', 'screenshots.json');
 const shots = mod.Screenshots.parse(JSON.parse(readFileSync(shotsFile, 'utf8')));
 const existing = new Set(pages.filter((p) => p.lang === 'en').map((p) => p.slug));
-for (const { lang, slug, header, body } of pages) {
+for (const page of pages) {
+  const { lang, slug, header } = page;
+  const titles = Object.fromEntries(
+    pages.filter((p) => p.lang === lang).map((p) => [p.slug, p.header.title]),
+  );
   const path = mod.pagePath(lang, slug);
   const out = join(DIST, path, 'index.html');
   mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(
-    out,
-    mod.renderPage({ lang, slug, header, body }, assets, existing, { downloads, shots }),
-  );
-  urls.push(path);
+  writeFileSync(out, mod.renderPage(page, assets, existing, { downloads, shots, titles }));
+  urls.push({ path, updated: page.updated });
   if (slug.startsWith('news/') && header.date)
     news.push({ lang, path, title: header.title, date: header.date });
 }
@@ -108,8 +129,11 @@ for (const { lang, slug, header, body } of pages) {
 writeFileSync(
   join(DIST, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-    .sort()
-    .map((u) => `  <url><loc>${SITE_URL}${u}</loc></url>`)
+    .sort((a, b) => (a.path < b.path ? -1 : 1))
+    .map(
+      (u) =>
+        `  <url><loc>${SITE_URL}${u.path}</loc>${u.updated ? `<lastmod>${u.updated}</lastmod>` : ''}</url>`,
+    )
     .join('\n')}\n</urlset>\n`,
 );
 // Cloudflare Pages answers unknown paths with this page and status 404 (without it, the home
@@ -126,6 +150,7 @@ writeFileSync(
     )
     .join('\n')}\n</feed>\n`,
 );
+writeFileSync(join(DIST, 'llms.txt'), mod.llmsTxt(pages));
 writeFileSync(
   join(DIST, 'robots.txt'),
   `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`,

@@ -1,13 +1,14 @@
 ---
 title: Download
-description: The Hemmia app for iPhone, and Hemmia at home for a Mac or Docker.
+metaTitle: Download Hemmia for iPhone, Mac and Docker
+description: Download Hemmia for free: the iPhone app from the App Store, the package for a Mac with Apple silicon, or Docker for Linux, Windows and NAS.
 nav: download
 order: 40
 ---
 
 # Download
 
-Hemmia is in beta. Hemmia at home is available as version 0.5.3 for a Mac and with Docker: see [Set up Hemmia on a Mac](/guides/mac/) and [Set up with Docker](/guides/docker/). The iPhone app is in the [App Store](https://apps.apple.com/app/id6832075318).
+Hemmia is in beta. Hemmia at home is available as version 0.5.4 for a Mac and with Docker: see [Set up Hemmia on a Mac](/guides/mac/) and [Set up with Docker](/guides/docker/). The iPhone app is in the [App Store](https://apps.apple.com/app/id6832075318).
 
 <!-- download -->
 

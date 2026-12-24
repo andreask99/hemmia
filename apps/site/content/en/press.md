@@ -3,14 +3,13 @@ title: Press kit
 description: Short descriptions of Hemmia, facts, logo files and screenshots for articles and videos.
 nav: press
 order: 95
-draft: true
 ---
 
 # Press kit
 
 ## In one sentence
 
-Hemmia is a private AI for you and your family that runs on your own computer or simply on your phone, with the models you choose.
+Hemmia is a free, open-source private AI chat for families. It runs at home on a Mac or with Docker, uses local AI models through Ollama or LM Studio, and gives each person their own encrypted account. An iPhone app is included.
 
 ## In one paragraph
 
@@ -23,7 +22,9 @@ Hemmia is a private AI for you and your family, at home. It runs on your own com
 - **Models:** local models through Ollama or LM Studio; cloud models from Anthropic and OpenAI with your own key (on a hub also OpenRouter).
 - **Platforms:** iPhone (iPad runs the iPhone app); hub on a Mac with Apple silicon, or with Docker on Linux, Windows or a NAS. Android is planned.
 - **Languages:** English, German, French and Italian.
-- **Price:** free. If you use cloud models, you pay the provider directly; Hemmia adds nothing. <!-- CHECK: owner's decision on money (MARKETING.md §9) -->
+- **Price:** free. The one optional paid extra is Hemmia Connect (free during the beta, then a planned €29 a year per hub). Cloud models are paid directly to the provider; Hemmia adds nothing.
+- **Availability:** in beta since November 2026; the iPhone app has been in the [App Store](https://apps.apple.com/app/id6832075318) since December 2026.
+- **Made by:** Andreas Kalkum, an independent developer.
 - **Licence:** AGPL-3.0, source code on [GitHub](https://github.com/andreask99/hemmia).
 - **No tracking:** no account with us, no analytics in the app or on this website.
 
@@ -56,4 +57,4 @@ Taken from the real app with made-up demo data. Each one is a WebP file you can 
 
 ## Contact
 
-<!-- CHECK: press contact address on the website domain (P10.7) -->
+Questions, interviews or more pictures: andreas.apps@icloud.com.

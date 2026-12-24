@@ -1,6 +1,7 @@
 ---
 title: Hemmia: private AI for your family, at home
-description: Hemmia is a free, private AI for the whole family: on a computer in your house or on your iPhone, with local models or your own key. No account with us, no ads, no tracking.
+metaTitle: Hemmia: private, self-hosted AI for the whole family
+description: A free, open-source AI chat you host at home on a Mac or with Docker: local models, an encrypted account for each person, and an iPhone app.
 nav: home
 order: 0
 ---

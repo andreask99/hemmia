@@ -1,6 +1,7 @@
 ---
 title: So funktioniert es
-description: Deine eigene KI auf einem Computer zu Hause, die Hemmia-App auf euren Telefonen und die zwei Wege, wie sie sich erreichen.
+metaTitle: So funktioniert eine private KI zu Hause · Hemmia
+description: So arbeitet Hemmia: KI-Modelle laufen auf einem Computer bei dir zu Hause, die Familie nutzt sie auf Telefon und im Browser, verbunden über eine verschlüsselte Leitung.
 nav: how
 order: 10
 ---

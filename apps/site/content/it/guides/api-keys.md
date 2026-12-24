@@ -1,6 +1,7 @@
 ---
 title: Ottenere una chiave API
-description: Crea una chiave presso Anthropic o OpenAI, imposta un limite di spesa mensile e tieni la chiave al sicuro.
+metaTitle: Ottenere una chiave API Anthropic o OpenAI, con limite · Hemmia
+description: Come creare passo per passo una chiave API presso Anthropic o OpenAI, impostare un limite di spesa mensile e tenere la chiave al sicuro.
 nav: guides
 order: 20
 ---

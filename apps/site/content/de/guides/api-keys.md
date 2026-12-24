@@ -1,6 +1,7 @@
 ---
 title: API-Schlüssel besorgen
-description: Einen Schlüssel bei Anthropic oder OpenAI erstellen, ein monatliches Ausgabenlimit setzen und den Schlüssel sicher aufbewahren.
+metaTitle: API-Schlüssel von Anthropic oder OpenAI, mit Limit · Hemmia
+description: So erstellst du Schritt für Schritt einen API-Schlüssel bei Anthropic oder OpenAI, setzt ein monatliches Ausgabenlimit und bewahrst ihn sicher auf.
 nav: guides
 order: 20
 ---

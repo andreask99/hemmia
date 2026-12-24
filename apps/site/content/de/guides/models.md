@@ -1,13 +1,14 @@
 ---
 title: KI-Modelle auswählen
-description: Lokale Modelle auf deinem Hub, weitere lokale Server wie LM Studio und Cloud-Modelle mit deinem eigenen Schlüssel.
+metaTitle: Lokale KI-Modelle mit Ollama und LM Studio · Hemmia
+description: So wählst du KI-Modelle für die Familie: lokale über Ollama oder LM Studio, passend zum Arbeitsspeicher, oder Cloud-Modelle mit deinem eigenen Schlüssel.
 nav: guides
 order: 50
 ---
 
 # KI-Modelle auswählen
 
-Hemmia kann zwei Arten von Modellen nutzen, und du kannst sie mischen: Für jeden Chat wählst du ein Modell.
+Hemmia führt lokale KI-Modelle auf deinem eigenen Computer aus, über Ollama oder LM Studio, und kann mit deinem eigenen Schlüssel auch Cloud-Modelle nutzen. Du kannst beides mischen: Für jeden Chat wählst du ein Modell.
 
 | | Lokale Modelle | Cloud-Modelle |
 | --- | --- | --- |

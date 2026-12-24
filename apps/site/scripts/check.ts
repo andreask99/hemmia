@@ -6,6 +6,7 @@ import {
   brokenLinks,
   externalResources,
   missingTranslations,
+  searchProblems,
   type SiteFile,
 } from '../src/checks.ts';
 
@@ -28,6 +29,7 @@ const problems = [
   ...files.flatMap((f) => externalResources(f.html).map((u) => `${f.path} loads ${u}`)),
   ...brokenLinks(files, assets),
   ...missingTranslations(files),
+  ...searchProblems(files, assets),
 ];
 if (problems.length > 0) {
   process.stderr.write(

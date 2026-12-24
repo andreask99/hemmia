@@ -1,13 +1,14 @@
 ---
 title: Scegliere i modelli di IA
-description: Modelli locali sul tuo hub, altri server locali come LM Studio e modelli cloud con la tua chiave.
+metaTitle: Modelli di IA locali con Ollama e LM Studio · Hemmia
+description: Come scegliere i modelli di IA per la famiglia: locali tramite Ollama o LM Studio, adatti alla memoria del computer, o cloud con la tua chiave.
 nav: guides
 order: 50
 ---
 
 # Scegliere i modelli di IA
 
-Hemmia può usare due tipi di modelli, e puoi combinarli: scegli un modello per ogni chat.
+Hemmia esegue modelli di IA locali sul tuo computer, tramite Ollama o LM Studio, e può usare anche modelli cloud con la tua chiave. Puoi combinarli: scegli un modello per ogni chat.
 
 | | Modelli locali | Modelli cloud |
 | --- | --- | --- |

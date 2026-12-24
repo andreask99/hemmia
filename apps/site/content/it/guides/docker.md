@@ -1,13 +1,14 @@
 ---
 title: Configurare con Docker
-description: Esegui l’hub Hemmia con Docker su Linux, Windows o un NAS, con modelli locali e ricerca web se vuoi.
+metaTitle: IA self-hosted con Docker: Linux, Windows, NAS · Hemmia
+description: Esegui la tua chat IA con Docker su Linux, Windows o un NAS: un comando avvia Hemmia con Ollama per i modelli locali e la ricerca web.
 nav: guides
 order: 30
 ---
 
 # Configurare con Docker
 
-Docker esegue l’hub su Linux, su Windows con Docker Desktop o su un NAS che supporta Docker. Su un Mac, il [pacchetto per Mac](/it/guides/mac/) è più semplice.
+Con Docker puoi eseguire Hemmia, una chat IA privata per la famiglia, su Linux, su Windows o su un NAS. Un comando lo avvia insieme a Ollama per i modelli di IA locali e a una ricerca web. Su un Mac, il [pacchetto per Mac](/it/guides/mac/) è più semplice.
 
 ## Cosa ti serve
 

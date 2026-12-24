@@ -7,6 +7,8 @@ order: 85
 
 # Updating and uninstalling
 
+Your hub tells admins when a new version of Hemmia is out. Updating keeps all chats, accounts and settings, and so does removing Hemmia if you want to.
+
 ## Hearing about a new version
 
 Admins see a notice in **Settings → System** when a new version is available, with a link to what's new and how to update.

@@ -3,14 +3,13 @@ title: Pressematerial
 description: Kurzbeschreibungen von Hemmia, Fakten, Logodateien und Screenshots für Artikel und Videos.
 nav: press
 order: 95
-draft: true
 ---
 
 # Pressematerial
 
 ## In einem Satz
 
-Hemmia ist eine private KI für dich und deine Familie, die auf deinem eigenen Computer oder einfach auf deinem Telefon läuft, mit den Modellen deiner Wahl.
+Hemmia ist ein kostenloser, quelloffener und privater KI-Chat für Familien. Er läuft zu Hause auf einem Mac oder mit Docker, nutzt lokale KI-Modelle über Ollama oder LM Studio und gibt jeder Person ein eigenes, verschlüsseltes Konto. Eine iPhone-App gehört dazu.
 
 ## In einem Absatz
 
@@ -23,7 +22,9 @@ Hemmia ist eine private KI für dich und deine Familie, zu Hause. Sie läuft auf
 - **Modelle:** lokale Modelle über Ollama oder LM Studio; Cloud-Modelle von Anthropic und OpenAI mit eigenem Schlüssel (auf einem Hub auch OpenRouter).
 - **Plattformen:** iPhone (auf dem iPad läuft die iPhone-App); Hub auf einem Mac mit Apple-Chip oder mit Docker unter Linux, Windows oder auf einem NAS. Android ist geplant.
 - **Sprachen:** Deutsch, Englisch, Französisch und Italienisch.
-- **Preis:** kostenlos. Nutzt du Cloud-Modelle, bezahlst du den Anbieter direkt; Hemmia schlägt nichts drauf. <!-- CHECK: Entscheidung des Owners zum Geld (MARKETING.md §9) -->
+- **Preis:** kostenlos. Das einzige optionale, kostenpflichtige Extra ist Hemmia Connect (während der Beta kostenlos, danach geplant 29 € im Jahr pro Hub). Cloud-Modelle bezahlst du direkt beim Anbieter; Hemmia schlägt nichts drauf.
+- **Verfügbarkeit:** in der Beta seit November 2026; die iPhone-App ist seit Dezember 2026 im [App Store](https://apps.apple.com/app/id6832075318).
+- **Entwickelt von:** Andreas Kalkum, unabhängiger Entwickler.
 - **Lizenz:** AGPL-3.0, Quellcode auf [GitHub](https://github.com/andreask99/hemmia).
 - **Kein Tracking:** kein Konto bei uns, keine Statistik in der App oder auf dieser Website.
 
@@ -56,4 +57,4 @@ Aufgenommen in der echten App mit erfundenen Demo-Daten. Jedes Bild ist eine Web
 
 ## Kontakt
 
-<!-- CHECK: Pressekontakt auf der Domain der Website (P10.7) -->
+Fragen, Interviews oder weitere Bilder: andreas.apps@icloud.com.

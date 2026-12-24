@@ -1,6 +1,7 @@
 ---
 title: Lista della spesa
-description: Le ricette di qualsiasi paese diventano una lista della spesa per i tuoi negozi. Condividerla con la famiglia e spuntare ciò che hai già in casa.
+metaTitle: Da una ricetta a una lista della spesa condivisa · Hemmia
+description: Chiedi una ricetta all’IA e ottieni una lista della spesa per la famiglia: quantità nelle tue unità, confezioni solite e ciò che hai già spuntato.
 nav: guides
 order: 72
 ---

@@ -15,6 +15,8 @@ export type Lang = (typeof LANGS)[number];
 export const Header = z
   .object({
     title: z.string().min(1).max(120),
+    /** The whole <title> in search results, when it should differ from the heading. */
+    metaTitle: z.string().min(1).max(70).optional(),
     description: z.string().min(1).max(300),
     nav: z.enum([
       'home',
@@ -68,6 +70,8 @@ export interface Page {
   slug: string;
   header: Header;
   body: string;
+  /** The day the page's text last changed (from git), YYYY-MM-DD. */
+  updated?: string | undefined;
 }
 
 /** The site's address, for canonical, alternate and social links. */

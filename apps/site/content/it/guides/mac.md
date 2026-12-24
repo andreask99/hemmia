@@ -1,13 +1,14 @@
 ---
 title: Configurare Hemmia su un Mac
-description: Installa l’hub su un Mac con chip Apple, configuralo nel browser e collega il telefono.
+metaTitle: Un’IA privata sul tuo Mac per tutta la famiglia · Hemmia
+description: Passo per passo: installa Hemmia su un Mac con chip Apple, scegli un modello di IA locale adatto alla memoria e collega i telefoni della famiglia.
 nav: guides
 order: 20
 ---
 
 # Configurare Hemmia su un Mac
 
-L’hub è il computer di casa su cui gira Hemmia per la tua famiglia. Un Mac va bene: è silenzioso, consuma poco, e i Mac con chip Apple eseguono velocemente i modelli di IA locali.
+Con Hemmia, un solo Mac in casa dà un’IA privata a tutta la famiglia. Il Mac esegue i modelli di IA e conserva le chat; ognuno lo usa dal telefono o dal browser. Chiamiamo quel computer l’hub. Un Mac va bene: è silenzioso, consuma poco, e i Mac con chip Apple eseguono velocemente i modelli di IA locali.
 
 ## Cosa ti serve
 

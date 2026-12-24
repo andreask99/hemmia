@@ -1,6 +1,7 @@
 ---
 title: Questions et réponses
-description: Des réponses courtes sur le prix, la confidentialité, les modèles, le relais et l’open source.
+metaTitle: IA privée en famille : questions et réponses · Hemmia
+description: Des réponses courtes sur une IA privée à la maison : prix, confidentialité, modèles, mémoire, Windows, NAS, Android, enfants et internet.
 nav: faq
 order: 90
 ---
@@ -30,6 +31,30 @@ Bons pour les questions du quotidien, la rédaction et les résumés, et ils gar
 ## De quel ordinateur ai-je besoin pour un hub ?
 
 Un Mac avec puce Apple (16 Go de mémoire ou plus, c’est l’idéal pour les modèles locaux), ou n’importe quel ordinateur qui fait tourner Docker, comme un PC ou un NAS. Si tu n’utilises que des modèles cloud, un petit ordinateur suffit. Il doit rester allumé.
+
+## Puis-je utiliser Hemmia sous Windows ?
+
+Oui, avec Docker Desktop. Une commande lance Hemmia avec Ollama pour les modèles locaux : voir [Installer avec Docker](/fr/guides/docker/). Il n’y a pas de programme d’installation propre à Windows.
+
+## Hemmia fonctionne-t-il sur un NAS ?
+
+Oui, si le NAS prend en charge Docker. Beaucoup de NAS sont trop lents pour de bons modèles locaux : utilise alors des modèles cloud avec ta propre clé, ou relie Hemmia à Ollama ou LM Studio sur un ordinateur plus rapide de ton réseau.
+
+## Hemmia fonctionne-t-il sur Android ?
+
+Oui, dans le navigateur : ouvre l’adresse de ton hub dans Chrome et ajoute-la à l’écran d’accueil. Elle s’ouvre alors comme une app, avec des notifications. Voir [Hemmia dans le navigateur du téléphone](/fr/guides/browser/). Une app Android est prévue ; aujourd’hui, l’app disponible est celle pour iPhone.
+
+## De combien de mémoire les modèles locaux ont-ils besoin ?
+
+8 Go font tourner un petit modèle. Avec 16 Go ou plus, les réponses sont nettement meilleures, et la création d’images sur un Mac demande 24 Go. Hemmia montre les modèles adaptés à ton ordinateur et en recommande un.
+
+## Hemmia a-t-il besoin d’internet ?
+
+Les modèles locaux répondent sur ton hub, sans envoyer tes discussions ailleurs. Internet sert à télécharger Hemmia et les modèles, à la recherche web et aux modèles cloud, et à joindre le hub depuis ton téléphone avec Hemmia Connect.
+
+## Combien de personnes peuvent utiliser un hub ?
+
+Il n’y a pas de limite fixe au nombre de comptes. Hemmia est fait pour un foyer : quand plusieurs personnes interrogent le modèle local au même moment, les réponses arrivent l’une après l’autre.
 
 ## Pourquoi y a-t-il un relais ?
 

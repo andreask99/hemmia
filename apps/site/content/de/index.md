@@ -1,6 +1,7 @@
 ---
 title: Hemmia: private KI für deine Familie, zu Hause
-description: Hemmia ist eine kostenlose, private KI für die ganze Familie: auf einem Computer bei dir zu Hause oder auf deinem iPhone, mit lokalen Modellen oder deinem eigenen Schlüssel. Kein Konto bei uns, keine Werbung, kein Tracking.
+metaTitle: Hemmia: private KI zu Hause für die ganze Familie
+description: Kostenloser Open-Source-KI-Chat, der bei dir zu Hause läuft, auf einem Mac oder mit Docker: lokale Modelle, ein verschlüsseltes Konto pro Person und eine iPhone-App.
 nav: home
 order: 0
 ---

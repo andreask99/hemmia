@@ -1,6 +1,6 @@
 ---
 title: Hilfe
-description: Was du tun kannst, wenn der Hub nicht erreichbar ist, ein Einrichtungslink abgelaufen ist, du deine Passphrase vergessen hast, ein Modell langsam ist oder ein Schlüssel abgelehnt wird.
+description: Was du tun kannst, wenn der Hub nicht erreichbar ist, ein Link abgelaufen ist, du die Passphrase vergessen hast, ein Modell langsam ist oder ein Schlüssel abgelehnt wird.
 nav: help
 order: 90
 ---

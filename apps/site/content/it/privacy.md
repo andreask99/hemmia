@@ -1,6 +1,7 @@
 ---
 title: Privacy e sicurezza, spiegate
-description: Cosa resta sui tuoi dispositivi, cosa va a un fornitore di IA, cosa vede il nostro relay e cosa conserva questo sito.
+metaTitle: Chat IA privata: chi vede cosa · Hemmia
+description: Chi può leggere le tue chat con l’IA? Cosa resta sui tuoi dispositivi, cosa va a un fornitore e quando, e cosa il nostro relay può vedere e cosa no.
 nav: privacy
 order: 20
 ---

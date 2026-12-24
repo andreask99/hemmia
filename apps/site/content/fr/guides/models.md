@@ -1,13 +1,14 @@
 ---
 title: Choisir des modèles d’IA
-description: Des modèles locaux sur ton hub, d’autres serveurs locaux comme LM Studio, et des modèles cloud avec ta propre clé.
+metaTitle: Modèles d’IA locaux avec Ollama et LM Studio · Hemmia
+description: Comment choisir des modèles d’IA pour la famille : locaux via Ollama ou LM Studio, adaptés à la mémoire de l’ordinateur, ou cloud avec ta propre clé.
 nav: guides
 order: 50
 ---
 
 # Choisir des modèles d’IA
 
-Hemmia peut utiliser deux sortes de modèles, et tu peux les combiner : choisis un modèle pour chaque discussion.
+Hemmia fait tourner des modèles d’IA locaux sur ton propre ordinateur, via Ollama ou LM Studio, et peut aussi utiliser des modèles cloud avec ta propre clé. Tu peux combiner les deux : choisis un modèle pour chaque discussion.
 
 | | Modèles locaux | Modèles cloud |
 | --- | --- | --- |

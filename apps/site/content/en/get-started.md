@@ -1,6 +1,7 @@
 ---
 title: Get started
-description: Hemmia on your phone with your own key, or at home for the whole family. Which one is right for you?
+metaTitle: Set up your own private AI at home or on iPhone · Hemmia
+description: Two ways to start with a private AI: on your iPhone with your own key, or at home for the whole family with local models. Which one suits you?
 nav: start
 order: 5
 ---

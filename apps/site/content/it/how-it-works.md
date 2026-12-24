@@ -1,6 +1,7 @@
 ---
 title: Come funziona
-description: La tua IA su un computer di casa, l’app Hemmia sui vostri telefoni e i due modi in cui si raggiungono.
+metaTitle: Come funziona un’IA privata a casa · Hemmia
+description: Come funziona Hemmia: i modelli di IA girano su un computer di casa, la famiglia li usa da telefoni e browser, con una connessione cifrata tra i due.
 nav: how
 order: 10
 ---

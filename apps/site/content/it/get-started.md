@@ -1,6 +1,7 @@
 ---
 title: Inizia
-description: Hemmia sul telefono con la tua chiave, o a casa per tutta la famiglia. Quale fa per te?
+metaTitle: Configura la tua IA privata, a casa o su iPhone · Hemmia
+description: Due modi per iniziare con un’IA privata: su iPhone con la tua chiave, o a casa per tutta la famiglia con modelli locali. Quale fa per te?
 nav: start
 order: 5
 ---

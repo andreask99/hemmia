@@ -3,14 +3,13 @@ title: Cartella stampa
 description: Brevi descrizioni di Hemmia, fatti, file del logo e screenshot per articoli e video.
 nav: press
 order: 95
-draft: true
 ---
 
 # Cartella stampa
 
 ## In una frase
 
-Hemmia è un’IA privata per te e la tua famiglia che gira sul tuo computer o semplicemente sul tuo telefono, con i modelli che scegli.
+Hemmia è una chat IA privata, gratuita e open source per le famiglie. Funziona a casa su un Mac o con Docker, usa modelli di IA locali tramite Ollama o LM Studio e dà a ogni persona il proprio account cifrato. È inclusa un’app per iPhone.
 
 ## In un paragrafo
 
@@ -23,7 +22,9 @@ Hemmia è un’IA privata per te e la tua famiglia, a casa. Gira sul tuo compute
 - **Modelli:** modelli locali tramite Ollama o LM Studio; modelli cloud di Anthropic e OpenAI con la tua chiave (su un hub anche OpenRouter).
 - **Piattaforme:** iPhone (l’iPad esegue l’app per iPhone); hub su un Mac con chip Apple, o con Docker su Linux, Windows o un NAS. Android è previsto.
 - **Lingue:** inglese, tedesco, francese e italiano.
-- **Prezzo:** gratis. Se usi modelli cloud, paghi direttamente il fornitore; Hemmia non aggiunge nulla. <!-- CHECK: owner's decision on money (MARKETING.md §9) -->
+- **Prezzo:** gratis. L’unico extra a pagamento facoltativo è Hemmia Connect (gratis durante la beta, poi 29 € all’anno per hub, secondo i piani attuali). I modelli cloud si pagano direttamente al fornitore; Hemmia non aggiunge nulla.
+- **Disponibilità:** in beta da novembre 2026; l’app per iPhone è nell’[App Store](https://apps.apple.com/app/id6832075318) da dicembre 2026.
+- **Creato da:** Andreas Kalkum, sviluppatore indipendente.
 - **Licenza:** AGPL-3.0, codice sorgente su [GitHub](https://github.com/andreask99/hemmia).
 - **Nessun tracciamento:** nessun account da noi, nessuna statistica nell’app o su questo sito.
 
@@ -56,4 +57,4 @@ Presi dall’app vera con dati demo inventati. Ognuno è un file WebP che puoi s
 
 ## Contatto
 
-<!-- CHECK: press contact address on the website domain (P10.7) -->
+Domande, interviste o altre immagini: andreas.apps@icloud.com.

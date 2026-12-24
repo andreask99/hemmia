@@ -1,13 +1,14 @@
 ---
 title: Installer Hemmia sur un Mac
-description: Installe le hub sur un Mac avec puce Apple, configure-le dans ton navigateur et connecte ton téléphone.
+metaTitle: Une IA privée sur ton Mac pour toute la famille · Hemmia
+description: Pas à pas : installe Hemmia sur un Mac avec puce Apple, choisis un modèle d’IA local adapté à sa mémoire et connecte les téléphones de la famille.
 nav: guides
 order: 20
 ---
 
 # Installer Hemmia sur un Mac
 
-Le hub est l’ordinateur de la maison qui fait tourner Hemmia pour ta famille. Un Mac convient bien : il est silencieux, consomme peu, et les Mac avec puce Apple font tourner vite les modèles d’IA locaux.
+Avec Hemmia, un seul Mac à la maison donne une IA privée à toute la famille. Le Mac fait tourner les modèles d’IA et garde les discussions ; chacun l’utilise depuis son téléphone ou son navigateur. Nous appelons cet ordinateur le hub. Un Mac convient bien : il est silencieux, consomme peu, et les Mac avec puce Apple font tourner vite les modèles d’IA locaux.
 
 ## Ce qu’il te faut
 

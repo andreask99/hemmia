@@ -7,6 +7,8 @@ order: 85
 
 # Mettre à jour et désinstaller
 
+Ton hub prévient les admins quand une nouvelle version de Hemmia est disponible. La mise à jour garde toutes les discussions, les comptes et les réglages, et la désinstallation aussi si tu le souhaites.
+
 ## Apprendre qu’une nouvelle version existe
 
 Les admins voient un avis dans **Réglages → Système** quand une nouvelle version est disponible, avec un lien vers les nouveautés et la façon de mettre à jour.

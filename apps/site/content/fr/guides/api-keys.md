@@ -1,6 +1,7 @@
 ---
 title: Obtenir une clé API
-description: Crée une clé chez Anthropic ou OpenAI, fixe une limite de dépenses mensuelle et garde la clé en sécurité.
+metaTitle: Obtenir une clé API Anthropic ou OpenAI, avec limite · Hemmia
+description: Comment créer pas à pas une clé API chez Anthropic ou OpenAI, fixer une limite de dépenses mensuelle et garder la clé en sécurité.
 nav: guides
 order: 20
 ---

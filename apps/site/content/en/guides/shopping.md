@@ -1,6 +1,7 @@
 ---
 title: Shopping list
-description: Turn recipes from any country into a shopping list for your shops, share it with the family, and tick off what you have at home.
+metaTitle: Turn a recipe into a shared shopping list · Hemmia
+description: Ask the AI for a recipe and get a shopping list the family shares: amounts in your units, usual pack sizes, and what’s at home already ticked off.
 nav: guides
 order: 72
 ---

@@ -1,13 +1,14 @@
 ---
 title: Invitare la famiglia
-description: Dai a ognuno il proprio account con un codice QR o un link, e gestisci account e dispositivi.
+metaTitle: Un’IA, un account per ogni familiare · Hemmia
+description: Condividi un’IA di casa con la famiglia: invita ognuno con un codice QR o un link, imposta limiti per i ragazzi e gestisci account e dispositivi.
 nav: guides
 order: 70
 ---
 
 # Invitare la famiglia
 
-Ognuno ha il proprio account con la propria passphrase. Gli admin gestiscono gli account, ma nessuno tranne il titolare dell’account può leggerne le chat.
+Con Hemmia una famiglia condivide un’IA a casa e ognuno ha il proprio account, la propria passphrase e le proprie chat private. Inviti le persone con un codice QR o un link. Gli admin gestiscono gli account, ma non possono leggere le chat degli altri.
 
 <!-- steps -->
 ## Crea un invito

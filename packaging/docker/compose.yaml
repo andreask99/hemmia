@@ -6,7 +6,8 @@ name: hemmia
 
 services:
   hub:
-    # Built from this repository until images are published (CHECK: ghcr.io image, P8.5).
+    # Built from this repository, so `git pull` and ./start.sh update it. Each release is also
+    # published as an image: ghcr.io/andreask99/hemmia-hub.
     image: hemmia-hub:local
     build:
       context: ../..

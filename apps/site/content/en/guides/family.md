@@ -1,13 +1,14 @@
 ---
 title: Invite your family
-description: Give each person their own account with a QR code or a link, and manage accounts and devices.
+metaTitle: One AI, an account for each family member · Hemmia
+description: Share one AI at home with your family: invite each person with a QR code or link, set limits for teenagers, and manage accounts and devices.
 nav: guides
 order: 70
 ---
 
 # Invite your family
 
-Everyone gets their own account with their own passphrase. Admins manage accounts, but nobody except the account owner can read their chats.
+With Hemmia, a family shares one AI at home and each person has their own account, passphrase and private chats. You invite people with a QR code or a link. Admins manage accounts, but they can’t read anyone else’s chats.
 
 <!-- steps -->
 ## Create an invite

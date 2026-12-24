@@ -6,6 +6,7 @@
  */
 import type { Lang } from './content.ts';
 import type { Pose } from './ghosts.tsx';
+import { DESCRIPTION } from './seo.ts';
 
 export interface HomeText {
   hero: {
@@ -58,10 +59,10 @@ export interface HomeText {
 export const HOME: Record<Lang, HomeText> = {
   en: {
     hero: {
-      eyebrow: 'Free · iPhone app · Hemmia at home on a Mac or with Docker',
+      eyebrow: 'Free · Self-hosted on a Mac or with Docker · iPhone app',
       title: 'Your AI,',
       titleEm: 'at home.',
-      lede: 'Hemmia is a private AI for the whole family. It runs on a computer in your house, or simply on your phone, with the AI models you choose. Everyone gets their own account and their own chats.',
+      lede: `${DESCRIPTION.en} And if you have no computer that stays on, the app works on its own with your own key.`,
       start: 'Get started',
       how: 'Questions and answers',
       demo: 'Try the demo',
@@ -129,9 +130,9 @@ export const HOME: Record<Lang, HomeText> = {
         {
           tag: 'For the whole family',
           title: 'At home',
-          text: 'Hemmia runs on a computer in your house, the hub. It can use AI models that run on that computer, and everyone in the family gets their own account on every device.',
+          text: 'Hemmia runs on a computer in your house, the hub. It runs local AI models there through Ollama or LM Studio, and everyone in the family gets their own account on every device.',
           needs: [
-            'A Mac with Apple silicon, or any computer with Docker',
+            'A Mac with Apple silicon, or Linux, Windows or a NAS with Docker',
             'Phones and computers in the family',
           ],
           cost: 'Free. Models on the hub cost only electricity; cloud models are optional, with your own key.',
@@ -299,10 +300,10 @@ export const HOME: Record<Lang, HomeText> = {
   },
   de: {
     hero: {
-      eyebrow: 'Kostenlos · iPhone-App · Hemmia zu Hause auf einem Mac oder mit Docker',
+      eyebrow: 'Kostenlos · Selbst gehostet auf einem Mac oder mit Docker · iPhone-App',
       title: 'Deine KI,',
       titleEm: 'zu Hause.',
-      lede: 'Hemmia ist eine private KI für die ganze Familie. Sie läuft auf einem Computer bei dir zu Hause oder einfach auf deinem Telefon, mit den KI-Modellen, die du wählst. Alle bekommen ihr eigenes Konto und ihre eigenen Chats.',
+      lede: `${DESCRIPTION.de} Und ohne Computer zu Hause funktioniert die App auch allein, mit deinem eigenen Schlüssel.`,
       start: 'Loslegen',
       how: 'Fragen und Antworten',
       demo: 'Demo ansehen',
@@ -370,9 +371,9 @@ export const HOME: Record<Lang, HomeText> = {
         {
           tag: 'Für die ganze Familie',
           title: 'Zu Hause',
-          text: 'Hemmia läuft auf einem Computer bei dir, dem Hub. Er kann KI-Modelle nutzen, die auf diesem Computer laufen, und alle in der Familie bekommen ihr eigenes Konto auf jedem Gerät.',
+          text: 'Hemmia läuft auf einem Computer bei dir, dem Hub. Dort laufen lokale KI-Modelle über Ollama oder LM Studio, und alle in der Familie bekommen ihr eigenes Konto auf jedem Gerät.',
           needs: [
-            'Ein Mac mit Apple-Chip oder ein Computer mit Docker',
+            'Ein Mac mit Apple-Chip oder Linux, Windows oder ein NAS mit Docker',
             'Telefone und Computer der Familie',
           ],
           cost: 'Kostenlos. Modelle auf dem Hub kosten nur Strom; Cloud-Modelle sind optional, mit deinem eigenen Schlüssel.',
@@ -543,10 +544,10 @@ export const HOME: Record<Lang, HomeText> = {
   },
   fr: {
     hero: {
-      eyebrow: 'Gratuit · App iPhone · Hemmia à la maison sur un Mac ou avec Docker',
+      eyebrow: 'Gratuit · Auto-hébergé sur un Mac ou avec Docker · App iPhone',
       title: 'Ton IA,',
       titleEm: 'à la maison.',
-      lede: 'Hemmia est une IA privée pour toute la famille. Elle tourne sur un ordinateur chez toi, ou tout simplement sur ton téléphone, avec les modèles d’IA que tu choisis. Chacun a son propre compte et ses propres discussions.',
+      lede: `${DESCRIPTION.fr} Et sans ordinateur à la maison, l’app marche aussi seule, avec ta propre clé.`,
       start: 'Commencer',
       how: 'Questions et réponses',
       demo: 'Essayer la démo',
@@ -614,9 +615,9 @@ export const HOME: Record<Lang, HomeText> = {
         {
           tag: 'Pour toute la famille',
           title: 'À la maison',
-          text: 'Hemmia tourne sur un ordinateur chez toi, le hub. Il peut utiliser des modèles d’IA qui tournent sur cet ordinateur, et chacun dans la famille a son propre compte sur tous ses appareils.',
+          text: 'Hemmia tourne sur un ordinateur chez toi, le hub. Il y fait tourner des modèles d’IA locaux via Ollama ou LM Studio, et chacun dans la famille a son propre compte sur tous ses appareils.',
           needs: [
-            'Un Mac avec puce Apple, ou n’importe quel ordinateur avec Docker',
+            'Un Mac avec puce Apple, ou Linux, Windows ou un NAS avec Docker',
             'Les téléphones et ordinateurs de la famille',
           ],
           cost: 'Gratuit. Les modèles sur le hub ne coûtent que l’électricité ; les modèles cloud sont facultatifs, avec ta propre clé.',
@@ -791,10 +792,10 @@ export const HOME: Record<Lang, HomeText> = {
   },
   it: {
     hero: {
-      eyebrow: 'Gratis · App per iPhone · Hemmia a casa su un Mac o con Docker',
+      eyebrow: 'Gratis · Self-hosted su un Mac o con Docker · App per iPhone',
       title: 'La tua IA,',
       titleEm: 'a casa.',
-      lede: 'Hemmia è un’IA privata per tutta la famiglia. Gira su un computer di casa tua, o semplicemente sul tuo telefono, con i modelli di IA che scegli. Ognuno ha il proprio account e le proprie chat.',
+      lede: `${DESCRIPTION.it} E senza un computer a casa, l’app funziona anche da sola, con la tua chiave.`,
       start: 'Inizia',
       how: 'Domande e risposte',
       demo: 'Prova la demo',
@@ -862,9 +863,9 @@ export const HOME: Record<Lang, HomeText> = {
         {
           tag: 'Per tutta la famiglia',
           title: 'A casa',
-          text: 'Hemmia gira su un computer di casa tua, l’hub. Può usare modelli di IA che girano su quel computer, e ognuno in famiglia ha il proprio account su ogni dispositivo.',
+          text: 'Hemmia gira su un computer di casa tua, l’hub. Lì esegue modelli di IA locali tramite Ollama o LM Studio, e ognuno in famiglia ha il proprio account su ogni dispositivo.',
           needs: [
-            'Un Mac con chip Apple, o qualsiasi computer con Docker',
+            'Un Mac con chip Apple, oppure Linux, Windows o un NAS con Docker',
             'I telefoni e i computer della famiglia',
           ],
           cost: 'Gratis. I modelli sull’hub costano solo l’elettricità; i modelli cloud sono facoltativi, con la tua chiave.',

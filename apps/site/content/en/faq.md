@@ -1,6 +1,7 @@
 ---
 title: Questions and answers
-description: Short answers about cost, privacy, models, the relay and open source.
+metaTitle: Private family AI: questions and answers · Hemmia
+description: Short answers about running a private AI at home: cost, privacy, models, memory, Windows, NAS, Android, children and the internet.
 nav: faq
 order: 90
 ---
@@ -30,6 +31,30 @@ Good for everyday questions, writing and summaries, and they keep everything at 
 ## What computer do I need for a hub?
 
 A Mac with Apple silicon (16 GB of memory or more is best for local models), or any computer that runs Docker, such as a PC or a NAS. If you only use cloud models, a small computer is enough. It needs to stay on.
+
+## Can I run Hemmia on Windows?
+
+Yes, with Docker Desktop. One command starts Hemmia together with Ollama for local models: see [Set up with Docker](/guides/docker/). There is no separate Windows installer.
+
+## Does Hemmia run on a NAS?
+
+Yes, if the NAS supports Docker. Many NAS devices are too slow for good local models, so use cloud models with your own key, or connect Hemmia to Ollama or LM Studio on a faster computer in your home network.
+
+## Does Hemmia work on Android?
+
+Yes, in the browser: open your hub’s address in Chrome and add it to the home screen, and it opens like an app, with notifications. See [Hemmia in your phone’s browser](/guides/browser/). An Android app is planned; today the app in the store is for iPhone.
+
+## How much memory do local models need?
+
+8 GB of memory runs a small model. 16 GB or more gives noticeably better answers, and creating pictures on a Mac needs 24 GB. Hemmia shows which models fit your computer and marks one as recommended.
+
+## Does Hemmia need the internet?
+
+Local models answer on your hub, without sending your chats anywhere. The internet is needed to download Hemmia and the models, for web search and cloud models, and to reach the hub from your phone with Hemmia Connect.
+
+## How many people can use one hub?
+
+There is no fixed limit on accounts. It is made for a household: when several people ask the local model at the same moment, the answers come one after the other.
 
 ## Why is there a relay?
 

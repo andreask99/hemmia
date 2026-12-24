@@ -7,6 +7,8 @@ order: 80
 
 # Backups and recovery
 
+Two things keep your chats safe: your recovery code, in case you forget your passphrase, and a backup of the hub’s data folder, in case the computer breaks. This guide covers both, and moving to a new computer.
+
 ## Your recovery code
 
 When you create your account, Hemmia shows a recovery code once. If you forget your passphrase, this code is the only way back into your account. Nobody else can reset it for you, not even the admin.

@@ -1,6 +1,7 @@
 ---
 title: Privacy and security, explained
-description: What stays on your devices, what goes to an AI provider, what our relay sees, and what this website keeps.
+metaTitle: Private AI chat: who can see what · Hemmia
+description: Who can read your AI chats? What stays on your devices, what goes to an AI provider and when, and what our relay can and can’t see.
 nav: privacy
 order: 20
 ---

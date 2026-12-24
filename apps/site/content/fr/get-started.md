@@ -1,6 +1,7 @@
 ---
 title: Commencer
-description: Hemmia sur ton téléphone avec ta propre clé, ou à la maison pour toute la famille. Qu’est-ce qui te convient ?
+metaTitle: Installer ta propre IA privée, chez toi ou sur iPhone · Hemmia
+description: Deux façons de commencer avec une IA privée : sur ton iPhone avec ta propre clé, ou à la maison pour toute la famille avec des modèles locaux. Laquelle te convient ?
 nav: start
 order: 5
 ---

@@ -1,6 +1,7 @@
 ---
 title: Comment ça marche
-description: Ta propre IA sur un ordinateur à la maison, l’app Hemmia sur vos téléphones, et les deux façons de les relier.
+metaTitle: Comment marche une IA privée à la maison · Hemmia
+description: Comment marche Hemmia : les modèles d’IA tournent sur un ordinateur chez toi, la famille les utilise depuis ses téléphones et navigateurs, par une connexion chiffrée.
 nav: how
 order: 10
 ---

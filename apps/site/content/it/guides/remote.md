@@ -1,11 +1,14 @@
 ---
 title: Fuori casa
-description: Raggiungi il tuo hub dai telefoni con Hemmia Connect o Tailscale. Cosa il relay può vedere e cosa no.
+metaTitle: Raggiungi la tua IA di casa ovunque, senza porte aperte · Hemmia
+description: Usa l’IA del computer di casa dal telefono, ovunque ti trovi, senza aprire porte sul router: con Hemmia Connect o Tailscale.
 nav: guides
 order: 75
 ---
 
 # Fuori casa
+
+Puoi usare la tua IA di casa dal telefono ovunque, senza aprire porte sul router: attiva Hemmia Connect con un interruttore o usa la tua rete Tailscale.
 
 Il tuo hub risponde solo sul proprio computer. Per i tuoi telefoni, a casa e fuori, scegli uno dei tre modi durante la configurazione (passo **Fuori casa**) o più tardi in **Impostazioni → Sistema → Accesso remoto**.
 

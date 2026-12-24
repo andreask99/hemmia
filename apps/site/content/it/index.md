@@ -1,6 +1,7 @@
 ---
 title: Hemmia: un’IA privata per la tua famiglia, a casa
-description: Hemmia è un’IA gratuita e privata per tutta la famiglia: su un computer di casa tua o sul tuo iPhone, con modelli locali o la tua chiave. Nessun account da noi, niente pubblicità, nessun tracciamento.
+metaTitle: Hemmia: un’IA privata a casa per tutta la famiglia
+description: Una chat IA gratuita e open source che ospiti a casa su un Mac o con Docker: modelli locali, un account cifrato per ogni persona e un’app per iPhone.
 nav: home
 order: 0
 ---

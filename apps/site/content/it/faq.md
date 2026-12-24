@@ -1,6 +1,7 @@
 ---
 title: Domande e risposte
-description: Risposte brevi su costi, privacy, modelli, relay e open source.
+metaTitle: IA privata in famiglia: domande e risposte · Hemmia
+description: Risposte brevi su un’IA privata a casa: costi, privacy, modelli, memoria, Windows, NAS, Android, bambini e internet.
 nav: faq
 order: 90
 ---
@@ -30,6 +31,30 @@ Buoni per le domande di tutti i giorni, la scrittura e i riassunti, e tengono tu
 ## Di quale computer ho bisogno per un hub?
 
 Un Mac con chip Apple (16 GB di memoria o più è l’ideale per i modelli locali), o qualsiasi computer che esegue Docker, come un PC o un NAS. Se usi solo modelli cloud, basta un computer piccolo. Deve restare acceso.
+
+## Posso usare Hemmia su Windows?
+
+Sì, con Docker Desktop. Un comando avvia Hemmia insieme a Ollama per i modelli locali: vedi [Configurare con Docker](/it/guides/docker/). Non c’è un programma di installazione apposito per Windows.
+
+## Hemmia funziona su un NAS?
+
+Sì, se il NAS supporta Docker. Molti NAS sono troppo lenti per buoni modelli locali: usa allora modelli cloud con la tua chiave, o collega Hemmia a Ollama o LM Studio su un computer più veloce della tua rete.
+
+## Hemmia funziona su Android?
+
+Sì, nel browser: apri l’indirizzo del tuo hub in Chrome e aggiungilo alla schermata Home, e si apre come un’app, con le notifiche. Vedi [Hemmia nel browser del telefono](/it/guides/browser/). Un’app per Android è prevista; oggi l’app disponibile è quella per iPhone.
+
+## Quanta memoria serve ai modelli locali?
+
+Con 8 GB gira un modello piccolo. Con 16 GB o più le risposte sono nettamente migliori, e per creare immagini su un Mac servono 24 GB. Hemmia mostra quali modelli vanno bene per il tuo computer e ne consiglia uno.
+
+## Hemmia ha bisogno di internet?
+
+I modelli locali rispondono sul tuo hub, senza inviare le tue chat altrove. Internet serve per scaricare Hemmia e i modelli, per la ricerca web e i modelli cloud, e per raggiungere l’hub dal telefono con Hemmia Connect.
+
+## Quante persone possono usare un hub?
+
+Non c’è un limite fisso di account. Hemmia è fatto per una casa: quando più persone interrogano il modello locale nello stesso momento, le risposte arrivano una dopo l’altra.
 
 ## Perché c’è un relay?
 

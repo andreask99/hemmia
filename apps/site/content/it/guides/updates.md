@@ -7,6 +7,8 @@ order: 85
 
 # Aggiornare e disinstallare
 
+Il tuo hub avvisa gli admin quando esce una nuova versione di Hemmia. L’aggiornamento mantiene tutte le chat, gli account e le impostazioni, e se vuoi anche la rimozione.
+
 ## Sapere di una nuova versione
 
 Gli admin vedono un avviso in **Impostazioni → Sistema** quando è disponibile una nuova versione, con un link alle novità e a come aggiornare.

@@ -7,6 +7,8 @@ order: 85
 
 # Aktualisieren und deinstallieren
 
+Dein Hub sagt den Admins Bescheid, wenn es eine neue Version von Hemmia gibt. Beim Aktualisieren bleiben alle Chats, Konten und Einstellungen erhalten, auf Wunsch auch beim Entfernen.
+
 ## Von einer neuen Version erfahren
 
 Admins sehen unter **Einstellungen → System** einen Hinweis, wenn eine neue Version verfügbar ist, mit einem Link zu **Neuerungen und Aktualisierung**.

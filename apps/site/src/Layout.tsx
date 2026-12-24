@@ -17,8 +17,10 @@ export interface LayoutProps {
   scripts: string[];
   /** Full width (the home page) instead of the reading column. */
   wide?: boolean;
-  /** The whole <title> (the home page), instead of "<title> · Hemmia". */
+  /** The whole <title> (metaTitle, or the home page), instead of "<title> · Hemmia". */
   fullTitle?: string;
+  /** Structured data as JSON, ready for a <script> element (seo.ts). */
+  jsonLd?: string;
   /** Not a real page (404): no canonical or alternates, not indexed. */
   notFound?: boolean;
   children: ReactNode;
@@ -33,6 +35,7 @@ const T = {
     footer: 'Footer',
     languages: 'Language',
     locale: 'en_US',
+    preview: 'Hemmia: your AI, at home. A private AI chat for the whole family.',
   },
   de: {
     skip: 'Zum Inhalt',
@@ -42,6 +45,7 @@ const T = {
     footer: 'Fußzeile',
     languages: 'Sprache',
     locale: 'de_DE',
+    preview: 'Hemmia: deine KI, zu Hause. Ein privater KI-Chat für die ganze Familie.',
   },
   fr: {
     skip: 'Aller au contenu',
@@ -51,6 +55,7 @@ const T = {
     footer: 'Pied de page',
     languages: 'Langue',
     locale: 'fr_FR',
+    preview: 'Hemmia : ton IA, à la maison. Un chat IA privé pour toute la famille.',
   },
   it: {
     skip: 'Vai al contenuto',
@@ -60,6 +65,7 @@ const T = {
     footer: 'Piè di pagina',
     languages: 'Lingua',
     locale: 'it_IT',
+    preview: 'Hemmia: la tua IA, a casa. Una chat IA privata per tutta la famiglia.',
   },
 } as const;
 
@@ -117,10 +123,16 @@ export function Layout(p: LayoutProps) {
             <meta property="og:title" content={title} />
             <meta property="og:description" content={p.description} />
             <meta property="og:url" content={self} />
-            <meta property="og:image" content={`${SITE_URL}/press/hemmia-icon.png`} />
-            <meta property="og:image:alt" content="Hemmia" />
+            <meta property="og:image" content={`${SITE_URL}/img/og-${p.lang}.png`} />
+            <meta property="og:image:width" content="1200" />
+            <meta property="og:image:height" content="630" />
+            <meta property="og:image:alt" content={t.preview} />
             <meta property="og:locale" content={t.locale} />
-            <meta name="twitter:card" content="summary" />
+            <meta name="twitter:card" content="summary_large_image" />
+            {/* A data block, not a script that runs, so the CSP (script-src 'self') allows it. */}
+            {p.jsonLd && (
+              <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: p.jsonLd }} />
+            )}
           </>
         )}
         {p.css.map((href) => (

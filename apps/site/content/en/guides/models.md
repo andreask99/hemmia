@@ -1,13 +1,14 @@
 ---
 title: Choosing AI models
-description: Local models on your hub, other local servers like LM Studio, and cloud models with your own key.
+metaTitle: Local AI models with Ollama and LM Studio · Hemmia
+description: How to choose AI models for your family: local ones through Ollama or LM Studio that fit your computer’s memory, or cloud models with your own key.
 nav: guides
 order: 50
 ---
 
 # Choosing AI models
 
-Hemmia can use two kinds of models, and you can mix them: pick a model for each chat.
+Hemmia runs local AI models on your own computer, through Ollama or LM Studio, and can also use cloud models with your own key. You can mix both: pick a model for each chat.
 
 | | Local models | Cloud models |
 | --- | --- | --- |

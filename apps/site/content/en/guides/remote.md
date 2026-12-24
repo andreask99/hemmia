@@ -1,11 +1,14 @@
 ---
 title: Away from home
-description: Reach your hub from your phones with Hemmia Connect or Tailscale. What the relay can and can't see.
+metaTitle: Reach your home AI from anywhere, no open ports · Hemmia
+description: Use the AI on your computer at home from your phone, wherever you are, without opening ports on the router: with Hemmia Connect or Tailscale.
 nav: guides
 order: 75
 ---
 
 # Away from home
+
+You can use your AI at home from your phone anywhere, without opening ports on your router: turn on Hemmia Connect with one switch, or use your own Tailscale network.
 
 Your hub only answers on its own computer. For your phones, at home and away, choose one of three ways during setup (step **Away from home**) or later in **Settings → System → Remote access**.
 
