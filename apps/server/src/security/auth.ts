@@ -589,6 +589,45 @@ export function createAuth(options: AuthOptions) {
     },
 
     /**
+     * Replaces the recovery code of a signed-in user who lost it. Needs the passphrase, so an
+     * unlocked device alone can't mint one. The old code stops working; sessions stay. If the
+     * code was replaced meanwhile (a recovery or a second request), nothing is written, so a
+     * code that is shown always works.
+     */
+    async newRecoveryCode(userId: string, password: string): Promise<string> {
+      const user = q.userById.get(userId);
+      if (!user) throw new AuthError('invalid_credentials');
+      const dek = await checkPassword(user, password);
+      if (!dek) {
+        audit('recovery_code_failed', user.id);
+        throw new AuthError('invalid_credentials');
+      }
+      try {
+        const rec = await recoverySlot(user.id, dek);
+        db.transaction(() => {
+          const res = db
+            .prepare(
+              `UPDATE users SET recovery_salt = ?, recovery_kdf_params = ?, wrapped_dek_recovery = ?
+               WHERE id = ? AND wrapped_dek_recovery = ? AND auth_hash = ? AND disabled_at IS NULL`,
+            )
+            .run(
+              rec.salt,
+              rec.params,
+              rec.wrapped,
+              user.id,
+              user.wrapped_dek_recovery,
+              user.auth_hash,
+            );
+          if (res.changes !== 1) throw new AuthError('invalid_credentials');
+          audit('recovery_code_replaced', user.id);
+        })();
+        return rec.recoveryCode;
+      } finally {
+        wipe(dek);
+      }
+    },
+
+    /**
      * Resets a forgotten password with the recovery code. The used code is replaced with
      * a new one (returned once), all sessions end, and a new session is created.
      */

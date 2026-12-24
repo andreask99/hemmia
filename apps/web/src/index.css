@@ -144,3 +144,84 @@ html.app-frame body {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/*
+ * The opening ghost (Splash.tsx). `--u` is one unit of the drawing and `--mid` the ghost's
+ * middle, both as in the launch pictures (scripts/make-icons.ts): 38 units are 28% of the
+ * shorter side, at 45% of the height; the phone app's picture is a square that fills the screen.
+ */
+.hm-splash {
+  --u: calc(min(28vmin, 8rem) / 38);
+  --mid: 45%;
+}
+.hm-splash.splash-app {
+  --u: calc(28vmax / 38);
+  --mid: calc(50% - 5vmax);
+}
+.splash-ghost {
+  position: absolute;
+  left: calc(50% - 20 * var(--u));
+  top: calc(var(--mid) - 21 * var(--u));
+  width: calc(40 * var(--u));
+  height: calc(48 * var(--u));
+  overflow: visible;
+}
+.splash-shadow {
+  fill: #e0dccf;
+}
+@media (prefers-color-scheme: dark) {
+  .splash-shadow {
+    fill: #26302b;
+  }
+}
+@keyframes splash-float {
+  50% {
+    transform: translateY(-1.1px);
+  }
+}
+@keyframes splash-shadow {
+  50% {
+    transform: scaleX(0.92);
+  }
+}
+@keyframes splash-blink {
+  0%,
+  30%,
+  35%,
+  100% {
+    transform: none;
+  }
+  32% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes splash-grow {
+  to {
+    transform: scale(1.12);
+  }
+}
+.splash-body {
+  animation: splash-float 2.8s ease-in-out infinite;
+}
+.splash-shadow {
+  transform-origin: 36px 61px;
+  animation: splash-shadow 2.8s ease-in-out infinite;
+}
+.splash-eyes {
+  transform-origin: 36px 34px;
+  animation: splash-blink 4s ease-in-out infinite;
+}
+/* A short wait first: the page below is being drawn. Together SPLASH_EXIT_MS (RequireAuth). */
+.hm-splash[data-closing] {
+  animation: hm-fade-out 320ms ease-in-out 60ms forwards;
+}
+.hm-splash[data-closing] .splash-ghost {
+  animation: splash-grow 320ms ease-in-out 60ms forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-body,
+  .splash-shadow,
+  .splash-eyes {
+    animation: none;
+  }
+}

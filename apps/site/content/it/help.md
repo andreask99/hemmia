@@ -25,6 +25,8 @@ La pagina di configurazione ha bisogno del link aperto dal programma di installa
 
 Nella pagina di accesso, tocca **Hai dimenticato la passphrase?** e inserisci il nome utente, il codice di recupero e una nuova passphrase. Ricevi poi un nuovo codice di recupero; quello vecchio non funziona più. Scrivi quello nuovo.
 
+Ricordi ancora la passphrase e hai perso solo il codice? Creane uno nuovo finché puoi: vedi [Backup e recupero](/it/guides/backup/).
+
 <!-- note -->
 Nessun altro può reimpostare la tua passphrase, nemmeno un admin: le tue chat sono cifrate con essa. Senza la passphrase e il codice di recupero, il tuo account non può più essere aperto. Un admin può allora **Disattivare** il vecchio account in **Impostazioni → Famiglia** e invitarti di nuovo: ricominci con un nuovo account vuoto, con un altro nome utente.
 <!-- /note -->

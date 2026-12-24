@@ -10,6 +10,7 @@ import { PushNotifications } from '@capacitor/push-notifications';
 import { Share } from '@capacitor/share';
 import { hubLauncher, type LaunchInfo } from '../native/hubLauncher.ts';
 import { secureStore } from '../native/secureStore.ts';
+import { afterPaint } from '@hemmia/ui';
 import { PhoneApp } from '../phone/PhoneApp.tsx';
 import { GetHub } from './GetHub.tsx';
 import { HubList } from './HubList.tsx';
@@ -192,7 +193,16 @@ function Shell() {
     }
   };
 
-  if (busy || screen.name === 'starting') {
+  // The launch cover stays while a hub is being opened, and goes when a screen needs the user.
+  const waiting = busy || screen.name === 'starting';
+  useEffect(() => {
+    if (waiting) return;
+    return afterPaint(() => {
+      void hubLauncher.ready().catch(() => undefined);
+    });
+  }, [waiting]);
+
+  if (waiting) {
     return (
       <p role="status" className="p-6 pt-24 text-center text-muted">
         {t('open.connecting')}

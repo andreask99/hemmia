@@ -52,6 +52,12 @@ export const en = {
   'recovery.writeDown':
     'Write it down on paper and keep it somewhere safe. It won’t be shown again.',
   'recovery.confirm': 'I’ve written it down somewhere safe',
+  'recovery.newTitle': 'Recovery code',
+  'recovery.newIntro':
+    'Lost your recovery code? Create a new one while you still know your passphrase. The old code then stops working.',
+  'recovery.newPassword': 'Your passphrase for the new code',
+  'recovery.newButton': 'Create a new recovery code',
+  'recovery.newDone': 'Done. Only your new recovery code works now.',
   'recover.title': 'Reset your passphrase',
   'recover.intro': 'Enter your username, your recovery code and a new passphrase.',
   'recover.username': 'Username',

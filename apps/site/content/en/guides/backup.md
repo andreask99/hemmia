@@ -19,6 +19,8 @@ Write it down on paper and keep it somewhere safe, for example with your other i
 
 If you use the code to set a new passphrase, you get a new code and the old one no longer works.
 
+Lost the paper but still know your passphrase? In **Settings → Account → Recovery code**, choose **Create a new recovery code** and enter your passphrase. The old code then stops working.
+
 ## Backing up the hub
 
 Everything your hub stores is in one data folder: accounts, chats, photos and documents. Back up that folder and you can restore the hub.

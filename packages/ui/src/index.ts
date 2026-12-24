@@ -2,6 +2,8 @@
 // data through props only, no API calls. Styles: '@hemmia/ui/theme.css'.
 export * from './text.tsx';
 export * from './ui.tsx';
+export * from './motion.tsx';
+export * from './haptics.ts';
 export * from './icons.tsx';
 export * from './Markdown.tsx';
 export * from './CodeBlock.tsx';

@@ -48,6 +48,12 @@ export const it: Messages = {
   'recovery.writeDown':
     'Scrivilo su carta e conservalo in un posto sicuro. Non verrà più mostrato.',
   'recovery.confirm': 'L’ho scritto in un posto sicuro',
+  'recovery.newTitle': 'Codice di recupero',
+  'recovery.newIntro':
+    'Hai perso il codice? Creane uno nuovo finché ricordi la passphrase. Il vecchio codice non funzionerà più.',
+  'recovery.newPassword': 'La tua passphrase per il nuovo codice',
+  'recovery.newButton': 'Crea un nuovo codice di recupero',
+  'recovery.newDone': 'Fatto. Ora funziona solo il nuovo codice di recupero.',
   'recover.title': 'Reimposta la passphrase',
   'recover.intro': 'Inserisci il tuo nome utente, il codice di recupero e una nuova passphrase.',
   'recover.username': 'Nome utente',

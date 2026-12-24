@@ -49,6 +49,12 @@ export const fr: Messages = {
   'recovery.writeDown':
     'Note-le sur papier et garde-le en lieu sûr. Il ne sera plus jamais affiché.',
   'recovery.confirm': 'Je l’ai noté en lieu sûr',
+  'recovery.newTitle': 'Code de récupération',
+  'recovery.newIntro':
+    'Code perdu ? Crée-en un nouveau tant que tu connais ta phrase de passe. L’ancien code ne fonctionnera plus.',
+  'recovery.newPassword': 'Ta phrase de passe pour le nouveau code',
+  'recovery.newButton': 'Créer un nouveau code de récupération',
+  'recovery.newDone': 'C’est fait. Seul ton nouveau code de récupération fonctionne désormais.',
   'recover.title': 'Réinitialiser ta phrase de passe',
   'recover.intro':
     'Saisis ton nom d’utilisateur, ton code de récupération et une nouvelle phrase de passe.',

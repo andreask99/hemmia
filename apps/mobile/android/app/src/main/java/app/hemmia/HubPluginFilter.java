@@ -22,7 +22,7 @@ import org.json.JSONObject;
 final class HubPluginFilter {
 
     static final Set<String> ALLOWED = new HashSet<>(
-        Arrays.asList("HubLauncher", "PushNotifications", "CapacitorBarcodeScanner", "Console")
+        Arrays.asList("HubLauncher", "PushNotifications", "CapacitorBarcodeScanner", "Haptics", "Console")
     );
     private static final String NAME = "androidBridge";
 

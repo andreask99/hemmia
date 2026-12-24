@@ -8,7 +8,7 @@ order: 40
 
 # Download
 
-Hemmia ist in der Beta. Hemmia zu Hause gibt es als Version 0.5.4 für den Mac und mit Docker: siehe [Hemmia auf einem Mac einrichten](/de/guides/mac/) und [Mit Docker einrichten](/de/guides/docker/). Die iPhone-App gibt es im [App Store](https://apps.apple.com/app/id6832075318).
+Hemmia ist in der Beta. Hemmia zu Hause gibt es als Version 0.5.5 für den Mac und mit Docker: siehe [Hemmia auf einem Mac einrichten](/de/guides/mac/) und [Mit Docker einrichten](/de/guides/docker/). Die iPhone-App gibt es im [App Store](https://apps.apple.com/app/id6832075318).
 
 <!-- download -->
 

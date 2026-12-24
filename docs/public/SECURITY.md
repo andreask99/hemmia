@@ -279,6 +279,11 @@ prompts except through `show_shopping_list` in the user's own chat.
   main-frame page, `HubLauncher` and the app's own plugins also check natively that the
   calling page's origin is the current hub, so a hub page navigating to another allowed host
   (another tailnet name) does not get the bridge.
+- Hub pages reach only `HubLauncher`, `PushNotifications`, `CapacitorBarcodeScanner`, `Haptics`
+  (vibration only, since 2026-12-24) and `Console`; the native filter drops every other plugin.
+- `HubLauncher.ready` (iOS, the launch cover) only lets the page now on screen remove the
+  cover early. It takes and returns nothing, and the cover also leaves by itself (at most 20 s),
+  so a hub page can't use it to hide or fake anything.
 - No code is downloaded besides what the paired hub serves; the hub's web app is the same code
   the browser runs, with the same CSP.
 - Cookies stay in the app's own web view store (not shared with Safari/Chrome).

@@ -21,6 +21,8 @@ export interface HubLauncher {
   /** Shell only: holds the export for that hub; open `/import#phone~<token>` there next. */
   stagePhoneExport: (o: { hubHost: string; json: string }) => Promise<{ token: string }>;
   launchInfo: () => Promise<LaunchInfo>;
+  /** The screen is drawn: the native launch cover (iOS) fades away. Rejects on Android. */
+  ready: () => Promise<void>;
 }
 
 export const hubLauncher = registerPlugin<HubLauncher>('HubLauncher');

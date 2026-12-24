@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { Message } from '@hemmia/shared';
 import { useI18n } from '../i18n/index.tsx';
 import { DocIcon, SparkIcon } from '@hemmia/ui';
-import { attachmentUrl, ImageViewer } from '@hemmia/ui';
+import { attachmentUrl, ImageViewer, Presence } from '@hemmia/ui';
 import { Markdown } from '@hemmia/ui';
 import { NotedNotes } from './NotedNotes.tsx';
 import { ShoppingAdded } from './ShoppingAdded.tsx';
@@ -36,7 +36,10 @@ function DocumentChip({ a }: { a: Attachment }) {
 
 export function MessageBubble({
   message,
+  arriving = false,
 }: {
+  /** Just sent: moves in. Messages of an opened chat are simply there. */
+  arriving?: boolean;
   message: Pick<Message, 'role' | 'content' | 'status'> & {
     attachments?: Message['attachments'];
     searches?: Message['searches'];
@@ -46,7 +49,10 @@ export function MessageBubble({
   };
 }) {
   const { t } = useI18n();
-  const [open, setOpen] = useState<string | null>(null);
+  const [viewer, setViewer] = useState({ open: false, id: '' });
+  const view = (id: string) => {
+    setViewer({ open: true, id });
+  };
   const attachments = message.attachments ?? [];
   const photos = attachments.filter((a) => a.kind === 'upload');
   const webPhotos = attachments.filter((a) => a.kind === 'web');
@@ -57,7 +63,7 @@ export function MessageBubble({
   return (
     <div
       aria-label={isUser ? t('chat.you') : t('chat.assistant')}
-      className={`flex flex-col gap-2 ${isUser ? 'items-end' : 'items-start'}`}
+      className={`flex flex-col gap-2 ${arriving ? 'hm-rise' : ''} ${isUser ? 'items-end' : 'items-start'}`}
     >
       {photos.length > 0 && (
         <div className="flex max-w-[85%] flex-wrap justify-end gap-2">
@@ -67,7 +73,7 @@ export function MessageBubble({
               type="button"
               aria-label={t('image.open')}
               onClick={() => {
-                setOpen(a.id);
+                view(a.id);
               }}
             >
               <img
@@ -100,14 +106,14 @@ export function MessageBubble({
               <Markdown text={message.content} />
             </div>
           )}
-      {!isUser && <WebPhotos photos={webPhotos} onOpen={setOpen} />}
+      {!isUser && <WebPhotos photos={webPhotos} onOpen={view} />}
       {generated.map((a) => (
         <figure key={a.id} className="flex flex-col gap-1.5">
           <button
             type="button"
             aria-label={t('image.open')}
             onClick={() => {
-              setOpen(a.id);
+              view(a.id);
             }}
           >
             <img
@@ -126,14 +132,14 @@ export function MessageBubble({
       {!isUser && <ShoppingAdded added={message.shopping ?? []} />}
       {message.status === 'cancelled' && <p className="text-xs text-muted">{t('chat.stopped')}</p>}
       {message.status === 'error' && <p className="text-xs text-danger">{t('chat.failed')}</p>}
-      {open && (
+      <Presence open={viewer.open}>
         <ImageViewer
-          id={open}
+          id={viewer.id}
           onClose={() => {
-            setOpen(null);
+            setViewer({ open: false, id: viewer.id });
           }}
         />
-      )}
+      </Presence>
     </div>
   );
 }

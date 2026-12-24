@@ -25,6 +25,8 @@ La page de configuration a besoin du lien ouvert par l’installateur. Si elle a
 
 Sur la page de connexion, touche **Phrase de passe oubliée ?** et saisis ton nom d’utilisateur, ton code de récupération et une nouvelle phrase de passe. Tu reçois alors un nouveau code de récupération ; l’ancien ne fonctionne plus. Note le nouveau.
 
+Tu connais encore ta phrase de passe et tu as seulement perdu le code ? Crée-en un nouveau tant que c’est possible : voir [Sauvegardes et récupération](/fr/guides/backup/).
+
 <!-- note -->
 Personne d’autre ne peut réinitialiser ta phrase de passe, pas même un admin : tes discussions sont chiffrées avec elle. Sans la phrase de passe et le code de récupération, ton compte ne peut plus être ouvert. Un admin peut alors **Désactiver** l’ancien compte dans **Réglages → Famille** et t’inviter à nouveau : tu repars avec un nouveau compte vide, sous un autre nom d’utilisateur.
 <!-- /note -->

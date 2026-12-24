@@ -44,6 +44,28 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+describe('haptic', () => {
+  it('gives one light tap, and nothing in an app without the plugin', () => {
+    const f = fakeCapacitor();
+    expect(() => detectNative(f.win)?.haptic()).not.toThrow();
+    const impact = vi.fn(() => Promise.resolve());
+    Object.assign(f.win.Capacitor.Plugins, { Haptics: { impact } });
+    detectNative(f.win)?.haptic();
+    expect(impact).toHaveBeenCalledExactlyOnceWith({ style: 'LIGHT' });
+  });
+});
+
+describe('ready', () => {
+  it('tells the app, and does nothing in one without the launch cover', () => {
+    const f = fakeCapacitor();
+    expect(() => detectNative(f.win)?.ready()).not.toThrow();
+    const ready = vi.fn(() => Promise.reject(new Error('not implemented')));
+    Object.assign(f.hub, { ready });
+    detectNative(f.win)?.ready();
+    expect(ready).toHaveBeenCalledOnce();
+  });
+});
+
 describe('detectNative', () => {
   it('is null in a browser and on the web platform', () => {
     expect(detectNative({})).toBeNull();

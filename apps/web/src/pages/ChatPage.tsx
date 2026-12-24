@@ -22,6 +22,7 @@ import { type ReplyState, useReplyStream } from '../chat/useReplyStream.ts';
 import type { PendingAttachment } from '../components/AttachmentPicker.tsx';
 import { useAgents } from '../agents/hooks.ts';
 import { useDaily, useWeek } from '../daily/hooks.ts';
+import { Presence } from '@hemmia/ui';
 import { AgentChips, AgentSheet } from '../components/AgentPicker.tsx';
 import { ChatActions } from '../components/ChatActions.tsx';
 import { pickSuggestionIndexes, SUGGESTIONS, visibleSuggestions } from '../chat/suggestions.ts';
@@ -538,13 +539,14 @@ export function ChatPage() {
           ))}
           {showPendingUser && (
             <MessageBubble
+              arriving
               message={{ role: 'user', content: pendingText, status: 'done', pages: state.pages }}
             />
           )}
           {reply.busy && (
             <div
               aria-label={t('chat.assistant')}
-              className="flex max-w-prose flex-col gap-2 text-[15px]"
+              className="hm-rise flex max-w-prose flex-col gap-2 text-[15px]"
             >
               <WebSearches searches={state.searches} />
               {state.text !== '' && <Markdown text={state.text} />}
@@ -661,7 +663,7 @@ export function ChatPage() {
           : {})}
       />
 
-      {agentSheet && (
+      <Presence open={agentSheet}>
         <AgentSheet
           agents={agents}
           templates={agentsQuery.data?.templates ?? []}
@@ -671,9 +673,9 @@ export function ChatPage() {
             setAgentSheet(false);
           }}
         />
-      )}
+      </Presence>
 
-      {sheet && (
+      <Presence open={sheet}>
         <ModelSheet
           models={chatModels}
           value={modelId}
@@ -687,7 +689,7 @@ export function ChatPage() {
             setSheet(false);
           }}
         />
-      )}
+      </Presence>
     </div>
   );
 }

@@ -19,6 +19,8 @@ Scrivilo su carta e conservalo in un posto sicuro, ad esempio con gli altri docu
 
 Se usi il codice per impostare una nuova passphrase, ricevi un nuovo codice e quello vecchio non funziona più.
 
+Hai perso il foglio ma ricordi ancora la passphrase? In **Impostazioni → Account → Codice di recupero** scegli **Crea un nuovo codice di recupero** e inserisci la passphrase. Il vecchio codice allora non funziona più.
+
 ## Backup dell’hub
 
 Tutto ciò che il tuo hub salva è in un’unica cartella dei dati: account, chat, foto e documenti. Fai il backup di quella cartella e potrai ripristinare l’hub.

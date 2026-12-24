@@ -8,6 +8,7 @@ order: 300
 
 # News
 
+- **24 December 2026:** [Hemmia 0.5.5: smoother, with swiping and a new recovery code](/news/hemmia-0-5-5/)
 - **20 December 2026:** [Hemmia 0.5.4: Qwen 4 and more reliable notices](/news/hemmia-0-5-4/)
 - **19 December 2026:** [The Hemmia app is in the App Store](/news/iphone-app-in-the-app-store/)
 

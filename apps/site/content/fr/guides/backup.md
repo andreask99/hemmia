@@ -19,6 +19,8 @@ Note-le sur papier et garde-le en lieu sûr, par exemple avec tes autres papiers
 
 Si tu utilises le code pour définir une nouvelle phrase de passe, tu reçois un nouveau code et l’ancien ne fonctionne plus.
 
+Tu as perdu le papier, mais tu connais encore ta phrase de passe ? Dans **Réglages → Compte → Code de récupération**, choisis **Créer un nouveau code de récupération** et saisis ta phrase de passe. L’ancien code ne fonctionne alors plus.
+
 ## Sauvegarder le hub
 
 Tout ce que ton hub stocke se trouve dans un seul dossier de données : comptes, discussions, photos et documents. Sauvegarde ce dossier et tu pourras restaurer le hub.

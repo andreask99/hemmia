@@ -4,10 +4,12 @@
  * covers a hub that was updated while the app stayed open.
  */
 import { useT } from '../i18n/index.tsx';
+import { useAppReady } from './hooks.ts';
 import type { NativeBridge } from './bridge.ts';
 
 export function AppOutdated({ native }: { native: NativeBridge }) {
   const t = useT();
+  useAppReady();
   return (
     <main className="min-h-screen bg-paper text-ink flex flex-col gap-4 p-6">
       <h1 className="mt-16 font-display text-xl font-semibold text-center">

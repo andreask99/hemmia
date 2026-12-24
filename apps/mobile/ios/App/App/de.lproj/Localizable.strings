@@ -15,3 +15,5 @@
 "push_maintenance_failed_body" = "Wartung: Ein Update ist fehlgeschlagen, die vorherige Version wurde wiederhergestellt";
 "push_models_title" = "Hemmia";
 "push_models_body" = "Eine neue Version eines eurer Modelle ist da";
+/* Under the ghost while the app opens, only when it takes long. */
+"app_connecting" = "Verbinde…";

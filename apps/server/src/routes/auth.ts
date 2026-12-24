@@ -6,6 +6,8 @@ import {
   AcceptInviteRequest,
   type AccountResponse,
   ChangePasswordRequest,
+  NewRecoveryCodeRequest,
+  type NewRecoveryCodeResponse,
   LoginRequest,
   type MeResponse,
   RecoverRequest,
@@ -222,6 +224,20 @@ export function registerAuthRoutes(app: FastifyInstance, deps: AuthRouteDeps): v
     );
     return reply.code(204).send();
   });
+
+  // Shares the change-password limit: both check the passphrase of a signed-in user.
+  app.post(
+    '/api/auth/recovery-code',
+    { preHandler: requireUser },
+    async (req): Promise<NewRecoveryCodeResponse> => {
+      const user = currentUser(req);
+      const body = NewRecoveryCodeRequest.parse(req.body);
+      const recoveryCode = await withUserLimit([[perUserIp, `password:${user.userId}`]], () =>
+        auth.newRecoveryCode(user.userId, body.password),
+      );
+      return { recoveryCode };
+    },
+  );
 
   app.get('/api/me', { preHandler: requireUser }, async (req): Promise<MeResponse> => {
     return toMe(currentUser(req));

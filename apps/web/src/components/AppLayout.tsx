@@ -9,7 +9,7 @@ import { CloseIcon, LogoutIcon, SettingsIcon } from '@hemmia/ui';
 import { DrawerContext } from './layout.tsx';
 import { resyncPush } from '../push/push.ts';
 import { useNativePushTaps } from '../native/hooks.ts';
-import { IconButton, Logo } from '@hemmia/ui';
+import { Backdrop, IconButton, Logo, Motion, Presence } from '@hemmia/ui';
 import { InstallHint } from './InstallHint.tsx';
 
 /** Avatar and name; opens a small menu with the language and sign out. */
@@ -65,11 +65,12 @@ function AccountMenu() {
         </span>
         <span className="min-w-0 flex-1 truncate text-[15px] font-medium">{me?.username}</span>
       </button>
-      {open && (
-        <div
+      <Presence open={open}>
+        <Motion
+          move="menu"
           role="menu"
           aria-label={t('nav.account')}
-          className="absolute bottom-full left-0 z-30 mb-2 w-60 rounded-2xl border border-line bg-card p-1.5 shadow-xl"
+          className="absolute bottom-full left-0 z-30 mb-2 origin-bottom-left w-68 rounded-2xl border border-line bg-card p-1.5 shadow-xl"
         >
           <div className="flex items-center justify-between gap-3 px-3 py-2">
             <span className="text-sm text-muted">{t('settings.language')}</span>
@@ -113,8 +114,8 @@ function AccountMenu() {
             <LogoutIcon size={18} />
             {logout.isPending ? t('nav.signingOut') : t('nav.signOut')}
           </button>
-        </div>
-      )}
+        </Motion>
+      </Presence>
     </div>
   );
 }
@@ -177,7 +178,7 @@ function Sidebar({ onNavigate, onClose }: { onNavigate: () => void; onClose?: ()
 }
 
 export function AppLayout() {
-  const { setLanguage } = useI18n();
+  const { t, setLanguage } = useI18n();
   useNativePushTaps();
   const [drawer, setDrawer] = useState(false);
   const open = useCallback(() => {
@@ -230,20 +231,18 @@ export function AppLayout() {
         <aside className="hidden w-72 shrink-0 border-r border-line lg:block">
           <Sidebar onNavigate={close} />
         </aside>
-        {drawer && (
+        <Presence open={drawer}>
           <div className="fixed inset-0 z-40 lg:hidden">
-            <button
-              type="button"
-              aria-label="Close"
-              tabIndex={-1}
-              onClick={close}
-              className="absolute inset-0 h-full w-full bg-ink/40"
-            />
-            <div className="absolute inset-y-0 left-0 w-80 max-w-[86vw] shadow-2xl">
+            <Backdrop label={t('chat.closeMenu')} onClose={close} />
+            <Motion
+              move="drawer"
+              onSwipeAway={close}
+              className="absolute inset-y-0 left-0 w-80 max-w-[86vw] shadow-2xl"
+            >
               <Sidebar onNavigate={close} onClose={close} />
-            </div>
+            </Motion>
           </div>
-        )}
+        </Presence>
         <main className="flex min-w-0 flex-1 flex-col">
           <InstallHint />
           <Outlet />

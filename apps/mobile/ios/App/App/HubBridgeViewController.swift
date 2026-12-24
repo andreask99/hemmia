@@ -89,9 +89,10 @@ class HubBridgeViewController: CAPBridgeViewController {
         if let target = webView.navigationDelegate as? WKScriptMessageHandler {
             controller.add(HubPluginFilter(target: target), name: "bridge")
         }
-        let proxy = NavigationFailureProxy(target: webView.navigationDelegate) { [weak self] in
-            self?.showShell(reason: "offline")
-        }
+        let proxy = NavigationFailureProxy(
+            target: webView.navigationDelegate,
+            onFailure: { [weak self] in self?.showShell(reason: "offline") },
+            onLoaded: { [weak self] in self?.pageLoaded() })
         navigationProxy = proxy
         webView.navigationDelegate = proxy
     }
@@ -100,7 +101,7 @@ class HubBridgeViewController: CAPBridgeViewController {
         let next = HubBridgeViewController()
         next.hubHost = host
         next.hubPath = path
-        replace(with: next)
+        replace(with: next, covered: true)
     }
 
     func showShell(reason: String, link: String? = nil, push: (String, String)? = nil) {
@@ -109,13 +110,35 @@ class HubBridgeViewController: CAPBridgeViewController {
         next.previousHubHost = hubHost
         next.pendingLink = link
         next.pendingPush = push
-        replace(with: next)
+        // A link or a notification passes through the shell on its way to a hub.
+        replace(with: next, covered: link != nil || push != nil)
     }
 
-    private func replace(with next: HubBridgeViewController) {
+    /// The page has been drawn: the launch cover can go. Only the page now on screen counts.
+    func pageReady() {
+        guard let window = view.window, window.rootViewController === self else { return }
+        LaunchCover.current(in: window)?.leave()
+    }
+
+    /// Newer hubs (after 0.5.4) say when they are drawn (pageReady) and announce it with a meta tag.
+    /// For older hubs, "loaded" is the best sign there is.
+    private func pageLoaded() {
+        webView?.evaluateJavaScript("!!document.querySelector('meta[name=\"hemmia-ready\"]')") {
+            [weak self] result, _ in
+            guard let window = self?.view.window, window.rootViewController === self else { return }
+            LaunchCover.current(in: window)?.leave(after: (result as? Bool) == true ? 8 : 0.5)
+        }
+    }
+
+    private func replace(with next: HubBridgeViewController, covered: Bool) {
         DispatchQueue.main.async {
             guard let window = self.view.window else { return }
-            window.rootViewController = next
+            let swap = {
+                window.rootViewController = next
+                // The new page's view is added on top of a cover that is already there.
+                if let cover = LaunchCover.current(in: window) { window.bringSubviewToFront(cover) }
+            }
+            if covered { LaunchCover.show(in: window, animated: true, done: swap) } else { swap() }
         }
     }
 }
@@ -123,7 +146,7 @@ class HubBridgeViewController: CAPBridgeViewController {
 /// Passes a hub page's calls to Capacitor only for the plugins hub pages use
 /// (apps/web/src/native/bridge.ts); everything else, including Cordova calls, is dropped.
 final class HubPluginFilter: NSObject, WKScriptMessageHandler {
-    static let allowed: Set<String> = ["HubLauncher", "PushNotifications", "CapacitorBarcodeScanner", "Console"]
+    static let allowed: Set<String> = ["HubLauncher", "PushNotifications", "CapacitorBarcodeScanner", "Haptics", "Console"]
     private let target: WKScriptMessageHandler
 
     init(target: WKScriptMessageHandler) {
@@ -140,14 +163,16 @@ final class HubPluginFilter: NSObject, WKScriptMessageHandler {
 }
 
 /// Forwards every navigation delegate call to Capacitor's handler and reports when the main
-/// page fails to load (the hub is unreachable).
+/// page has loaded or fails to load (the hub is unreachable).
 final class NavigationFailureProxy: NSObject, WKNavigationDelegate {
     private weak var target: WKNavigationDelegate?
     private let onFailure: () -> Void
+    private let onLoaded: () -> Void
 
-    init(target: WKNavigationDelegate?, onFailure: @escaping () -> Void) {
+    init(target: WKNavigationDelegate?, onFailure: @escaping () -> Void, onLoaded: @escaping () -> Void) {
         self.target = target
         self.onFailure = onFailure
+        self.onLoaded = onLoaded
     }
 
     override func responds(to aSelector: Selector!) -> Bool {
@@ -156,6 +181,11 @@ final class NavigationFailureProxy: NSObject, WKNavigationDelegate {
 
     override func forwardingTarget(for aSelector: Selector!) -> Any? {
         return target
+    }
+
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        target?.webView?(webView, didFinish: navigation)
+        onLoaded()
     }
 
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {

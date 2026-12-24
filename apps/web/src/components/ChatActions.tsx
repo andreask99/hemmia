@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router';
 import { useDeleteChat, useRenameChat } from '../chat/hooks.ts';
 import { useT } from '../i18n/index.tsx';
 import { PenIcon, SparkIcon, TrashIcon } from '@hemmia/ui';
-import { IconButton } from '@hemmia/ui';
+import { IconButton, Motion, Presence } from '@hemmia/ui';
 
 /** "⋯" menu in the chat header: rename and delete. */
 export function ChatActions({
@@ -50,8 +50,11 @@ export function ChatActions({
           <circle cx="19" cy="12" r="1.7" />
         </svg>
       </IconButton>
-      {open && (
-        <div className="absolute top-12 right-0 z-30 w-52 rounded-2xl border border-line bg-card p-1.5 shadow-xl">
+      <Presence open={open}>
+        <Motion
+          move="menu"
+          className="absolute top-12 right-0 z-30 origin-top-right w-52 rounded-2xl border border-line bg-card p-1.5 shadow-xl"
+        >
           {onChooseAgent && (
             <button
               type="button"
@@ -93,8 +96,8 @@ export function ChatActions({
             <TrashIcon size={18} />
             {t('chat.delete')}
           </button>
-        </div>
-      )}
+        </Motion>
+      </Presence>
     </div>
   );
 }

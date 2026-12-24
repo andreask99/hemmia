@@ -166,3 +166,179 @@ a[href]:active {
     outline: none;
   }
 }
+
+/*
+ * Opening and closing (motion.tsx puts `data-closing` on an element while it leaves; EXIT_MS
+ * there matches the 240 ms here). Unlayered like the press feedback above.
+ */
+@keyframes hm-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes hm-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes hm-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes hm-sheet-out {
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes hm-drawer-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes hm-drawer-out {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes hm-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+@keyframes hm-pop-out {
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+@keyframes hm-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.hm-fade {
+  animation: hm-fade-in 300ms ease-out;
+  will-change: opacity;
+}
+.hm-sheet {
+  animation: hm-sheet-in 400ms cubic-bezier(0.25, 0.3, 0.2, 1);
+  will-change: transform;
+}
+.hm-drawer {
+  animation: hm-drawer-in 360ms cubic-bezier(0.25, 0.3, 0.2, 1);
+  will-change: transform;
+}
+/* Grows out of the button it belongs to: set the corner with Tailwind's `origin-*`. */
+.hm-menu {
+  animation: hm-pop-in 180ms cubic-bezier(0.25, 0.3, 0.2, 1);
+  will-change: transform, opacity;
+}
+/* New messages and freshly shown pages; the short delay lets them be drawn first. */
+.hm-rise {
+  animation: hm-rise-in 280ms ease-out 40ms backwards;
+}
+/* Built and drawn, but not moving yet (motion.tsx). */
+[data-entering] {
+  animation-play-state: paused;
+}
+[data-closing] {
+  pointer-events: none;
+}
+.hm-fade[data-closing] {
+  animation: hm-fade-out 240ms ease-in-out forwards;
+}
+.hm-sheet[data-closing] {
+  animation: hm-sheet-out 240ms cubic-bezier(0.4, 0, 0.5, 1) forwards;
+}
+.hm-drawer[data-closing] {
+  animation: hm-drawer-out 240ms cubic-bezier(0.4, 0, 0.5, 1) forwards;
+}
+.hm-menu[data-closing] {
+  animation: hm-pop-out 240ms cubic-bezier(0.4, 0, 0.5, 1) forwards;
+}
+/* Pushed away with a finger (swipe.ts): goes on from there without a slow start. */
+[data-swiped][data-closing] {
+  animation-timing-function: ease-out;
+}
+/* Sideways moves on the side menu are swipes, not scrolling. */
+.hm-drawer {
+  touch-action: pan-y;
+}
+.hm-sheet {
+  overscroll-behavior: contain;
+}
+/* (Each rule names its animation: the CSS minifier turns a shorthand without a name into `none`.)
+   On wide screens the sheet is a dialog in the middle. */
+@media (min-width: 40rem) {
+  .hm-sheet {
+    animation-name: hm-pop-in;
+    animation-duration: 220ms;
+  }
+  .hm-sheet[data-closing] {
+    animation: hm-pop-out 240ms cubic-bezier(0.4, 0, 0.5, 1) forwards;
+  }
+}
+/* The whole dimmed screen is a button: no press feedback there. */
+.hm-backdrop:not(:disabled):active {
+  scale: none;
+  opacity: 1;
+}
+
+/* Switches: a real switch instead of a checkbox (still an <input>, so keyboard and screen
+   readers work as before). */
+input[type='checkbox'][role='switch'] {
+  appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 3rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--muted) 45%, var(--card));
+  cursor: pointer;
+  transition: background-color 200ms ease-out;
+}
+input[type='checkbox'][role='switch']::before {
+  content: '';
+  position: absolute;
+  top: 0.125rem;
+  left: 0.125rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: #fffdf8;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+  transition: transform 220ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+input[type='checkbox'][role='switch']:checked {
+  background: var(--forest);
+}
+input[type='checkbox'][role='switch']:checked::before {
+  transform: translateX(1.25rem);
+}
+input[type='checkbox'][role='switch']:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  input[type='checkbox'][role='switch'] {
+    appearance: auto;
+  }
+  input[type='checkbox'][role='switch']::before {
+    content: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-sheet,
+  .hm-drawer,
+  .hm-menu,
+  .hm-rise {
+    animation-name: hm-fade-in;
+  }
+  input[type='checkbox'][role='switch']::before {
+    transition: none;
+  }
+}

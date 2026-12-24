@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, screen } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { ApiError } from '../api/client.ts';
 import { translate } from '../i18n/index.tsx';
 import { json, ME, renderRoute, stubFetch } from '../test-utils.tsx';
@@ -21,6 +21,16 @@ describe('auth guard', () => {
     );
     renderRoute('/');
     expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeDefined();
+  });
+
+  it('shows the ghost while loading, then the page', async () => {
+    stubFetch((url) => (url === '/api/me' ? json(ME) : undefined));
+    renderRoute('/');
+    expect(screen.getByRole('status', { name: 'Loading…' })).toBeDefined();
+    await waitFor(() => {
+      expect(screen.queryByRole('status', { name: 'Loading…' })).toBeNull();
+    });
+    expect(screen.queryByRole('heading', { name: 'Sign in' })).toBeNull();
   });
 });
 

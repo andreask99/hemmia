@@ -8,7 +8,7 @@ order: 40
 
 # Télécharger
 
-Hemmia est en bêta. Hemmia à la maison est disponible en version 0.5.4 pour un Mac et avec Docker : voir [Installer Hemmia sur un Mac](/fr/guides/mac/) et [Installer avec Docker](/fr/guides/docker/). L’app iPhone est disponible sur l’[App Store](https://apps.apple.com/app/id6832075318).
+Hemmia est en bêta. Hemmia à la maison est disponible en version 0.5.5 pour un Mac et avec Docker : voir [Installer Hemmia sur un Mac](/fr/guides/mac/) et [Installer avec Docker](/fr/guides/docker/). L’app iPhone est disponible sur l’[App Store](https://apps.apple.com/app/id6832075318).
 
 <!-- download -->
 

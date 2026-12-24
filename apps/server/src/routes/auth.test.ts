@@ -1,6 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { FastifyInstance, InjectOptions, LightMyRequestResponse } from 'fastify';
-import { AccountResponse, ErrorResponse, MeResponse } from '@hemmia/shared';
+import {
+  AccountResponse,
+  ErrorResponse,
+  MeResponse,
+  NewRecoveryCodeResponse,
+} from '@hemmia/shared';
 import { buildApp } from '../app.ts';
 import { loadConfig } from '../config/load.ts';
 import { openDatabase } from '../db/database.ts';
@@ -402,6 +407,38 @@ describe('auth flow', () => {
     });
     expect(res.statusCode).toBe(200);
     expect(AccountResponse.parse(res.json()).recoveryCode).not.toBe(body.recoveryCode);
+  });
+
+  it('gives a signed-in user a new recovery code for their passphrase', async () => {
+    const { cookie, body } = await signUp();
+    const url = '/api/auth/recovery-code';
+    expect((await post(url, { password: PASSWORD })).statusCode).toBe(401);
+    expect((await post(url, {}, { headers: { cookie } })).statusCode).toBe(400);
+    expect((await post(url, { password: 'wrong one' }, { headers: { cookie } })).statusCode).toBe(
+      401,
+    );
+    const res = await post(url, { password: PASSWORD }, { headers: { cookie } });
+    expect(res.statusCode).toBe(200);
+    expect(res.headers['cache-control']).toBe('no-store');
+    const { recoveryCode } = NewRecoveryCodeResponse.parse(res.json());
+    expect(recoveryCode).not.toBe(body.recoveryCode);
+  });
+
+  it('limits passphrase guesses for a new code together with change-password', async () => {
+    const { cookie } = await signUp();
+    const headers = { headers: { cookie } };
+    for (let i = 0; i < 3; i++) {
+      await post('/api/auth/recovery-code', { password: 'wrong one' }, headers);
+    }
+    for (let i = 0; i < 2; i++) {
+      await post(
+        '/api/auth/password',
+        { currentPassword: 'wrong one', newPassword: 'green bicycle dances twice' },
+        headers,
+      );
+    }
+    const res = await post('/api/auth/recovery-code', { password: PASSWORD }, headers);
+    expect(res.statusCode).toBe(429);
   });
 
   it('requires a session for /me and logout-all', async () => {

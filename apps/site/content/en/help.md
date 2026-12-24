@@ -25,6 +25,8 @@ The setup page needs the link the installer opened. If it says **Open the setup 
 
 On the sign-in page, tap **Forgot your passphrase?** and enter your username, your recovery code and a new passphrase. You then get a new recovery code; the old one no longer works. Write the new one down.
 
+Still know your passphrase and only lost the code? Create a new one while you can: see [Backups and recovery](/guides/backup/).
+
 <!-- note -->
 Nobody else can reset your passphrase, not even an admin: your chats are encrypted with it. Without the passphrase and the recovery code, your account can't be opened again. An admin can then **Disable** the old account in **Settings → Family** and invite you again: you start with a new, empty account under a different username.
 <!-- /note -->

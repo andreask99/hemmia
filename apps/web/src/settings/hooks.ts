@@ -4,11 +4,13 @@ import type {
   CreateLinkRequest,
   UpdateMeRequest,
   ChangePasswordRequest,
+  NewRecoveryCodeRequest,
   CreateInviteRequest,
   AdminUpdateUserRequest,
 } from '@hemmia/shared';
 import {
   MeResponse,
+  NewRecoveryCodeResponse,
   SessionListResponse,
   CreateInviteResponse,
   AdminUserListResponse,
@@ -53,6 +55,15 @@ export function useUpdateMe() {
 export function useChangePassword() {
   return useMutation({
     mutationFn: (body: ChangePasswordRequest) => api('/auth/password', { method: 'POST', body }),
+  });
+}
+
+/** Replaces the recovery code; the answer is kept out of the query cache. */
+export function useNewRecoveryCode() {
+  return useMutation({
+    mutationFn: (body: NewRecoveryCodeRequest) =>
+      api('/auth/recovery-code', { method: 'POST', body, schema: NewRecoveryCodeResponse }),
+    gcTime: 0,
   });
 }
 

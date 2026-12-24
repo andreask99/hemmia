@@ -25,6 +25,8 @@ Die Einrichtungsseite braucht den Link, den der Installer geöffnet hat. Steht d
 
 Tippe auf der Anmeldeseite auf **Passphrase vergessen?** und gib deinen Benutzernamen, deinen Wiederherstellungscode und eine neue Passphrase ein. Danach bekommst du einen neuen Wiederherstellungscode; der alte gilt nicht mehr. Schreib den neuen auf.
 
+Du kennst deine Passphrase noch und hast nur den Code verloren? Erstell rechtzeitig einen neuen: siehe [Sicherung und Wiederherstellung](/de/guides/backup/).
+
 <!-- note -->
 Niemand sonst kann deine Passphrase zurücksetzen, auch kein Admin: Deine Chats sind damit verschlüsselt. Ohne Passphrase und Wiederherstellungscode lässt sich dein Konto nicht mehr öffnen. Ein Admin kann dann das alte Konto unter **Einstellungen → Familie** **Deaktivieren** und dich neu einladen: Du beginnst mit einem neuen, leeren Konto unter einem anderen Benutzernamen.
 <!-- /note -->

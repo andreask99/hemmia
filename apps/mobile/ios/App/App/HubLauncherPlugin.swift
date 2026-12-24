@@ -13,6 +13,7 @@ public class HubLauncherPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "open", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "showShell", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "launchInfo", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "ready", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "setSensitive", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "stagePhoneExport", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "takePhoneExport", returnType: CAPPluginReturnPromise),
@@ -89,6 +90,15 @@ public class HubLauncherPlugin: CAPPlugin, CAPBridgedPlugin {
             }
             call.resolve()
             vc.showShell(reason: "switch")
+        }
+    }
+
+    /// The page has something to show: the launch cover fades away. Does nothing else.
+    @objc func ready(_ call: CAPPluginCall) {
+        withCaller(call) { vc, caller in
+            guard caller != .other else { return call.reject("not allowed") }
+            vc.pageReady()
+            call.resolve()
         }
     }
 

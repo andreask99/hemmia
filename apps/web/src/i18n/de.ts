@@ -48,6 +48,12 @@ export const de: Messages = {
   'recovery.writeDown':
     'Schreib ihn auf Papier und bewahre ihn sicher auf. Er wird nicht noch einmal angezeigt.',
   'recovery.confirm': 'Ich habe ihn sicher aufgeschrieben',
+  'recovery.newTitle': 'Wiederherstellungscode',
+  'recovery.newIntro':
+    'Code verloren? Erstell einen neuen, solange du deine Passphrase noch kennst. Der alte Code gilt dann nicht mehr.',
+  'recovery.newPassword': 'Deine Passphrase für den neuen Code',
+  'recovery.newButton': 'Neuen Wiederherstellungscode erstellen',
+  'recovery.newDone': 'Fertig. Ab jetzt gilt nur noch dein neuer Wiederherstellungscode.',
   'recover.title': 'Passphrase zurücksetzen',
   'recover.intro':
     'Gib deinen Benutzernamen, deinen Wiederherstellungscode und eine neue Passphrase ein.',

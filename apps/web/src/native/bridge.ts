@@ -56,8 +56,13 @@ interface HubLauncherPlugin {
   showShell: (o?: { push: PushTap }) => Promise<void>;
   takePhoneExport: (o: { token: string }) => Promise<{ json: string }>;
   setSensitive: (o: { on: boolean }) => Promise<void>;
+  /** iOS builds with the launch cover (after build 10); missing before and on Android. */
+  ready?: () => Promise<void>;
   /** iOS builds from 2026-11-28 on; older ones reject (unknown method). */
   pushEnvironment?: () => Promise<{ env: string }>;
+}
+interface HapticsPlugin {
+  impact: (o: { style: 'LIGHT' }) => Promise<void>;
 }
 interface CapacitorGlobal {
   isNativePlatform?: () => boolean;
@@ -90,6 +95,10 @@ export interface NativeBridge {
   openOnOtherHub: (tap: PushTap) => void;
   /** Hide the screen from screenshots and the app switcher (recovery code, sign-in QR). */
   setSensitive: (on: boolean) => void;
+  /** One light vibration; nothing in apps without the plugin (up to build 10). */
+  haptic: () => void;
+  /** The page has something to show: the app's launch cover fades away. */
+  ready: () => void;
   /** The phone chats the app's shell staged for this hub ("Move to a home hub"), once. */
   takePhoneExport: (token: string) => Promise<string | null>;
 }
@@ -227,6 +236,14 @@ export function detectNative(
       } catch {
         return null;
       }
+    },
+    haptic: () => {
+      const haptics = plugins['Haptics'] as HapticsPlugin | undefined;
+      void haptics?.impact({ style: 'LIGHT' }).catch(() => undefined);
+    },
+    ready: () => {
+      const launcher = plugins['HubLauncher'] as HubLauncherPlugin | undefined;
+      void launcher?.ready?.().catch(() => undefined);
     },
     setSensitive: (on) => {
       void (plugin(plugins, 'HubLauncher') as HubLauncherPlugin)

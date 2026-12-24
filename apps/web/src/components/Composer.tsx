@@ -132,6 +132,7 @@ export function Composer({
             {busy ? (
               <button
                 type="button"
+                data-haptic
                 onClick={onStop}
                 aria-label={t('chat.stop')}
                 title={t('chat.stop')}
@@ -142,6 +143,7 @@ export function Composer({
             ) : (
               <button
                 type="submit"
+                data-haptic
                 disabled={!canSend}
                 aria-label={t('chat.send')}
                 title={t('chat.send')}

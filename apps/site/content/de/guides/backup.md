@@ -19,6 +19,8 @@ Schreib ihn auf Papier und bewahre ihn sicher auf, zum Beispiel bei deinen ander
 
 Setzt du mit dem Code eine neue Passphrase, bekommst du einen neuen Code, und der alte gilt nicht mehr.
 
+Zettel verloren, aber du kennst deine Passphrase noch? Wähle unter **Einstellungen → Konto → Wiederherstellungscode** **Neuen Wiederherstellungscode erstellen** und gib deine Passphrase ein. Der alte Code gilt dann nicht mehr.
+
 ## Den Hub sichern
 
 Alles, was dein Hub speichert, liegt in einem Datenordner: Konten, Chats, Fotos und Dokumente. Sicherst du diesen Ordner, kannst du den Hub wiederherstellen.

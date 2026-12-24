@@ -330,6 +330,62 @@ describe('recovery', () => {
     });
   });
 
+  it('replaces a lost code with the passphrase: old code dead, data and sessions kept', async () => {
+    const res = await signUp();
+    const dekBefore = auth.resolveSession(res.session.token)?.dek ?? Buffer.alloc(0);
+
+    await expectAuthError(
+      auth.newRecoveryCode(res.userId, 'not my password'),
+      'invalid_credentials',
+    );
+    await expectAuthError(auth.newRecoveryCode('no-such-user', PASSWORD), 'invalid_credentials');
+
+    const code = await auth.newRecoveryCode(res.userId, PASSWORD);
+    expect(code).not.toBe(res.recoveryCode);
+    expect(auth.resolveSession(res.session.token)?.dek.equals(dekBefore)).toBe(true);
+
+    const recover = (recoveryCode: string) =>
+      auth.recover({
+        username: 'anna',
+        recoveryCode,
+        newPassword: 'purple kettle whistles often',
+        userAgentLabel: UA,
+      });
+    await expectAuthError(recover(res.recoveryCode), 'invalid_credentials');
+    const rec = await recover(code);
+    expect(auth.resolveSession(rec.session.token)?.dek.equals(dekBefore)).toBe(true);
+  });
+
+  it('leaves the old code working after a wrong passphrase', async () => {
+    const res = await signUp();
+    await expectAuthError(
+      auth.newRecoveryCode(res.userId, 'not my password'),
+      'invalid_credentials',
+    );
+    await auth.recover({
+      username: 'anna',
+      recoveryCode: res.recoveryCode,
+      newPassword: 'purple kettle whistles often',
+      userAgentLabel: UA,
+    });
+  });
+
+  it('never hands out a dead code when two requests race', async () => {
+    const res = await signUp();
+    const results = await Promise.allSettled([
+      auth.newRecoveryCode(res.userId, PASSWORD),
+      auth.newRecoveryCode(res.userId, PASSWORD),
+    ]);
+    const codes = results.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : []));
+    expect(codes).toHaveLength(1);
+    await auth.recover({
+      username: 'anna',
+      recoveryCode: codes[0] ?? '',
+      newPassword: 'purple kettle whistles often',
+      userAgentLabel: UA,
+    });
+  });
+
   it('gives the same error for wrong code, malformed code and unknown user', async () => {
     await signUp();
     for (const [username, recoveryCode] of [

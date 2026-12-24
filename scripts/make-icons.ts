@@ -146,6 +146,10 @@ for (const [w, h, dpr] of SCREENS) {
 await png(icon(1024), join(IOS, 'AppIcon.appiconset/AppIcon-512@2x.png'));
 for (const f of ['splash-2732x2732.png', 'splash-2732x2732-1.png', 'splash-2732x2732-2.png']) {
   await png(splash(2732, 2732, 'light'), join(IOS, 'Splash.imageset', f));
+  await png(
+    splash(2732, 2732, 'dark'),
+    join(IOS, 'Splash.imageset', f.replace('.png', '-dark.png')),
+  );
 }
 
 // Android app.

@@ -157,7 +157,7 @@ export function PhoneChat(props: PhoneChatProps) {
           <Bubble key={m.id} m={m} deps={props.deps} />
         ))}
         {reply !== null && (
-          <div className="mr-4" aria-live="polite">
+          <div className="hm-rise mr-4" aria-live="polite">
             <Markdown text={reply || '…'} />
           </div>
         )}
@@ -221,6 +221,7 @@ export function PhoneChat(props: PhoneChatProps) {
           {busy ? (
             <button
               type="button"
+              data-haptic
               onClick={() => abort.current?.abort()}
               className="min-h-11 rounded-xl border border-line px-4 font-semibold"
             >
@@ -230,6 +231,7 @@ export function PhoneChat(props: PhoneChatProps) {
             <button
               type="button"
               disabled={!model || (text.trim() === '' && photos.length === 0)}
+              data-haptic
               onClick={() => void send()}
               className="min-h-11 rounded-xl bg-forest px-4 font-semibold text-on-forest disabled:opacity-50"
             >

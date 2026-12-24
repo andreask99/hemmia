@@ -7,6 +7,7 @@ import { api } from '../api/client.ts';
 import { ME_QUERY_KEY } from '../auth/hooks.ts';
 import { Alert, AuthShell } from '@hemmia/ui';
 import { useT } from '../i18n/index.tsx';
+import { useAppReady } from '../native/hooks.ts';
 
 type Outcome =
   { to: 'invite'; code: string } | { to: 'app' } | { to: 'login' } | { to: 'error' } | null;
@@ -18,6 +19,7 @@ type Outcome =
  */
 export function JoinPage() {
   const t = useT();
+  useAppReady();
   const queryClient = useQueryClient();
   const [payload] = useState(() => parseDirectPayload(window.location.hash.slice(1)));
   const [outcome, setOutcome] = useState<Outcome>(payload ? null : { to: 'error' });

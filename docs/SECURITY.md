@@ -80,6 +80,11 @@ sessions.token_hash         = SHA-256(token)
   sessions end, and a **new recovery code** is issued (the old one was just typed on a
   device). Without the code the data is gone by design; the admin can only disable the
   account and invite again.
+- **Lost recovery code:** a signed-in user can replace it with their passphrase
+  (`POST /api/auth/recovery-code`, 2026-12-24): the DEK is wrapped under a new code, the old
+  code stops working, sessions stay. An open session alone isn't enough, wrong passphrases share
+  the change-password limit, and a code replaced meanwhile makes the request fail, so a code
+  that is shown always works. Audited (`recovery_code_replaced`, `recovery_code_failed`).
 - **Sign out everywhere:** deletes all the user's sessions (and their wrapped DEKs).
 - **Recovery codes:** 25 Crockford base32 characters (125 bits) in 5 groups of 5
   (`7K3QX-M9DPA-…`). No I, L, O, U; input is case-insensitive, ignores spaces/dashes and

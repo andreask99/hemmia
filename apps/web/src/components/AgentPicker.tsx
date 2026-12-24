@@ -1,11 +1,12 @@
 /** Choosing agents: chips on the start screen, the full list (search, pin, edit) in a sheet. */
-import { type ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { Link } from 'react-router';
 import type { Agent, AgentTemplate } from '@hemmia/shared';
 import { usePinAgent, visibleAgents } from '../agents/hooks.ts';
 import { useT } from '../i18n/index.tsx';
-import { CloseIcon, PenIcon, PlusIcon, StarIcon } from '@hemmia/ui';
+import { PenIcon, PlusIcon, StarIcon } from '@hemmia/ui';
 import { Ghost, IconButton } from '@hemmia/ui';
+import { Sheet } from './Sheet.tsx';
 
 const chip =
   'inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm transition-colors';
@@ -137,6 +138,7 @@ export function AgentList({
       <button
         type="button"
         disabled={!onSelect}
+        data-haptic
         onClick={() => onSelect?.(a.id)}
         aria-current={a.id === selectedId ? 'true' : undefined}
         className={`flex min-h-14 min-w-0 flex-1 items-center gap-3 rounded-2xl px-3 text-left ${
@@ -244,54 +246,25 @@ export function AgentSheet({
   onClose: () => void;
 }) {
   const t = useT();
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => {
-      window.removeEventListener('keydown', onKey);
-    };
-  }, [onClose]);
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6">
+    <Sheet title={t('agents.title')} onClose={onClose}>
       <button
         type="button"
-        aria-label={t('image.close')}
-        tabIndex={-1}
-        onClick={onClose}
-        className="absolute inset-0 h-full w-full bg-ink/40"
-      />
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={t('agents.title')}
-        className="relative flex max-h-[85dvh] w-full max-w-lg flex-col gap-4 overflow-y-auto rounded-t-3xl border border-line bg-paper px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-3xl sm:p-6"
+        data-haptic
+        onClick={() => {
+          onSelect(null);
+        }}
+        aria-current={selectedId === null ? 'true' : undefined}
+        className={`flex min-h-12 items-center gap-3 rounded-2xl px-3 text-left text-[15px] font-semibold ${selectedId === null ? 'bg-champagne' : 'hover:bg-champagne/60'}`}
       >
-        <div className="mx-auto h-1 w-10 rounded-full bg-line sm:hidden" />
-        <div className="flex items-center justify-between">
-          <h2 className="font-display text-2xl font-semibold">{t('agents.title')}</h2>
-          <IconButton aria-label={t('image.close')} onClick={onClose}>
-            <CloseIcon />
-          </IconButton>
-        </div>
-        <button
-          type="button"
-          onClick={() => {
-            onSelect(null);
-          }}
-          aria-current={selectedId === null ? 'true' : undefined}
-          className={`flex min-h-12 items-center gap-3 rounded-2xl px-3 text-left text-[15px] font-semibold ${selectedId === null ? 'bg-champagne' : 'hover:bg-champagne/60'}`}
-        >
-          {t('agents.standard')}
-        </button>
-        <AgentList
-          agents={agents}
-          templates={templates}
-          selectedId={selectedId}
-          onSelect={onSelect}
-        />
-      </div>
-    </div>
+        {t('agents.standard')}
+      </button>
+      <AgentList
+        agents={agents}
+        templates={templates}
+        selectedId={selectedId}
+        onSelect={onSelect}
+      />
+    </Sheet>
   );
 }

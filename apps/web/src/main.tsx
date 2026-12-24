@@ -10,6 +10,7 @@ import { MIN_SHELL_LEVEL } from '@hemmia/shared';
 import { native } from './native/bridge.ts';
 import { AppOutdated } from './native/AppOutdated.tsx';
 import { captureInstallPrompt } from './push/install.ts';
+import { installHaptics } from '@hemmia/ui';
 import './index.css';
 
 // iOS WebKit applies :active (the press feedback in theme.css) only with a touch listener.
@@ -40,6 +41,8 @@ createRoot(root).render(
     </QueryClientProvider>
   </StrictMode>,
 );
+
+if (native) installHaptics(native.haptic);
 
 // Android's install prompt can come before the first render; keep it for the home-screen hint.
 if (!native) captureInstallPrompt(window);

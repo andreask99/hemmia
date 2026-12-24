@@ -15,3 +15,5 @@
 "push_maintenance_failed_body" = "Maintenance: an update failed, the previous version was restored";
 "push_models_title" = "Hemmia";
 "push_models_body" = "A new version of a model you use is ready to download";
+/* Under the ghost while the app opens, only when it takes long. */
+"app_connecting" = "Connecting…";

@@ -1,4 +1,5 @@
 import { QrCode } from '../components/QrCode.tsx';
+import { NewRecoveryCode } from '../components/NewRecoveryCode.tsx';
 import { DevicesSection } from '../components/DevicesSection.tsx';
 import { SignInDevice } from '../components/SignInDevice.tsx';
 import { useCallback, useEffect, useState, type ReactNode, type SubmitEvent } from 'react';
@@ -28,6 +29,7 @@ import {
 } from '../settings/hooks.ts';
 import { SystemPanel } from '../components/SystemPanel.tsx';
 import { FeedbackBox } from '../components/FeedbackBox.tsx';
+import { useGlide } from '@hemmia/ui';
 import { native } from '../native/bridge.ts';
 import { ApiError } from '../api/client.ts';
 
@@ -660,6 +662,60 @@ function readLastTab(): string | null {
   }
 }
 
+/** The tab row; the highlight glides to the chosen tab. */
+function Tabs({
+  tabs,
+  selected,
+  onChoose,
+}: {
+  tabs: readonly Tab[];
+  selected: Tab;
+  onChoose: (tab: Tab) => void;
+}) {
+  const { t } = useI18n();
+  const list = useGlide(selected);
+  const tabLabel: Record<Tab, string> = {
+    account: t('settings.tabAccount'),
+    family: t('settings.tabFamily'),
+    system: t('settings.tabSystem'),
+    models: t('settings.tabModels'),
+  };
+  return (
+    <div
+      ref={list}
+      role="tablist"
+      aria-label={t('settings.title')}
+      className="no-scrollbar relative mx-auto flex max-w-2xl gap-1 overflow-x-auto py-2"
+    >
+      {tabs.map((id) => (
+        <button
+          key={id}
+          type="button"
+          role="tab"
+          id={`tab-${id}`}
+          aria-selected={selected === id}
+          aria-controls="settings-panel"
+          onClick={() => {
+            onChoose(id);
+          }}
+          className={`relative isolate min-h-10 shrink-0 rounded-full px-4 text-sm font-semibold ${
+            selected === id ? 'text-on-forest' : 'text-muted hover:bg-champagne hover:text-ink'
+          }`}
+        >
+          {selected === id && (
+            <span
+              data-glide
+              aria-hidden="true"
+              className="absolute inset-y-0 left-0 -z-10 w-full rounded-full bg-forest"
+            />
+          )}
+          {tabLabel[id]}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function SettingsPage() {
   const { t } = useI18n();
   const me = useMe().data;
@@ -694,12 +750,6 @@ export function SettingsPage() {
     }
     setSearchParams({ tab: next }, { replace: true });
   };
-  const tabLabel: Record<Tab, string> = {
-    account: t('settings.tabAccount'),
-    family: t('settings.tabFamily'),
-    system: t('settings.tabSystem'),
-    models: t('settings.tabModels'),
-  };
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
@@ -707,39 +757,15 @@ export function SettingsPage() {
         <h1 className="font-display text-[19px] font-semibold">{t('settings.title')}</h1>
       </PageHeader>
       <div className="border-b border-line bg-paper px-4">
-        <div
-          role="tablist"
-          aria-label={t('settings.title')}
-          className="no-scrollbar mx-auto flex max-w-2xl gap-1 overflow-x-auto py-2"
-        >
-          {tabs.map((id) => (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              id={`tab-${id}`}
-              aria-selected={tab === id}
-              aria-controls="settings-panel"
-              onClick={() => {
-                chooseTab(id);
-              }}
-              className={`min-h-10 shrink-0 rounded-full px-4 text-sm font-semibold transition-colors ${
-                tab === id
-                  ? 'bg-forest text-on-forest'
-                  : 'text-muted hover:bg-champagne hover:text-ink'
-              }`}
-            >
-              {tabLabel[id]}
-            </button>
-          ))}
-        </div>
+        <Tabs tabs={tabs} selected={tab} onChoose={chooseTab} />
       </div>
       <div className="flex-1 overflow-y-auto">
         <div
+          key={tab}
           id="settings-panel"
           role="tabpanel"
           aria-labelledby={`tab-${tab}`}
-          className="mx-auto w-full max-w-2xl space-y-4 p-4 pb-10"
+          className="hm-rise mx-auto w-full max-w-2xl space-y-4 p-4 pb-10"
         >
           {tab === 'account' && (
             <>
@@ -756,6 +782,9 @@ export function SettingsPage() {
               </Section>
               <Section title={t('settings.password')}>
                 <PasswordForm />
+              </Section>
+              <Section title={t('recovery.newTitle')}>
+                <NewRecoveryCode />
               </Section>
               <Section title={t('signin.title')}>
                 <SignInDevice />

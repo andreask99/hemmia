@@ -47,6 +47,12 @@ export const ChangePasswordRequest = z.object({
 });
 export type ChangePasswordRequest = z.infer<typeof ChangePasswordRequest>;
 
+/** POST /api/auth/recovery-code: replaces the recovery code; needs the passphrase. */
+export const NewRecoveryCodeRequest = z.object({ password: AnyPassword });
+export type NewRecoveryCodeRequest = z.infer<typeof NewRecoveryCodeRequest>;
+export const NewRecoveryCodeResponse = z.object({ recoveryCode: z.string() });
+export type NewRecoveryCodeResponse = z.infer<typeof NewRecoveryCodeResponse>;
+
 export const MeResponse = z.object({
   id: z.string(),
   username: z.string(),
