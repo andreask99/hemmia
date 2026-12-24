@@ -25,6 +25,10 @@ The lists show the models of the most downloaded families at Ollama whose estima
 
 <!-- models table="memory" -->
 
+## How fast are they?
+
+We measured these models on one computer, a Mac mini with 32 GB. Ten tokens are roughly seven English words. A larger model isn't always slower: Gemma 4 26B and Qwen 4 35B use only part of their parameters for each word, so they write faster than Gemma 4 12B.
+
 <!-- models table="speed" -->
 
 ## How the numbers come about
@@ -33,6 +37,8 @@ The lists show the models of the most downloaded families at Ollama whose estima
 - **Memory needed** is an estimate: download size × 1.15 + 2 GiB. That leaves room for a chat of about 32,000 tokens, or roughly 20,000 words. For Qwen 4 35B, which loads only part of its data, the estimate starts from a measurement.
 - **Computer size** is the smallest one where the model takes no more than about 70 percent of the memory, so the system and other programs still have room. Qwen 4 35B is the one exception: it takes more, and on 32 GB it works if little else is running.
 - The list comes from the catalogue Hemmia updates every night.
+- **Speed** is measured, not estimated: each model alone, loaded fresh, three runs, and the middle value counts. **Reads** is a text of about 4,000 tokens, **writes** is an answer of up to 400 tokens.
+- **Memory (measured)** is what Ollama reports with room for a chat of 8,192 tokens. The estimate above allows for a longer chat, so it is usually higher. Where Ollama gave no plausible value, the table says so.
 
 On a Mac with Apple silicon, the whole memory counts, because the processor and graphics share it. On a PC with a graphics card, a model is only fast if it fits into the **card's** memory; otherwise it runs, but clearly slower.
 
@@ -41,6 +47,8 @@ On a Mac with Apple silicon, the whole memory counts, because the processor and 
 - **Quality.** A larger model usually answers better, but not always. Try two of them with your own questions.
 - **Several people at once.** One model answers one question after the other, unless you give it more memory.
 - **Long documents.** Long chats and big PDFs need more memory than the estimate.
+- **Other computers.** The speeds are from one Mac mini. Yours can be faster or slower, and long chats slow every model down.
+- **Newer versions.** We measured the versions installed on that day. Ollama has since added a part to Qwen 3.8 27B (MLX), so a fresh download can behave differently.
 
 ## Download the data
 

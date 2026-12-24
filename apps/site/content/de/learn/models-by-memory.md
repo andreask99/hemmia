@@ -25,6 +25,10 @@ Die Listen zeigen Modelle der bei Ollama am häufigsten geladenen Familien, dere
 
 <!-- models table="memory" -->
 
+## Wie schnell sind sie?
+
+Diese Modelle haben wir auf einem einzigen Computer gemessen, einem Mac mini mit 32 GB. Zehn Token sind grob sieben englische Wörter, auf Deutsch meist etwas weniger. Ein größeres Modell ist nicht immer langsamer: Gemma 4 26B und Qwen 4 35B nutzen für jedes Wort nur einen Teil ihrer Parameter und schreiben deshalb schneller als Gemma 4 12B.
+
 <!-- models table="speed" -->
 
 ## Wie die Zahlen zustande kommen
@@ -33,6 +37,8 @@ Die Listen zeigen Modelle der bei Ollama am häufigsten geladenen Familien, dere
 - **Speicherbedarf** ist eine Schätzung: Downloadgröße × 1,15 + 2 GiB. Das lässt Platz für einen Chat von rund 32.000 Token, also grob 20.000 Wörtern. Bei Qwen 4 35B, das nur einen Teil seiner Daten lädt, beruht die Schätzung auf einer Messung.
 - **Computergröße** ist die kleinste, bei der das Modell höchstens etwa 70 Prozent des Arbeitsspeichers belegt, damit das System und andere Programme Platz haben. Einzige Ausnahme ist Qwen 4 35B: Es braucht mehr, und mit 32 GB läuft es, wenn sonst wenig offen ist.
 - Die Liste stammt aus dem Katalog, den Hemmia jede Nacht aktualisiert.
+- **Geschwindigkeit** ist gemessen, nicht geschätzt: jedes Modell allein, frisch geladen, drei Durchläufe, und der mittlere Wert zählt. **Liest** steht für einen Text von rund 4.000 Token, **schreibt** für eine Antwort von bis zu 400 Token.
+- **Speicher (gemessen)** ist der Wert, den Ollama mit Platz für einen Chat von 8.192 Token meldet. Die Schätzung oben rechnet mit einem längeren Chat und liegt deshalb meist höher. Wo Ollama keinen plausiblen Wert lieferte, steht das in der Tabelle.
 
 Bei einem Mac mit Apple-Chip zählt der ganze Arbeitsspeicher, weil Prozessor und Grafik ihn teilen. Bei einem PC mit Grafikkarte ist ein Modell nur schnell, wenn es in den Speicher **der Karte** passt; sonst läuft es auch, aber deutlich langsamer.
 
@@ -41,6 +47,8 @@ Bei einem Mac mit Apple-Chip zählt der ganze Arbeitsspeicher, weil Prozessor un
 - **Qualität.** Ein größeres Modell antwortet meist besser, aber nicht immer. Probiere zwei mit deinen eigenen Fragen aus.
 - **Mehrere Personen gleichzeitig.** Ein Modell beantwortet eine Frage nach der anderen, außer du gibst ihm mehr Speicher.
 - **Lange Dokumente.** Lange Chats und große PDFs brauchen mehr Speicher als geschätzt.
+- **Andere Computer.** Die Geschwindigkeiten stammen von einem einzigen Mac mini. Deiner kann schneller oder langsamer sein, und lange Chats bremsen jedes Modell.
+- **Neuere Versionen.** Gemessen sind die Versionen, die an dem Tag installiert waren. Ollama hat Qwen 3.8 27B (MLX) inzwischen um einen Teil ergänzt; frisch geladen kann es sich anders verhalten.
 
 ## Daten herunterladen
 

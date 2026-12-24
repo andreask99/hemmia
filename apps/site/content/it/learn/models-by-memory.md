@@ -25,6 +25,10 @@ Gli elenchi mostrano modelli delle famiglie più scaricate su Ollama il cui fabb
 
 <!-- models table="memory" -->
 
+## Quanto sono veloci?
+
+Abbiamo misurato questi modelli su un solo computer, un Mac mini con 32 GB. Dieci token sono all’incirca sette parole inglesi, in italiano spesso un po’ meno. Un modello più grande non è sempre più lento: Gemma 4 26B e Qwen 4 35B usano solo una parte dei loro parametri per ogni parola e quindi scrivono più velocemente di Gemma 4 12B.
+
 <!-- models table="speed" -->
 
 ## Da dove vengono i numeri
@@ -33,6 +37,8 @@ Gli elenchi mostrano modelli delle famiglie più scaricate su Ollama il cui fabb
 - **Memoria necessaria** è una stima: dimensione del download × 1,15 + 2 GiB. Lascia spazio a una chat di circa 32.000 token, più o meno 20.000 parole. Per Qwen 4 35B, che carica solo una parte dei suoi dati, la stima parte da una misura.
 - **Dimensione del computer** è la più piccola in cui il modello non occupa più di circa il 70% della memoria, così resta spazio per il sistema e gli altri programmi. L’unica eccezione è Qwen 4 35B: ne occupa di più, e con 32 GB funziona se è aperto poco altro.
 - L’elenco viene dal catalogo che Hemmia aggiorna ogni notte.
+- **La velocità** è misurata, non stimata: ogni modello da solo, caricato da zero, tre prove, e conta il valore di mezzo. **Legge** indica un testo di circa 4.000 token, **scrive** una risposta di 400 token al massimo.
+- **Memoria (misurata)** è il valore che Ollama indica con spazio per una chat di 8.192 token. La stima qui sopra prevede una chat più lunga, quindi di solito è più alta. Dove Ollama non ha dato un valore plausibile, la tabella lo dice.
 
 Su un Mac con chip Apple conta tutta la memoria, perché processore e grafica la condividono. Su un PC con scheda grafica un modello è veloce solo se entra nella memoria **della scheda**; altrimenti gira lo stesso, ma molto più lentamente.
 
@@ -41,6 +47,8 @@ Su un Mac con chip Apple conta tutta la memoria, perché processore e grafica la
 - **La qualità.** Un modello più grande di solito risponde meglio, ma non sempre. Provane due con le tue domande.
 - **Più persone insieme.** Un modello risponde a una domanda dopo l’altra, a meno che tu non gli dia più memoria.
 - **I documenti lunghi.** Chat lunghe e PDF grandi richiedono più memoria della stima.
+- **Altri computer.** Le velocità vengono da un solo Mac mini. Il tuo può essere più veloce o più lento, e le chat lunghe rallentano ogni modello.
+- **Versioni più recenti.** Abbiamo misurato le versioni installate quel giorno. Nel frattempo Ollama ha aggiunto una parte a Qwen 3.8 27B (MLX): una copia appena scaricata può comportarsi in modo diverso.
 
 ## Scaricare i dati
 
