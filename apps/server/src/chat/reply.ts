@@ -118,7 +118,7 @@ export const CLOUD_MAX_OUTPUT_TOKENS = 32_000;
 /** Cloud replies: long reasoning and several searches, but no reading on the Mac. */
 export const CLOUD_TIMEOUT_MS = 15 * 60_000;
 /** Keep-alive for models that may stay loaded between messages (Ollama's default). */
-export const KEEP_ALIVE_SECONDS = 300;
+export const KEEP_ALIVE_SECONDS = 15 * 60;
 const HISTORY_LIMIT = 200;
 
 /** The tool that lets the chat model make or change pictures. */
@@ -440,6 +440,17 @@ export function startReply(deps: ReplyDeps, input: ReplyInput): StartedReply {
             }),
       onQueued: (position) => {
         send({ type: 'queued', position });
+      },
+      // Being loaded since the app was opened: show the rest of the load, not a queue.
+      onWarming: (elapsedMs) => {
+        send({
+          type: 'loading',
+          modelId: model.id,
+          expectedMs: Math.max(
+            1000,
+            expectedLoadMs(model.ollamaModel, model.memoryGiB) - elapsedMs,
+          ),
+        });
       },
       onUnavailable: (code) => {
         send({ type: 'error', code });
@@ -853,7 +864,8 @@ export function startReply(deps: ReplyDeps, input: ReplyInput): StartedReply {
 
     // A long text takes minutes to read before the first word on the Mac: say so.
     const promptChars = messages.reduce((sum, m) => sum + m.content.length, 0);
-    if (!cloud && promptChars / 3 > LONG_PROMPT_TOKENS) {
+    const longPrompt = promptChars / 3 > LONG_PROMPT_TOKENS;
+    if (!cloud && longPrompt) {
       send({ type: 'reading', tokens: Math.round(promptChars / 3) });
     }
 
@@ -907,6 +919,8 @@ export function startReply(deps: ReplyDeps, input: ReplyInput): StartedReply {
     let usage: { p: number; o: number } | undefined;
     let toolArgs: unknown = null;
     let retriedWrittenCall = false;
+    const askedAt = Date.now();
+    let firstChunkMs: number | null = null;
     try {
       // Each round: the model answers, or calls web_search (results go back to it and it
       // continues), or create_image (handled after the loop). Searches are capped.
@@ -937,6 +951,7 @@ export function startReply(deps: ReplyDeps, input: ReplyInput): StartedReply {
         const photoCalls: Call[] = [];
         let roundReplay: unknown;
         for await (const chunk of chatRound(tools)) {
+          firstChunkMs ??= Date.now() - askedAt;
           if (chunk.type === 'thinking') {
             if (!thinking) {
               thinking = true;
@@ -972,7 +987,11 @@ export function startReply(deps: ReplyDeps, input: ReplyInput): StartedReply {
               rememberCalls.push(chunk);
             }
           } else {
-            if (loading && round === 0) recordLoad(model.ollamaModel, chunk.loadMs);
+            // Until the first word: MLX reports a model as loaded before its weights are in
+            // memory. Not after a long text, where most of the wait is reading it.
+            if (loading && round === 0 && chunk.loadMs >= 1000 && !longPrompt) {
+              recordLoad(model.ollamaModel, Math.max(chunk.loadMs, firstChunkMs));
+            }
             usage = {
               p: (usage?.p ?? 0) + chunk.promptTokens,
               o: (usage?.o ?? 0) + chunk.outputTokens,

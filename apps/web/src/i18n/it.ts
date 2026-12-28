@@ -685,6 +685,9 @@ export const it: Messages = {
   'models.modeAll': 'Tutti',
   'models.cloudRule': 'Chi può usare l’IA cloud',
   'models.rules': 'Chi può usare cosa',
+  'models.preload': 'Carica il modello all’apertura di Hemmia',
+  'models.preloadHint':
+    'La prima risposta arriva prima. Il modello resta 15 minuti nella memoria di questo computer e non sostituisce mai quello che qualcuno sta usando.',
   'models.savesAtOnce': 'Le modifiche si salvano subito.',
   'models.cloudModels': 'Modelli cloud nell’elenco',
   'models.cloudNone': 'Non configurata',

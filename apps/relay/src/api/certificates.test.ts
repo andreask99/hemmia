@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { generateKeyPairSync, type KeyObject, X509Certificate } from 'node:crypto';
 import http from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { buildCsr, CertificateStatus, signRequest } from '@hemmia/relay-protocol';
+import { buildCsr, CertificateStatus, publicKeyRaw, signRequest } from '@hemmia/relay-protocol';
 import { createAcmeClient } from '../acme/client.ts';
 import { startFakeAcme } from '../acme/fake-server.ts';
 import { createOrderQueue, type Issuer } from '../acme/queue.ts';
@@ -13,6 +13,8 @@ import { createTestCa, hasOpenssl, type TestCa } from '../../test/ca.ts';
 import { newHubKey, registerInDb } from '../../test/fakehub.ts';
 import { apiRequest, DOMAIN, silent } from '../../test/helpers.ts';
 import { certificateRoutes } from './certificates.ts';
+import { createDeletedOrders } from './deletedorders.ts';
+import { hubRoutes } from './hubs.ts';
 import { createApiHandler } from './server.ts';
 
 const run = hasOpenssl() ? describe : describe.skip;
@@ -47,7 +49,21 @@ run('certificate orders', () => {
   async function setup(withIssuer: Issuer | null = issuer) {
     const db: RelayDb = openDb(':memory:');
     const queue = withIssuer ? createOrderQueue({ db, issuer: withIssuer, log: silent }) : null;
-    const routes = certificateRoutes({ db, relayDomain: DOMAIN, queue, now: () => clock });
+    const now = () => clock;
+    const deletedOrders = createDeletedOrders({ now });
+    const routes = [
+      ...certificateRoutes({ db, relayDomain: DOMAIN, queue, deletedOrders, now }),
+      ...hubRoutes({
+        db,
+        relayDomain: DOMAIN,
+        monthlyLimitBytes: 1000,
+        log: silent,
+        isConnected: () => false,
+        closeTunnel: () => undefined,
+        deletedOrders,
+        now,
+      }),
+    ];
     const server = http.createServer(
       createApiHandler({ db, relayDomain: DOMAIN, log: silent, routes, now: () => clock }),
     );
@@ -191,6 +207,55 @@ run('certificate orders', () => {
     // Hubs older than a week (renewals) are not limited by this.
     s.db.prepare('UPDATE hubs SET created_at = 0 WHERE id = ?').run(s.h.hubId);
     expect(await s.call('POST', '/v1/hubs/self/certificate', body)).toMatchObject({ status: 202 });
+    s.server.close();
+  });
+
+  it('still counts the certificates of hubs that deleted themselves, for a week', async () => {
+    const s = await setup({ issue: () => Promise.reject(new Error('x')) });
+    const csr = buildCsr(generateKeyPairSync('ec', { namedCurve: 'P-256' }).privateKey, [
+      'a.test',
+    ]).toString('base64url');
+    const body = JSON.stringify({ csr });
+    const { port } = s.server.address() as AddressInfo;
+    const signed = (h: ReturnType<typeof newHubKey>, method: string, path: string, text = '') => {
+      clock += 1000;
+      return apiRequest(port, method, path, {
+        headers: signRequest({
+          privateKey: h.key,
+          hubId: h.hubId,
+          method,
+          pathWithQuery: path,
+          relayDomain: DOMAIN,
+          time: Math.floor(clock / 1000),
+          body: Buffer.from(text),
+        }),
+        ...(text ? { body: text } : {}),
+      });
+    };
+    const register = (h: ReturnType<typeof newHubKey>) =>
+      s.db
+        .prepare('INSERT INTO hubs (id, public_key, created_at, created_ip) VALUES (?, ?, ?, ?)')
+        .run(h.hubId, Buffer.from(publicKeyRaw(h.key)), clock, '192.0.2.0/24');
+    const orderAndDelete = async (h: ReturnType<typeof newHubKey>) => {
+      register(h);
+      const { status } = await signed(h, 'POST', '/v1/hubs/self/certificate', body);
+      await s.queue?.idle();
+      expect((await signed(h, 'DELETE', '/v1/hubs/self')).status).toBe(204);
+      return status;
+    };
+    const first = newHubKey();
+    expect(await orderAndDelete(first)).toBe(202);
+    // Switching Connect off and on again is the same hub: it doesn't use up the network's two.
+    expect(await orderAndDelete(first)).toBe(202);
+    expect(await orderAndDelete(newHubKey())).toBe(202);
+    expect(await orderAndDelete(newHubKey())).toBe(429);
+    clock += 8 * 24 * 60 * 60_000;
+    expect(await orderAndDelete(newHubKey())).toBe(202);
+    // One hub: 5 orders a week, however often it deletes itself.
+    clock += 8 * 24 * 60 * 60_000;
+    const statuses = [];
+    for (let i = 0; i < 6; i++) statuses.push(await orderAndDelete(first));
+    expect(statuses).toEqual([202, 202, 202, 202, 202, 429]);
     s.server.close();
   });
 

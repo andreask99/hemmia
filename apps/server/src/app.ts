@@ -12,12 +12,13 @@ import {
   type SystemStatus,
 } from '@hemmia/shared';
 import type { CatalogEntry, Config } from './config/schema.ts';
-import { publicBaseUrl, publicHost } from './config/urls.ts';
+import { publicBaseUrl, publicHost, pushContact } from './config/urls.ts';
 import { linksFor, registerLinkRoutes } from './routes/linkcodes.ts';
 import { createLinkCodes } from './security/linkcodes.ts';
 import { createChatRepo } from './db/chats.ts';
 import { type DB, openDatabase } from './db/database.ts';
 import { createBriefings } from './chat/briefings.ts';
+import { createPreload } from './chat/preload.ts';
 import { createBriefingWarmer } from './chat/warm.ts';
 import { createLeakGuard } from './jobs/leakGuard.ts';
 import { createMemoryManager, type EngineControl } from './jobs/memory.ts';
@@ -333,7 +334,7 @@ export async function buildApp(config: Config, overrides: AppOverrides = {}): Pr
   const pushRefs = createPushRefs(db, overrides.now);
   const push = createPush({
     db,
-    subject: publicBaseUrl(config.allowedHosts),
+    subject: pushContact(config),
     log: {
       info: (obj, msg) => {
         app.log.info(obj, msg);
@@ -569,7 +570,24 @@ export async function buildApp(config: Config, overrides: AppOverrides = {}): Pr
   });
   schedulerIdle = () => scheduler.idle();
   if (registry) {
-    registerModelRoutes(app, { registry, ...(llm ? { llm } : {}) });
+    registerModelRoutes(app, {
+      registry,
+      ...(llm
+        ? {
+            llm,
+            preload: createPreload({
+              registry,
+              llm,
+              scheduler,
+              memory,
+              enabled: () => {
+                const o = modelOverrides.get();
+                return o.preload && !o.paused;
+              },
+            }),
+          }
+        : {}),
+    });
     registerChatRoutes(app, {
       repo: createChatRepo(db, overrides.now),
       registry,

@@ -30,7 +30,8 @@ export default defineConfig({
     __RELAY_DOMAIN__: JSON.stringify(relayDomain),
     __DEV_HOSTS__: JSON.stringify(devHosts),
     __DOWNLOAD_URL__: JSON.stringify(
-      process.env['HEMMIA_DOWNLOAD_URL'] ?? 'https://github.com/hemmia/hemmia/releases/latest',
+      // Our own site, never an address someone else could register (security review 2026-12-28).
+      process.env['HEMMIA_DOWNLOAD_URL'] ?? 'https://hemmia.app/download/',
     ),
     // Store pages for "Update the app" (P5.11); the final ids come with P5.10.
     __STORE_URL_IOS__: JSON.stringify(

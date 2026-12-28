@@ -678,6 +678,9 @@ export const en = {
   'models.modeAll': 'Everyone',
   'models.cloudRule': 'Who may use cloud AI',
   'models.rules': 'Who can use what',
+  'models.preload': 'Load the model when Hemmia opens',
+  'models.preloadHint':
+    'The first answer starts sooner. The model stays in this computer’s memory for 15 minutes and never pushes out one that someone is using.',
   'models.savesAtOnce': 'Changes save at once.',
   'models.cloudModels': 'Cloud models in the list',
   'models.cloudNone': 'Not set up',

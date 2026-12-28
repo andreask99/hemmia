@@ -15,6 +15,7 @@ import { pruneRelay } from './retention.ts';
 import { catalogRoutes } from './api/catalog.ts';
 import { manifestRoutes } from './api/manifest.ts';
 import { certificateRoutes } from './api/certificates.ts';
+import { createDeletedOrders } from './api/deletedorders.ts';
 import { pushRoutes } from './api/push.ts';
 import type { PushSender } from './push/sender.ts';
 import { createOrderQueue, type Issuer, type OrderQueue } from './acme/queue.ts';
@@ -33,6 +34,11 @@ export interface RelayDeps {
   tls: { cert: string; key: string };
   limits?: Partial<RouterLimits>;
   timings?: ConnectionDeps['timings'];
+  /** Shorter control API and join page timeouts for tests. */
+  httpTimeouts?: Pick<
+    http.ServerOptions,
+    'headersTimeout' | 'requestTimeout' | 'connectionsCheckingInterval'
+  >;
   /** Issues hub certificates (ACME); without it the certificate routes answer 503. */
   issuer?: Issuer;
   /** Delivers push to Apple/Google; without it the push routes answer 503. */
@@ -70,6 +76,7 @@ export async function startRelay(config: RelayConfig, deps: RelayDeps): Promise<
   }, 60 * 60_000);
   retention.unref();
   const orders = deps.issuer ? createOrderQueue({ db, issuer: deps.issuer, log, now }) : null;
+  const deletedOrders = createDeletedOrders({ now });
   const routes: Route[] = [
     {
       method: 'GET',
@@ -77,7 +84,7 @@ export async function startRelay(config: RelayConfig, deps: RelayDeps): Promise<
       signed: false,
       handle: () => ({ status: 200, body: { status: 'ok' } }),
     },
-    ...certificateRoutes({ db, relayDomain: config.domain, queue: orders, now }),
+    ...certificateRoutes({ db, relayDomain: config.domain, queue: orders, deletedOrders, now }),
     ...manifestRoutes({ db, dataDir: config.dataDir, now }),
     ...catalogRoutes({ dataDir: config.dataDir }),
     ...feedbackRoutes({ db, relayDomain: config.domain, now }),
@@ -99,17 +106,31 @@ export async function startRelay(config: RelayConfig, deps: RelayDeps): Promise<
       closeTunnel: (id) => {
         tunnels.close(id);
       },
+      deletedOrders,
       now,
     }),
   ];
+  // Neither server listens (sockets come from the relay's own TLS server), and Node checks
+  // header and request timeouts only from the 'listening' event on: startTimeouts sends it.
+  const httpTimeouts = {
+    headersTimeout: 15_000,
+    requestTimeout: 30_000,
+    keepAliveTimeout: 30_000,
+    connectionsCheckingInterval: 5_000,
+    ...deps.httpTimeouts,
+  };
+  const startTimeouts = (s: http.Server) => {
+    s.emit('listening');
+    return s;
+  };
   const api = http.createServer(
+    httpTimeouts,
     createApiHandler({ db, relayDomain: config.domain, log, routes, now }),
   );
-  api.keepAliveTimeout = 30_000;
-  api.headersTimeout = 15_000;
-  api.requestTimeout = 30_000;
+  startTimeouts(api);
 
   const join = http.createServer(
+    httpTimeouts,
     createJoinHandler({
       relayDomain: config.domain,
       appId: config.appId,
@@ -119,6 +140,7 @@ export async function startRelay(config: RelayConfig, deps: RelayDeps): Promise<
       playStoreUrl: config.join.playStoreUrl,
     }),
   );
+  startTimeouts(join);
 
   const ownTls = createOwnTlsServer({
     relayDomain: config.domain,
@@ -179,6 +201,9 @@ export async function startRelay(config: RelayConfig, deps: RelayDeps): Promise<
       });
       // Existing connections are cut on shutdown.
       for (const s of sockets) s.destroy();
+      // Stops their timeout checks.
+      api.close();
+      join.close();
       await closed;
       if (!deps.db) db.close();
     },

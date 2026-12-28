@@ -66,6 +66,13 @@ describe('demo server', () => {
     expect(list.chats.some((c) => c.id === chat.id)).toBe(false);
   });
 
+  it('accepts what the app asks for by itself on opening, and the preload switch', () => {
+    const { server, options } = setup();
+    expect(server.handle('POST', url('/models/preload'), undefined, null).status).toBe(204);
+    expect(server.handle('PUT', url('/admin/preload'), { on: false }, null).status).toBe(200);
+    expect(options.onRefused).not.toHaveBeenCalled();
+  });
+
   it('refuses what needs a real hub and tells the page', () => {
     const { server, options } = setup();
     expect(server.handle('POST', url('/admin/invites'), {}, null).status).toBe(403);

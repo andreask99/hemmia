@@ -69,6 +69,7 @@ import {
   OpenBriefingRequest,
   SetCloudCapRequest,
   AdminPause,
+  AdminPreload,
   AdminWebSearch,
   AdminCloud,
 } from '@hemmia/shared';
@@ -120,6 +121,7 @@ interface State {
   profileUpdatedAt: number | null;
   paused: boolean;
   webSearch: WebSearchMode;
+  preload: boolean;
   cloud: WebSearchMode;
   capCents: number | null;
   disabled: string[];
@@ -205,6 +207,7 @@ function seed(lang: Language, now: number): State {
     profileUpdatedAt: now - 3 * DAY,
     paused: false,
     webSearch: 'all',
+    preload: true,
     cloud: 'adults',
     capCents: 2000,
     disabled: [],
@@ -457,6 +460,7 @@ const WORDS = new Set([
   'phone',
   'pin',
   'plans',
+  'preload',
   'prepare',
   'profile',
   'pulls',
@@ -553,6 +557,7 @@ export function createDemoServer(lang: Language, options: DemoServerOptions): De
     defaultChatModel: state.defaultChat,
     defaultImageModel: state.defaultImage,
     webSearch: state.webSearch,
+    preload: state.preload,
     cloud: state.cloud,
   });
 
@@ -983,6 +988,8 @@ export function createDemoServer(lang: Language, options: DemoServerOptions): De
         } satisfies DeviceList);
 
       // --- chats
+      case 'POST /models/preload':
+        return empty();
       case 'GET /models':
         return json(models());
       case 'GET /chats':
@@ -1275,6 +1282,12 @@ export function createDemoServer(lang: Language, options: DemoServerOptions): De
         if (!r) return badRequest();
         state.paused = r.paused;
         return json({ paused: state.paused });
+      }
+      case 'PUT /admin/preload': {
+        const r = parse(AdminPreload, body);
+        if (!r) return badRequest();
+        state.preload = r.on;
+        return json({ on: r.on });
       }
       case 'PUT /admin/web-search': {
         const r = parse(AdminWebSearch, body);

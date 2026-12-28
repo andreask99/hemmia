@@ -54,6 +54,25 @@ describe('memory manager', () => {
     return { engine, unloaded };
   }
 
+  it('fits: true only when nothing has to be unloaded', async () => {
+    const { engine, unloaded } = fakeEngine('ollama', [{ model: 'quick', memoryGiB: 8 }]);
+    let paused = false;
+    const mm = createMemoryManager({ engines: [engine], budgetGiB: 22, paused: () => paused });
+    const need = (model: string, memoryGiB: number) => ({ engine: 'ollama', model, memoryGiB });
+    expect(await mm.fits(need('small', 10))).toBe(true);
+    expect(await mm.fits(need('smart', 20))).toBe(false);
+    expect(await mm.fits(need('quick', 8))).toBe(true);
+    paused = true;
+    expect(await mm.fits(need('small', 10))).toBe(false);
+    expect(unloaded).toEqual([]);
+  });
+
+  it('fits: false next to a model kchat does not own that leaves no room', async () => {
+    const { engine } = fakeEngine('ollama', [{ model: 'coder', memoryGiB: 20 }]);
+    const mm = createMemoryManager({ engines: [engine], budgetGiB: 22, owns: () => false });
+    expect(await mm.fits({ engine: 'ollama', model: 'smart', memoryGiB: 18 })).toBe(false);
+  });
+
   it('asks every engine and unloads across engines', async () => {
     const ollama = fakeEngine('ollama', [{ model: 'smart', memoryGiB: 21 }]);
     const img = fakeEngine('imagegen', []);

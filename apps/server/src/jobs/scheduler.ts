@@ -9,6 +9,10 @@
  * user rule covers both lanes. When a cloud job needs the Mac after all (a picture from a
  * cloud chat), `use()` queues it in the GPU lane like any job and holds the GPU until the
  * cloud job ends.
+ *
+ * Background jobs (loading a model ahead when someone opens the app) start only while the GPU
+ * lane is free and give way: a job that needs another model stops them, a job that needs the
+ * same model waits for the rest of the load (`onWarming`) and is not told it is in a queue.
  */
 import { randomUUID } from 'node:crypto';
 import { type MemoryManager, MemoryUnavailableError, type Need } from './memory.ts';
@@ -29,11 +33,18 @@ export interface JobSpec {
   chatId?: string;
   /** The model the job needs in memory. */
   need: Need;
+  /**
+   * Work nobody waits for (loading a model ahead): refused (BusyError) unless the GPU lane is
+   * free, and stopped when a job arrives that needs another model.
+   */
+  background?: boolean;
   /** Unload the model as soon as the job finishes (MLX models leak memory in Ollama). */
   releaseAfter?: boolean;
   timeoutMs: number;
   /** Called with the new position (1 = next) whenever it changes while waiting. */
   onQueued?: (position: number) => void;
+  /** This job is next and a background job is loading its model already, since `elapsedMs`. */
+  onWarming?: (elapsedMs: number) => void;
   /** Called once when the job starts, after memory is prepared. */
   onStart?: (info: { unloaded: string[] }) => void;
   run: (ctx: JobContext) => Promise<void>;
@@ -75,6 +86,8 @@ export interface SchedulerOptions {
   /** Errors from jobs, for logging (ids only, never content). */
   onError?: (err: unknown, job: { id: string; kind: string }) => void;
 }
+
+const sameModel = (a: Need, b: Need): boolean => a.engine === b.engine && a.model === b.model;
 
 export function createScheduler(options: SchedulerOptions) {
   const queue: Job[] = [];
@@ -140,14 +153,40 @@ export function createScheduler(options: SchedulerOptions) {
         before?.();
         end();
       };
-      queue.push(turn);
-      if (running) turn.spec.onQueued?.(queue.length);
-      void pump();
+      enqueue(turn);
     });
   }
 
+  /** Tells a waiting job its position. A background job doesn't count as someone ahead. */
+  function notifyPosition(job: Job, index: number): void {
+    if (!running?.spec.background) {
+      job.spec.onQueued?.(index + 1);
+    } else if (index > 0) {
+      job.spec.onQueued?.(index);
+    } else if (sameModel(job.spec.need, running.spec.need)) {
+      job.spec.onWarming?.(Date.now() - (running.startedAt ?? Date.now()));
+    }
+  }
+
   function notifyPositions(): void {
-    queue.forEach((job, i) => job.spec.onQueued?.(i + 1));
+    queue.forEach(notifyPosition);
+    yieldBackground();
+  }
+
+  /** Stops a running background job when the next job needs another model. */
+  function yieldBackground(): void {
+    const next = queue[0];
+    if (!next || !running?.spec.background || running.cancelled) return;
+    if (sameModel(next.spec.need, running.spec.need)) return;
+    running.cancelled = true;
+    running.controller.abort(new Error('cancelled'));
+  }
+
+  function enqueue(job: Job): void {
+    queue.push(job);
+    if (running) notifyPosition(job, queue.length - 1);
+    yieldBackground();
+    void pump();
   }
 
   async function runJob(job: Job): Promise<JobOutcome> {
@@ -241,6 +280,7 @@ export function createScheduler(options: SchedulerOptions) {
      */
     submit(spec: JobSpec): JobHandle {
       if (stopped) throw new BusyError();
+      if (spec.background && (running !== null || queue.length > 0)) throw new BusyError();
       for (const j of jobs()) if (j.spec.userId === spec.userId) throw new BusyError();
       let resolve: (outcome: JobOutcome) => void = () => undefined;
       const finished = new Promise<JobOutcome>((r) => {
@@ -258,9 +298,7 @@ export function createScheduler(options: SchedulerOptions) {
         void runCloud(job);
         return { id: job.id, finished };
       }
-      queue.push(job);
-      if (running) spec.onQueued?.(queue.length);
-      void pump();
+      enqueue(job);
       return { id: job.id, finished };
     },
 

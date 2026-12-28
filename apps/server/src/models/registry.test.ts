@@ -157,6 +157,7 @@ describe('model registry', () => {
       defaultImageModel: null,
       imagesOff: false,
       paused: false,
+      preload: true,
       catalogCheck: true,
       webSearch: 'all' as const,
       extraModels: [],

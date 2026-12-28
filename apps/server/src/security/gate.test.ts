@@ -235,6 +235,15 @@ describe('device gate', () => {
     expect(now.setCookie.some((c) => c.startsWith('kchat_device='))).toBe(false);
   });
 
+  it('keeps a disabled person’s devices out until the account is enabled again', async () => {
+    const disable = built.db.prepare('UPDATE users SET disabled_at = ?');
+    expect((await request('GET', '/api/auth/none', true, deviceCookie)).status).toBe(404);
+    disable.run(1);
+    expect((await request('GET', '/api/auth/none', true, deviceCookie)).status).toBe(403);
+    disable.run(null);
+    expect((await request('GET', '/api/auth/none', true, deviceCookie)).status).toBe(404);
+  });
+
   it('removing the device ends its sessions', async () => {
     const res = await request(
       'DELETE',

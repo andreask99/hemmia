@@ -56,6 +56,7 @@ const NO_OVERRIDES: ModelOverrides = {
   defaultImageModel: null,
   imagesOff: false,
   paused: false,
+  preload: true,
   catalogCheck: true,
   webSearch: 'all',
   extraModels: [],
@@ -362,6 +363,7 @@ export function createModelRegistry(options: RegistryOptions): ModelRegistry {
         defaultImageModel: familyDefaultImage(),
         webSearch: overrides().webSearch,
         cloud: overrides().cloud,
+        preload: overrides().preload,
       };
     },
   };

@@ -16,6 +16,7 @@ function fakeMemory() {
       return Promise.resolve();
     },
     releaseOwned: () => Promise.resolve([]),
+    fits: () => Promise.resolve(true),
   };
   return { memory, calls };
 }
@@ -195,6 +196,73 @@ describe('scheduler', () => {
   });
 });
 
+describe('background jobs', () => {
+  const OTHER = { engine: 'ollama', model: 'smart', memoryGiB: 20 };
+
+  it('start only while the GPU lane is free', async () => {
+    const s = createScheduler({ memory: fakeMemory().memory });
+    const a = controllable('anna');
+    s.submit(a.spec);
+    expect(() => s.submit(controllable('bg', { background: true }).spec)).toThrow(BusyError);
+    await tick();
+    a.finish();
+  });
+
+  it('let a job for the same model wait for the load, without a queue position', async () => {
+    const s = createScheduler({ memory: fakeMemory().memory });
+    const bg = controllable('bg', { background: true });
+    const hbg = s.submit(bg.spec);
+    await tick();
+    const warming: number[] = [];
+    const a = controllable('anna', { onWarming: (ms) => warming.push(ms) });
+    const b = controllable('ben', { need: OTHER });
+    s.submit(a.spec);
+    s.submit(b.spec);
+    expect(warming).toHaveLength(1);
+    expect(a.positions).toEqual([]);
+    // One real job is ahead of Ben.
+    expect(b.positions).toEqual([1]);
+    bg.finish();
+    await expect(hbg.finished).resolves.toBe('done');
+    await tick();
+    expect(a.started()).toBe(true);
+    expect(b.positions.at(-1)).toBe(1);
+    a.finish();
+    await tick();
+    b.finish();
+  });
+
+  it('stop at once for a job that needs another model', async () => {
+    const errors: unknown[] = [];
+    const s = createScheduler({ memory: fakeMemory().memory, onError: (e) => errors.push(e) });
+    const hbg = s.submit(controllable('bg', { background: true }).spec);
+    await tick();
+    const a = controllable('anna', { need: OTHER });
+    const ha = s.submit(a.spec);
+    await expect(hbg.finished).resolves.toBe('cancelled');
+    await tick();
+    expect(a.started()).toBe(true);
+    expect(a.positions).toEqual([]);
+    expect(errors).toEqual([]);
+    a.finish();
+    await expect(ha.finished).resolves.toBe('done');
+  });
+
+  it('stop when the job waiting for the load is cancelled and the next needs another model', async () => {
+    const s = createScheduler({ memory: fakeMemory().memory });
+    const hbg = s.submit(controllable('bg', { background: true }).spec);
+    await tick();
+    const ha = s.submit(controllable('anna').spec);
+    const b = controllable('ben', { need: OTHER });
+    s.submit(b.spec);
+    s.cancel(ha.id, 'anna');
+    await expect(hbg.finished).resolves.toBe('cancelled');
+    await tick();
+    expect(b.started()).toBe(true);
+    b.finish();
+  });
+});
+
 describe('memory unavailable', () => {
   it('tells the job why, runs nothing, and does not log an error', async () => {
     const errors: unknown[] = [];
@@ -202,6 +270,7 @@ describe('memory unavailable', () => {
       prepare: () => Promise.reject(new MemoryUnavailableError('machine_busy')),
       release: () => Promise.resolve(),
       releaseOwned: () => Promise.resolve([]),
+      fits: () => Promise.resolve(true),
     };
     const s = createScheduler({ memory, onError: (err) => errors.push(err) });
     const codes: string[] = [];

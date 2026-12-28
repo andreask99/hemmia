@@ -45,7 +45,9 @@ export interface ConnectionDeps {
   /** Called once authenticated; the registry replaces an older tunnel of the same hub. */
   onReady: (conn: TunnelConnection) => void;
   onClose: (conn: TunnelConnection) => void;
-  /** Counts relayed DATA bytes of a stream when it ends. */
+  /** Relayed DATA bytes not reported before: when a stream ends and on countOpenStreams(). */
+  onBytes: (hubId: string, bytes: number) => void;
+  /** A stream ended (its totals, for the log). */
   onStreamDone: (hubId: string, bytesIn: number, bytesOut: number, ms: number) => void;
   timings?: Partial<{ authMs: number; pingMs: number; deadMs: number; idleStreamMs: number }>;
 }
@@ -63,6 +65,8 @@ export class TunnelConnection {
   #closed = false;
   #lastFrameAt = Date.now();
   readonly #timers: NodeJS.Timeout[] = [];
+  /** Per open client connection: reports its new bytes, or cuts it off. */
+  readonly #open = new Set<{ count: () => void; cut: () => void }>();
 
   constructor(socket: tls.TLSSocket, deps: ConnectionDeps) {
     this.#socket = socket;
@@ -106,6 +110,16 @@ export class TunnelConnection {
         if (this.hubId !== null) this.#send(encodeFrame(FrameType.PING, 0, randomBytes(8)));
       }, t.pingMs),
     );
+  }
+
+  /** Reports what the open streams carried so far (a stream can stay open for hours). */
+  countOpenStreams(): void {
+    for (const s of this.#open) s.count();
+  }
+
+  /** Cuts all client connections (monthly quota reached); the tunnel itself stays. */
+  cutStreams(): void {
+    for (const s of [...this.#open]) s.cut();
   }
 
   get streamCount(): number {
@@ -219,10 +233,24 @@ export class TunnelConnection {
     client.pipe(stream);
     stream.pipe(client);
     client.resume();
+    let counted = 0;
+    const entry = {
+      count: () => {
+        const total = stream.bytesIn + stream.bytesOut;
+        this.#deps.onBytes(this.hubId ?? '', total - counted);
+        counted = total;
+      },
+      cut: () => {
+        client.destroy();
+      },
+    };
+    this.#open.add(entry);
     let done = false;
     const finish = () => {
       if (done) return;
       done = true;
+      this.#open.delete(entry);
+      entry.count();
       this.#deps.onStreamDone(
         this.hubId ?? '',
         stream.bytesIn,

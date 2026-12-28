@@ -171,6 +171,12 @@ describe('request checks', () => {
     expect(res.headers['cache-control']).toBe('no-store');
   });
 
+  it('sets no-store when the API path is written with percent-encoding', async () => {
+    const res = await app.inject({ method: 'GET', url: '/%61pi/health' });
+    expect(res.statusCode).toBe(200);
+    expect(res.headers['cache-control']).toBe('no-store');
+  });
+
   it('returns a JSON 404 for unknown routes', async () => {
     const res = await app.inject({ method: 'GET', url: '/api/nope' });
     expect(res.statusCode).toBe(404);

@@ -58,8 +58,10 @@ export function createTunnelServer(deps: TunnelServerDeps) {
           );
         }
       },
+      onBytes: (hubId, bytes) => {
+        quota.count(hubId, bytes);
+      },
       onStreamDone: (hubId, bytesIn, bytesOut, ms) => {
-        quota.count(hubId, bytesIn + bytesOut);
         deps.log.debug({ hubId, bytesIn, bytesOut, ms }, 'stream closed');
       },
       ...(deps.timings ? { timings: deps.timings } : {}),
@@ -94,6 +96,14 @@ export function createTunnelServer(deps: TunnelServerDeps) {
       const row = lookupStmt.get(id);
       if (!row || row.blocked_at !== null) c.fail('blocked');
       else if (!hubVersionAllowed(c.agent ?? '', minimum)) c.fail('outdated');
+      else {
+        // The monthly quota also ends connections that are already open.
+        c.countOpenStreams();
+        if (c.streamCount > 0 && quota.exceeded(id)) {
+          deps.log.info({ hubId: id }, 'quota exceeded, streams cut');
+          c.cutStreams();
+        }
+      }
     }
   }
   const recheckTimer = setInterval(recheck, 60_000);

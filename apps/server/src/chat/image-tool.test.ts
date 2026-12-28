@@ -99,6 +99,7 @@ beforeEach(() => {
       },
       release: () => Promise.resolve(),
       releaseOwned: () => Promise.resolve([]),
+      fits: () => Promise.resolve(true),
     },
   });
   attachments = createAttachmentStore({ db, dataDir: ':memory:' });

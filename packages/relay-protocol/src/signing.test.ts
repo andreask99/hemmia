@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { generateKeyPairSync } from 'node:crypto';
+import { generateKeyPairSync, verify } from 'node:crypto';
 import { hubIdFromPublicKey } from './identity.ts';
 import {
+  publicKeyFromRaw,
   publicKeyRaw,
   signRegistration,
   signRequest,
@@ -36,6 +37,23 @@ describe('registration', () => {
   it('proves key possession and yields the hub id', () => {
     const body = signRegistration(privateKey, NOW);
     expect(verifyRegistration(body, NOW + 10)).toEqual({ ok: true, publicKey: raw, hubId });
+  });
+
+  it('refuses keys anyone can sign for (small order)', () => {
+    // R = the identity, S = 0: Node accepts it for the identity key and any message.
+    const forged = Buffer.concat([Buffer.from([1]), Buffer.alloc(63)]).toString('base64url');
+    const identity = Buffer.concat([Buffer.from([1]), Buffer.alloc(31)]);
+    expect(
+      verify(null, Buffer.from('x'), publicKeyFromRaw(identity), Buffer.from(forged, 'base64url')),
+    ).toBe(true);
+    const withSign = Buffer.from(identity);
+    withSign[31] = 0x80;
+    for (const key of [identity, withSign, Buffer.alloc(32)]) {
+      expect(
+        verifyRegistration({ publicKey: key.toString('base64url'), time: NOW, proof: forged }, NOW),
+      ).toEqual({ ok: false, reason: 'bad_key' });
+      expect(verifyTunnelChallenge(key, hubId, 'relay.test', 'n', forged)).toBe(false);
+    }
   });
 
   it('refuses skewed time, wrong proof and bad keys', () => {

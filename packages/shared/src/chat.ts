@@ -425,6 +425,8 @@ export const AdminModelsResponse = z.object({
   webSearch: WebSearchMode.default('all'),
   /** Who may use cloud models (with their own API key) right now. */
   cloud: WebSearchMode.default('all'),
+  /** Load a person's default model when they open the app. */
+  preload: z.boolean().default(true),
 });
 export type AdminModelsResponse = z.infer<typeof AdminModelsResponse>;
 
@@ -459,3 +461,7 @@ export type AdminCloud = z.infer<typeof AdminCloud>;
 /** PUT /api/admin/pause: request and response. */
 export const AdminPause = z.object({ paused: z.boolean() }).strict();
 export type AdminPause = z.infer<typeof AdminPause>;
+
+/** PUT /api/admin/preload: request and response (load the default model when the app opens). */
+export const AdminPreload = z.object({ on: z.boolean() }).strict();
+export type AdminPreload = z.infer<typeof AdminPreload>;

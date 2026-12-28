@@ -4,7 +4,8 @@ kchat is a private chat app for the family. It runs on the Mac mini at home and 
 local AI models, so conversations and photos never leave the house. Optionally, a family
 member can add their own Anthropic or OpenAI API key and pick a cloud model for a chat: only
 those chats go to that provider. Family members use it
-from their phones (or any browser) over Tailscale.
+from their phones (or any browser) through Hemmia Connect
+([public/RELAY.md](public/RELAY.md)); Tailscale was the way in until 2026-12-28.
 
 Features: chat with a choice of local models (with a "think harder" switch), photos in
 (the model can see them), pictures out (the model creates or edits them when asked),
@@ -18,10 +19,10 @@ and decisions with their reasons in [DECISIONS.md](DECISIONS.md).
 ## System overview
 
 ```
- Phone / laptop browser (PWA)
-   │  HTTPS, only reachable on the family tailnet
+ Phone app / browser
+   │  HTTPS, end to end to the hub (its own certificate)
    ▼
- Tailscale serve  (https://<mac-name>.<tailnet>.ts.net → 127.0.0.1:8787)
+ Hemmia Connect relay  (passes encrypted bytes on; the hub dials out to it)
    │
    ▼
  kchat server  (Node 22, Fastify, TypeScript; listens on 127.0.0.1 only)
@@ -38,7 +39,8 @@ and decisions with their reasons in [DECISIONS.md](DECISIONS.md).
    └──► SQLite + encrypted blob files in ~/Library/Application Support/kchat
 ```
 
-Only the kchat server is reachable from outside, and only through Tailscale. Ollama,
+Only the kchat server is reachable from outside, and only through its own
+outgoing connection to the Connect relay. Ollama,
 SearXNG and the image worker are never exposed; the image worker has no network port at
 all. Outbound traffic is limited to web search, reading public pages, push notifications and,
 for chats with a cloud model, that provider's API (see SECURITY.md).
@@ -118,9 +120,20 @@ for chats with a cloud model, that provider's API (see SECURITY.md).
   opening starts over); the app then finds the running reply via `GET /chats/:id/job`. Three
   minutes before a notification a timer loads the user's planner model with an empty chat
   in a scheduler job (user `system:warm`, keep-alive 10 min; skipped when loaded or paused).
+  (Opening the app loads a model too: see "Loading ahead" below.)
   Tools for any
   tool-capable model: `save_plan`, `list_plans`, `add_goal`, `update_goal` (by short id or
   text: done, dropped, day, move week), `list_goals`, `set_day_plan`, `update_day_item`.
+- **Loading ahead (`chat/preload.ts`):** when the app opens, or comes back to the front after 5
+  minutes or more, it calls `POST /models/preload` (always 204, at once). The server loads the
+  person's default model (their own, else the family's) by having it write one word (Ollama's
+  MLX engine reports a model as loaded while most weights are still on disk; the first computed
+  word brings them in), keep-alive 15 min as for replies; a loaded model only gets its 15 minutes again. Only Ollama models, only while the
+  GPU lane is idle and Hemmia isn't paused, and only when the model fits without unloading
+  another one (`memory.fits`). It is a `background` scheduler job (user `system:preload`): a
+  job for another model stops it, a job for the same model waits for the rest of the load and
+  shows the loading bar instead of a queue position. Admin switch in Settings → Models, on by
+  default (`preload` in the model overrides, `PUT /admin/preload`).
 - **Day plan:** one ⭐ must win (the next concrete step toward a weekly goal) plus up to two
   more items per day, each optionally linked to a goal. Proposed in the morning snapshot and
   saved when the user agrees; with the evening check-in on, tomorrow's is asked the evening
@@ -281,8 +294,8 @@ model plus macOS does not fit. So every model call goes through one scheduler:
 - Before a job runs, the memory planner unloads kchat's least recently used models until
   the needed one fits in a 22 GiB budget (configured sizes win over Ollama's reports).
 - MLX-format Ollama models are unloaded after each reply batch goes idle (Ollama issue
-  #18131/#18620: their prompt cache grows until the Mac swaps). GGUF models use Ollama's
-  default 5-minute keep-alive.
+  #18131/#18620: their prompt cache grows until the Mac swaps). Other models stay
+  15 minutes after their last use (`KEEP_ALIVE_SECONDS`).
 - Jobs keep running when the client disconnects (a locked phone drops the connection);
   the app picks them up again via `GET /api/chats/:id/job` ("Still working on it…") and
   the user's devices get a push notification if nobody was watching when the job finished.
@@ -301,7 +314,7 @@ model plus macOS does not fit. So every model call goes through one scheduler:
 - **Pause** (admin: Settings or `npm run admin -- pause|resume|status`): stored in the
   settings table; sends are refused with `paused`, the chat shows a notice, and a sweep
   every 20 s unloads kchat's models once no job runs (also picks up a pause from the CLI).
-- **Idle:** chat models are unloaded by Ollama 5 min after the last reply (MLX models
+- **Idle:** chat models are unloaded by Ollama 15 min after the last reply (MLX models
   right after each reply); the image worker exits 5 min after its last job.
 
 ## Data model (SQLite)
@@ -369,7 +382,7 @@ All under `/api`, JSON, cookie-authenticated, validated with shared zod schemas.
 | `POST /briefings/prepare` | Service worker on a planner push: start today's planner chat in the background (202) |
 | `GET/POST /agents`, `PUT/DELETE /agents/:id`, `PUT /agents/:id/pin`, `POST /agents/draft` | Agents (with templates), pins, drafting with the model |
 | `GET /cloud`, `PUT/DELETE /cloud/keys/:provider`, `PUT /cloud/cap` | The user's cloud keys (checked, then stored encrypted; never returned), monthly limit, this month's use |
-| `/admin/invites`, `/admin/users`, `/admin/models` (+ `/extra`), `/admin/pause`, `/admin/web-search`, `/admin/cloud`, `GET /admin/system` | Admin only, no access to any content |
+| `/admin/invites`, `/admin/users`, `/admin/models` (+ `/extra`), `/admin/pause`, `/admin/preload`, `/admin/web-search`, `/admin/cloud`, `GET /admin/system` | Admin only, no access to any content |
 
 SSE events: `started`, `reading_pages`, `page`, `queued`, `loading`, `reading`, `thinking`,
 `token`, `search`, `sources`, `progress`, `image`, `done`, `error` (schemas in `packages/shared/src/chat.ts`).
@@ -413,11 +426,10 @@ Commands are in [ops/README.md](../ops/README.md).
 - **Processes:** Ollama (Homebrew service); kchat server as the user LaunchAgent
   `app.hemmia.server` (started at login, restarted on crash); SearXNG as
   `app.hemmia.searxng`. The server starts and stops the image worker itself.
-- **Network:** the server binds `127.0.0.1:8787`; `tailscale serve --bg --https=443
-  http://127.0.0.1:8787` publishes it at the Mac's tailnet address (`https://<mac>.<tailnet>.ts.net`), tailnet
-  only. **Tailscale Funnel (public internet) must stay off.**
-- **Family access:** each family member installs Tailscale and joins the tailnet (or the
-  Mac is shared to their tailnet), then opens the URL and adds it to the home screen.
+- **Network:** the server binds `127.0.0.1:8787` and is reached from outside only through
+  Hemmia Connect (public/RELAY.md): no open port, no VPN.
+- **Family access:** each family member opens their invite link and uses the Hemmia app or a
+  browser. Only paired devices get in (public/SECURITY.md).
 - **Power:** sleep is off and the Mac restarts after a power cut (`pmset`, done
   2026-10-02). With FileVault on, someone must log in after a reboot before the
   LaunchAgents run (in the family guide).

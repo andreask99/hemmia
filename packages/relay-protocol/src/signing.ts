@@ -25,10 +25,32 @@ function signString(privateKey: KeyObject, text: string): string {
   return sign(null, Buffer.from(text, 'utf8'), privateKey).toString('base64url');
 }
 
-function verifyString(publicKey: KeyObject, text: string, sig: string): boolean {
-  if (!/^[A-Za-z0-9_-]{86}$/.test(sig)) return false;
+/**
+ * The Ed25519 public keys of small order (y coordinates, sign bit cleared; the last two are
+ * other spellings of 0 and 1). Anyone can sign for them without a private key, so they prove
+ * nothing, and Node accepts them (security review 2026-12-28).
+ */
+const SMALL_ORDER = new Set([
+  '0000000000000000000000000000000000000000000000000000000000000000',
+  '0100000000000000000000000000000000000000000000000000000000000000',
+  '26e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc05',
+  'c7176a703d4dd84fba3c0b760d10670f2a2053fa2c39ccc64ec7fd7792ac037a',
+  'ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f',
+  'edffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f',
+  'eeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f',
+]);
+
+function isSmallOrder(raw: Uint8Array): boolean {
+  const y = Buffer.from(raw);
+  y[31] = (y[31] ?? 0) & 0x7f;
+  return SMALL_ORDER.has(y.toString('hex'));
+}
+
+function verifyString(publicKey: Uint8Array, text: string, sig: string): boolean {
+  if (!/^[A-Za-z0-9_-]{86}$/.test(sig) || isSmallOrder(publicKey)) return false;
   try {
-    return verify(null, Buffer.from(text, 'utf8'), publicKey, Buffer.from(sig, 'base64url'));
+    const key = publicKeyFromRaw(publicKey);
+    return verify(null, Buffer.from(text, 'utf8'), key, Buffer.from(sig, 'base64url'));
   } catch {
     return false;
   }
@@ -55,7 +77,7 @@ export function verifyTunnelChallenge(
   nonce: string,
   sig: string,
 ): boolean {
-  return verifyString(publicKeyFromRaw(publicKey), tunnelString(hubId, relayDomain, nonce), sig);
+  return verifyString(publicKey, tunnelString(hubId, relayDomain, nonce), sig);
 }
 
 // --- Registration (§5.2) ---
@@ -85,13 +107,13 @@ export function verifyRegistration(
   if (raw?.length !== 32) return { ok: false, reason: 'bad_key' };
   if (Math.abs(nowSeconds - body.time) > CLOCK_SKEW_SECONDS)
     return { ok: false, reason: 'bad_time' };
-  let key: KeyObject;
+  if (isSmallOrder(raw)) return { ok: false, reason: 'bad_key' };
   try {
-    key = publicKeyFromRaw(raw);
+    publicKeyFromRaw(raw);
   } catch {
     return { ok: false, reason: 'bad_key' };
   }
-  if (!verifyString(key, registerString(body.publicKey, body.time), body.proof)) {
+  if (!verifyString(raw, registerString(body.publicKey, body.time), body.proof)) {
     return { ok: false, reason: 'bad_signature' };
   }
   return { ok: true, publicKey: raw, hubId: hubIdFromPublicKey(raw) };
@@ -172,7 +194,6 @@ export function verifyRequest(
     time,
     input.body,
   );
-  if (!verifyString(publicKeyFromRaw(raw), text, signature))
-    return { ok: false, reason: 'bad_signature' };
+  if (!verifyString(raw, text, signature)) return { ok: false, reason: 'bad_signature' };
   return { ok: true, hubId, signature };
 }

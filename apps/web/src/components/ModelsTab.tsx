@@ -31,6 +31,7 @@ import {
   useCloudMode,
   useDeleteModel,
   useInstalledModels,
+  usePreloadSwitch,
   useRemoveModel,
   useUpdateMe,
   useUpdateModels,
@@ -330,6 +331,7 @@ function FamilyModels({ onAdd }: { onAdd: () => void }) {
         </p>
       )}
       <PicturesSetup />
+      {local.some((m) => m.kind === 'chat') && <PreloadSwitch on={data.preload} />}
       <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
         <button
           type="button"
@@ -353,6 +355,41 @@ function FamilyModels({ onAdd }: { onAdd: () => void }) {
       </div>
       <NotOffered data={data} />
     </section>
+  );
+}
+
+/** Load a person's default model when they open Hemmia. */
+function PreloadSwitch({ on }: { on: boolean }) {
+  const { t } = useI18n();
+  const set = usePreloadSwitch();
+  return (
+    <div className="border-t border-line py-3">
+      <label className="flex items-center justify-between gap-3">
+        <span className="min-w-0 flex-1">
+          <span className="block font-semibold">{t('models.preload')}</span>
+          <span id="preload-hint" className="block text-sm text-muted">
+            {t('models.preloadHint')}
+          </span>
+        </span>
+        <input
+          type="checkbox"
+          role="switch"
+          aria-label={t('models.preload')}
+          aria-describedby="preload-hint"
+          checked={on}
+          disabled={set.isPending}
+          onChange={(e) => {
+            set.mutate(e.target.checked);
+          }}
+          className={switchClass}
+        />
+      </label>
+      {set.error && (
+        <p role="alert" className="mt-2 text-sm text-danger">
+          {t('error.generic')}
+        </p>
+      )}
+    </div>
   );
 }
 

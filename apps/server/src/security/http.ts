@@ -272,7 +272,10 @@ export function registerSecurity(app: FastifyInstance, deps: SecurityDeps): void
 
   app.addHook('onSend', async (req, reply, payload) => {
     for (const [name, value] of Object.entries(SECURITY_HEADERS)) reply.header(name, value);
-    if (req.url.startsWith('/api/')) reply.header('cache-control', 'no-store');
+    // The matched route too: "/%61pi/chats" reaches the same handler as "/api/chats".
+    if (req.url.startsWith('/api/') || req.routeOptions.url?.startsWith('/api/')) {
+      reply.header('cache-control', 'no-store');
+    }
     return payload;
   });
 

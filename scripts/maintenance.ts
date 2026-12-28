@@ -15,7 +15,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { loadConfig } from '../apps/server/src/config/load.ts';
-import { publicBaseUrl } from '../apps/server/src/config/urls.ts';
+import { pushContact } from '../apps/server/src/config/urls.ts';
 import { openDatabase } from '../apps/server/src/db/database.ts';
 import { createOverrideStore } from '../apps/server/src/models/overrides.ts';
 import { createPush } from '../apps/server/src/security/push.ts';
@@ -248,7 +248,7 @@ async function notifyAdmins(
 ): Promise<void> {
   const push = createPush({
     db,
-    subject: publicBaseUrl(config.allowedHosts),
+    subject: pushContact(config),
     log: {
       info: (o, msg) => {
         log(`${msg} ${JSON.stringify(o)}`);

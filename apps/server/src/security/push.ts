@@ -49,7 +49,7 @@ export interface NativePush {
 export interface PushOptions {
   db: DB;
   native?: NativePush;
-  /** VAPID contact (https URL of this kchat). */
+  /** VAPID contact: an https URL (config/urls.ts pushContact). */
   subject: string;
   log: PushLog;
   now?: () => number;

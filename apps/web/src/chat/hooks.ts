@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { Message } from '@hemmia/shared';
 import {
@@ -30,6 +31,31 @@ export function useModels() {
     queryFn: () => api('/models', { schema: ModelsResponse }),
     staleTime: 5 * 60_000,
   });
+}
+
+/** Models leave memory 15 minutes after their last use: coming back starts that time again. */
+const PRELOAD_AGAIN_MS = 5 * 60_000;
+
+/**
+ * Asks the hub to load this person's default model when the app opens or comes back to the
+ * front, so the first answer starts sooner. The hub decides whether it does (admin switch,
+ * someone else using the Mac); failures don't matter.
+ */
+export function usePreloadModel() {
+  useEffect(() => {
+    let last: number | null = null;
+    const preload = () => {
+      if (document.visibilityState !== 'visible') return;
+      if (last !== null && Date.now() - last < PRELOAD_AGAIN_MS) return;
+      last = Date.now();
+      void api('/models/preload', { method: 'POST' }).catch(() => undefined);
+    };
+    preload();
+    document.addEventListener('visibilitychange', preload);
+    return () => {
+      document.removeEventListener('visibilitychange', preload);
+    };
+  }, []);
 }
 
 export function useCreateChat() {

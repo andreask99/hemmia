@@ -7,6 +7,7 @@ import { z } from 'zod';
 import {
   AdminAddModelRequest,
   AdminPause,
+  AdminPreload,
   AdminWebSearch,
   AdminCloud,
   type AdminModelsResponse,
@@ -293,6 +294,17 @@ export function registerAccountRoutes(app: FastifyInstance, deps: AccountRouteDe
       if (paused) await deps.freeMemory?.();
       return { paused };
     });
+
+    // Load a person's default model when they open the app (chat/preload.ts): on or off.
+    app.put(
+      '/api/admin/preload',
+      { preHandler: requireAdmin },
+      async (req): Promise<AdminPreload> => {
+        const { on } = AdminPreload.parse(req.body);
+        models.overrides.set({ ...models.overrides.get(), preload: on });
+        return { on };
+      },
+    );
 
     // Web search: off, adults only, or everyone (teens get strict safe search).
     app.put(

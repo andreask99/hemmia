@@ -19,6 +19,8 @@ export const ModelOverrides = z.object({
   cloud: WebSearchMode.default('all'),
   /** An admin paused kchat: no model loads, own models are freed (Mac free for other work). */
   paused: z.boolean().default(false),
+  /** Load a person's default model when they open the app, so the first answer starts sooner. */
+  preload: z.boolean().default(true),
   /** Look for new models: fetch the signed model catalogue from the relay daily (P11.4). */
   catalogCheck: z.boolean().default(true),
   /** Models installed in Ollama that an admin added to the offer. */

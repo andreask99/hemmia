@@ -8,6 +8,7 @@ import { CertificateRequest, type CertificateStatus, hubHostname } from '@hemmia
 import type { OrderQueue } from '../acme/queue.ts';
 import type { RelayDb } from '../db.ts';
 import { ApiHttpError } from '../http.ts';
+import type { DeletedOrders } from './deletedorders.ts';
 import type { Route } from './server.ts';
 
 const WEEK = 7 * 24 * 60 * 60_000;
@@ -21,6 +22,7 @@ export function certificateRoutes(o: {
   db: RelayDb;
   relayDomain: string;
   queue: OrderQueue | null;
+  deletedOrders: DeletedOrders;
   now?: () => number;
 }): Route[] {
   const now = o.now ?? Date.now;
@@ -46,14 +48,17 @@ export function certificateRoutes(o: {
     { created_at: number; created_ip: string; network_exempt: number }
   >('SELECT created_at, created_ip, network_exempt FROM hubs WHERE id = ?');
   /** Other hubs registered within the last week that ordered a certificate this week. */
-  const newHubsOrdering = o.db.prepare<[number, number, string], { n: number }>(
-    `SELECT COUNT(DISTINCT c.hub_id) AS n FROM cert_orders c JOIN hubs h ON h.id = c.hub_id
+  const newHubsOrdering = o.db.prepare<[number, number, string], { id: string }>(
+    `SELECT DISTINCT c.hub_id AS id FROM cert_orders c JOIN hubs h ON h.id = c.hub_id
      WHERE c.created_at > ? AND h.created_at > ? AND c.hub_id != ?`,
   );
-  const newHubsOrderingFrom = o.db.prepare<[number, number, string, string], { n: number }>(
-    `SELECT COUNT(DISTINCT c.hub_id) AS n FROM cert_orders c JOIN hubs h ON h.id = c.hub_id
+  const newHubsOrderingFrom = o.db.prepare<[number, number, string, string], { id: string }>(
+    `SELECT DISTINCT c.hub_id AS id FROM cert_orders c JOIN hubs h ON h.id = c.hub_id
      WHERE c.created_at > ? AND h.created_at > ? AND c.hub_id != ? AND h.created_ip = ?`,
   );
+  /** Other hubs in a list of registered ones and one of deleted ones, each counted once. */
+  const others = (rows: { id: string }[], deleted: string[], self: string): number =>
+    new Set([...rows.map((r) => r.id), ...deleted].filter((id) => id !== self)).size;
 
   return [
     {
@@ -67,24 +72,34 @@ export function certificateRoutes(o: {
         if (der.length > 4096) throw new ApiHttpError(400, 'bad_request');
         prune.run(now() - WEEK);
         if ((pending.get(ctx.hubId)?.n ?? 0) > 0) throw new ApiHttpError(409, 'order_pending');
-        if ((hubRecent.get(ctx.hubId, now() - WEEK)?.n ?? 0) >= 5)
-          throw new ApiHttpError(429, 'rate_limited');
-        if ((allRecent.get(now() - THREE_HOURS)?.n ?? 0) >= 300)
-          throw new ApiHttpError(429, 'rate_limited');
+        const hubOrders =
+          (hubRecent.get(ctx.hubId, now() - WEEK)?.n ?? 0) +
+          o.deletedOrders.count(now() - WEEK, ctx.hubId);
+        if (hubOrders >= 5) throw new ApiHttpError(429, 'rate_limited');
+        const allOrders =
+          (allRecent.get(now() - THREE_HOURS)?.n ?? 0) + o.deletedOrders.count(now() - THREE_HOURS);
+        if (allOrders >= 300) throw new ApiHttpError(429, 'rate_limited');
         // Let's Encrypt issues 50 new certificates per week for the whole domain (renewals are
         // exempt). New hubs share a budget below that, at most 2 per network, so registering
         // hubs in bulk can't stop certificates for everyone (security review 2026-11-07, M4).
         const hub = hubRow.get(ctx.hubId);
         if (hub && hub.created_at > now() - WEEK) {
           const since = now() - WEEK;
-          if ((newHubsOrdering.get(since, since, ctx.hubId)?.n ?? 0) >= NEW_HUBS_PER_WEEK)
-            throw new ApiHttpError(429, 'rate_limited');
+          const total = others(
+            newHubsOrdering.all(since, since, ctx.hubId),
+            o.deletedOrders.newHubs(since),
+            ctx.hubId,
+          );
+          if (total >= NEW_HUBS_PER_WEEK) throw new ApiHttpError(429, 'rate_limited');
           // The operator can exempt a hub of ours from the per-network limit (allow-new-hub);
           // the weekly total above still applies to it.
           if (
             hub.network_exempt !== 1 &&
-            (newHubsOrderingFrom.get(since, since, ctx.hubId, hub.created_ip)?.n ?? 0) >=
-              NEW_HUBS_PER_NETWORK_WEEK
+            others(
+              newHubsOrderingFrom.all(since, since, ctx.hubId, hub.created_ip),
+              o.deletedOrders.newHubs(since, hub.created_ip),
+              ctx.hubId,
+            ) >= NEW_HUBS_PER_NETWORK_WEEK
           )
             throw new ApiHttpError(429, 'rate_limited');
         }

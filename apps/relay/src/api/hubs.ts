@@ -12,6 +12,7 @@ import type { Logger } from 'pino';
 import { monthUtc, type RelayDb } from '../db.ts';
 import { ApiHttpError } from '../http.ts';
 import { truncateIp } from '../logger.ts';
+import type { DeletedOrders } from './deletedorders.ts';
 import { createLimiter } from './ratelimit.ts';
 import type { Route } from './server.ts';
 
@@ -22,6 +23,7 @@ export interface HubRouteDeps {
   log: Logger;
   isConnected: (hubId: string) => boolean;
   closeTunnel: (hubId: string) => void;
+  deletedOrders: DeletedOrders;
   now?: () => number;
 }
 
@@ -42,6 +44,12 @@ export function hubRoutes(deps: HubRouteDeps): Route[] {
   );
   const usage = deps.db.prepare<[string, string], { bytes: number }>(
     'SELECT bytes FROM usage WHERE hub_id = ? AND month = ?',
+  );
+  const registered = deps.db.prepare<[string], { created_at: number; created_ip: string }>(
+    'SELECT created_at, created_ip FROM hubs WHERE id = ?',
+  );
+  const ordered = deps.db.prepare<[string], { created_at: number }>(
+    'SELECT created_at FROM cert_orders WHERE hub_id = ?',
   );
 
   const info = (hubId: string): RegisterResponse => ({
@@ -111,6 +119,16 @@ export function hubRoutes(deps: HubRouteDeps): Route[] {
       path: /^\/v1\/hubs\/self$/,
       signed: true,
       handle(ctx) {
+        // Its certificates still count towards the limits (certificates.ts).
+        const hub = registered.get(ctx.hubId);
+        if (hub) {
+          deps.deletedOrders.add({
+            hubId: ctx.hubId,
+            network: hub.created_ip,
+            registeredAt: hub.created_at,
+            orders: ordered.all(ctx.hubId).map((r) => r.created_at),
+          });
+        }
         deps.db.transaction(() => {
           deps.db.prepare('DELETE FROM usage WHERE hub_id = ?').run(ctx.hubId);
           deps.db.prepare('DELETE FROM hubs WHERE id = ?').run(ctx.hubId);

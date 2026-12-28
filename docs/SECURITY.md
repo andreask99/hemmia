@@ -21,8 +21,8 @@ file is Claude's responsibility and is never delegated to the local model. Code:
 
 | Threat | Mitigation |
 |---|---|
-| Stranger on the internet | Not reachable: server binds 127.0.0.1; only Tailscale serve forwards to it; Funnel off. App login still required (defence in depth). |
-| Lost or stolen phone | Tailscale device can be removed in the admin console; "sign out everywhere"; sessions expire. |
+| Stranger on the internet | The server binds 127.0.0.1 and has no open port; from outside only the Connect tunnel leads to it, and only paired devices get past the device gate (public/SECURITY.md). App login still required (defence in depth). |
+| Lost or stolen phone | Remove the device in Settings; "sign out everywhere"; sessions expire. |
 | Another family member (curious) | Per-user encryption keys, per-user authorisation on every query; admin role has no content access. |
 | The admin (you) browsing the database or disk | Content encrypted with keys derived from each user's password; the admin cannot decrypt. |
 | Stolen Mac, disk or Time Machine backup | FileVault on; app content additionally encrypted per user. |
@@ -130,8 +130,8 @@ sessions.token_hash         = SHA-256(token)
 - Unknown user, disabled user and wrong password give the same 401 `invalid_credentials`
   after the same Argon2 work (a dummy derivation for unknown users). Recovery does the
   same for wrong/malformed codes.
-- Client address: the server trusts `X-Forwarded-For` only from loopback (Tailscale serve
-  connects from 127.0.0.1), so rate limits see each phone's tailnet address.
+- Client address: the server trusts `X-Forwarded-For` only from loopback (a local
+  proxy such as Tailscale serve, on hubs that use one), so rate limits see each phone's address.
 - Sessions: 30 days sliding expiry (written at most every 10 min), 90 days absolute.
   Session list with device labels ("iPhone · Safari") and "sign out everywhere".
 - Audit log: `invite_created`, `invite_used`, `login`, `login_failed`, `logout_all`,
@@ -148,12 +148,11 @@ sessions.token_hash         = SHA-256(token)
   are deleted. The last active admin can't be deleted (409 `last_admin`). Audit:
   `account_deleted_self` without a user, `user_deleted` with the admin's id; never the deleted
   account's name. Relay push handles of the deleted devices expire there after 90 days unused.
-- Optional later: require the Tailscale identity header (`Tailscale-User-Login`, set by
-  Tailscale serve) to match a login bound to the account, as a second factor.
 
 ## Transport and browser security
 
-- TLS by Tailscale serve (valid Let's Encrypt certificate for `*.ts.net`). The server binds
+- TLS ends in the hub with its own certificate (Connect, public/RELAY.md), or in Tailscale serve on
+  hubs that use it. The family hub uses Connect only since 2026-12-28. The server binds
   loopback only (config refuses anything else) and answers only to Host names in
   `HEMMIA_PUBLIC_HOSTNAMES`, the relay's hub hosts, the lines of `public-hostnames.txt` in the
   data dir (written by the macOS package's `tailscale.sh`, read once at startup; only the
@@ -215,6 +214,8 @@ sessions.token_hash         = SHA-256(token)
 
 - Same upload route and limits as photos (20 MB for documents), recognised by content:
   `%PDF-` header, or a ZIP whose entries include `[Content_Types].xml` and `xl/`/`word/`.
+  Office files are inflated within limits first (`security/zip.ts`): the directory must hold exactly
+  the declared entries and end at the end record, so the parser sees nothing that wasn't checked.
 - Text is extracted in a worker thread (`security/document-worker.ts`) with a 512 MB heap
   limit and a 60 s timeout; the thread is terminated on any failure. Parser output on
   stdout/stderr is discarded and errors carry no details (they can quote content). Up to
@@ -252,7 +253,7 @@ sessions.token_hash         = SHA-256(token)
   the service worker supplies the text. Apple/Google see that a notification was sent, when,
   and its size.
 - VAPID key (P-256) generated on first use and kept in the settings table; the JWT `sub` is
-  the kchat URL. Subscriptions (`push_subscriptions`) are tied to the session that created
+  the hub's own URL, or `https://<relay domain>` when it has none (never its Connect address). Subscriptions (`push_subscriptions`) are tied to the session that created
   them and deleted with it (sign-out, expiry, account disabled); sending skips expired
   sessions; 404/410 from the push service deletes the subscription. Not encrypted (needed
   while the user is away); they are delivery addresses, not content. Endpoints are never
@@ -461,6 +462,9 @@ restarted with backoff. A SearXNG that already answers is used as it is.
   reply whose app went away. Without a session (signed out, expired) nothing is written
   until the user opens it. The model warm-up three minutes earlier needs no key: it reads
   only clear columns (notification times, restricted flag, default model) and loads a model.
+  Loading the default model when the app opens (`POST /api/models/preload`, signed-in users)
+  works the same way: no key, no content, never a cloud model, one load at a time for the
+  whole hub, and always the same answer (204), so it tells nothing about what others do.
 - Plans and goals are created by the chat model (planner tools) or the planner page for the
   signed-in user only; every query is scoped by user id, changes to someone else's goal or
   plan get 404. Limits: 500 plans, 5 goals per area and week; plans older than 30 days and

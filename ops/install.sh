@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
-# Builds Hemmia and (re)installs the LaunchAgent. Run from the repo: ops/install.sh [--ref <tag>] <tailnet-hostname>
-# e.g. ops/install.sh --ref live-2026-10-23 kchat-mac.tail1234.ts.net   (no sudo needed)
+# Builds Hemmia and (re)installs the LaunchAgent. Run from the repo: ops/install.sh [--ref <tag>] [hostname]
+# e.g. ops/install.sh --ref live-2026-12-28   (no sudo needed)
+# The hub is reached through Hemmia Connect. [hostname] is only for a hub that also has its own HTTPS
+# address (e.g. a Tailscale name).
 # With --ref (the family hub's live checkout): fetches tags, checks out <tag> detached, then installs.
 set -euo pipefail
 REF=""
 if [ "${1:-}" = "--ref" ]; then
-  REF=${2:?usage: ops/install.sh --ref <tag> <tailnet hostname>}
+  REF=${2:?usage: ops/install.sh --ref <tag> [hostname]}
   shift 2
 fi
-HOST=${1:?usage: ops/install.sh [--ref <tag>] <tailnet hostname, e.g. kchat-mac.tail1234.ts.net>}
+HOST=${1:-}
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 if [ -n "$REF" ]; then
   if [ "$REPO" = "$HOME/apps/kchat" ]; then

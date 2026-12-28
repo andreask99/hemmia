@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router';
 import type { Language } from '@hemmia/shared';
 import { useLogout, useMe } from '../auth/hooks.ts';
+import { usePreloadModel } from '../chat/hooks.ts';
 import { useModelUpdates, useUpdateMe } from '../settings/hooks.ts';
 import { LANGUAGES, useI18n } from '../i18n/index.tsx';
 import { ChatSidebar } from './ChatSidebar.tsx';
@@ -180,6 +181,7 @@ function Sidebar({ onNavigate, onClose }: { onNavigate: () => void; onClose?: ()
 export function AppLayout() {
   const { t, setLanguage } = useI18n();
   useNativePushTaps();
+  usePreloadModel();
   const [drawer, setDrawer] = useState(false);
   const open = useCallback(() => {
     setDrawer(true);

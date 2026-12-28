@@ -9,13 +9,39 @@ import { BusyError, type Scheduler } from '../jobs/scheduler.ts';
 import type { LlmClient } from '../llm/types.ts';
 import { isCloud, type ModelRegistry, type ResolvedChatModel } from '../models/types.ts';
 import { briefingModelId } from './briefings.ts';
+import { KEEP_ALIVE_SECONDS } from './reply.ts';
 
 /** How long before the notification the model is loaded. */
 export const WARM_AHEAD_MS = 3 * 60_000;
-/** Long enough to cover the wait until the notification and the phone's request. */
-const WARM_KEEP_ALIVE_SECONDS = 10 * 60;
 /** The scheduler's user for warm-up jobs (one at a time, like any user). */
 const WARM_JOB_USER = 'system:warm';
+
+/**
+ * Loads a model and returns once it is really ready. An empty chat only starts it: Ollama's MLX
+ * engine then says it is loaded while most weights are still on disk, and the first message waits
+ * for them (measured with qwen4: 17 s, after 2 s). So a new model also writes one word. One that
+ * is loaded already only gets its keep-alive time again.
+ */
+export async function loadModel(
+  llm: Pick<LlmClient, 'chat' | 'loaded'>,
+  model: ResolvedChatModel,
+  keepAliveSeconds: number,
+  signal: AbortSignal,
+): Promise<void> {
+  const loaded = (await llm.loaded()).some((m) => m.model === model.ollamaModel);
+  // Same context size as replies, or Ollama would load it again for the reply.
+  for await (const _ of llm.chat({
+    model: model.ollamaModel,
+    messages: loaded ? [] : [{ role: 'user', content: 'Hi' }],
+    think: false,
+    contextTokens: model.contextTokens,
+    maxOutputTokens: 1,
+    keepAliveSeconds,
+    signal,
+  })) {
+    // Nothing to read.
+  }
+}
 
 export function createBriefingWarmer(deps: {
   daily: Pick<DailyRepo, 'due'>;
@@ -36,21 +62,7 @@ export function createBriefingWarmer(deps: {
         kind: 'chat',
         need: { engine: 'ollama', model: model.ollamaModel, memoryGiB: model.memoryGiB },
         timeoutMs: 5 * 60_000,
-        run: async ({ signal }) => {
-          // An empty chat loads the model and returns. Same context size as replies, or
-          // Ollama would load it again for the reply.
-          for await (const _ of deps.llm.chat({
-            model: model.ollamaModel,
-            messages: [],
-            think: false,
-            contextTokens: model.contextTokens,
-            maxOutputTokens: 1,
-            keepAliveSeconds: WARM_KEEP_ALIVE_SECONDS,
-            signal,
-          })) {
-            // Nothing to read.
-          }
-        },
+        run: ({ signal }) => loadModel(deps.llm, model, KEEP_ALIVE_SECONDS, signal),
       });
       await handle.finished;
     } catch (err) {

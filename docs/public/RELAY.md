@@ -247,7 +247,8 @@ CREATE TABLE usage (hub_id TEXT NOT NULL, month TEXT NOT NULL, bytes INTEGER NOT
 `GET /v1/hubs/self/certificate/:orderId` (signed) →
 `{ "status": "pending" }` | `{ "status": "ready", "chainPem": "…" }` |
 `{ "status": "failed", "code": "csr_rejected" | "dns_failed" | "acme_failed" | "timeout" }`.
-Orders are kept 7 days, then deleted.
+Orders are kept 7 days, then deleted. Deleting the hub doesn't reset these limits: the relay
+remembers its orders in memory for the 7 days (nothing is stored).
 
 The relay doesn't need to parse the CSR: it creates the ACME order for exactly
 `<hub-id>.h.<relay-domain>`, and the CA refuses a CSR whose names differ
@@ -405,7 +406,7 @@ English, German, French or Italian by `navigator.language`.
 | Hub registrations | 5 per IP per 24 h, 1000 per relay per 24 h |
 | Certificate orders | 1 pending per hub, 5 per hub per 7 days, 300 per relay per 3 h |
 | Push | 50 handles per hub, 2000 sends per hub per day, 60 per handle per hour |
-| Relayed traffic | 20 GiB per hub per calendar month (UTC), `RELAY_MONTHLY_GIB`; the whole relay at most 3 TB a month (host cap, P2.8) |
+| Relayed traffic | 20 GiB per hub per calendar month (UTC), `RELAY_MONTHLY_GIB`, checked for new connections and every minute for open ones; the whole relay at most 3 TB a month (host cap, P2.8) |
 | Control API body | 16 KiB |
 
 ## 10. Logging and retention (relay)

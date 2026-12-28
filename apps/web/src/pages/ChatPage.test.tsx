@@ -110,7 +110,7 @@ describe('ChatPage', () => {
         calls.filter((c) => c.url.startsWith('/api/chats/c1/messages?')).length,
       ).toBeGreaterThan(before);
     });
-    const post = calls.find((c) => c.init?.method === 'POST');
+    const post = calls.find((c) => c.url === '/api/chats/c1/messages' && c.init?.method === 'POST');
     expect(JSON.parse(post?.init?.body as string)).toEqual({
       content: 'Danke!',
       attachmentIds: [],

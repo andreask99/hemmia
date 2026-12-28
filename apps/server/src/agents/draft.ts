@@ -4,6 +4,7 @@
  */
 import { LANGUAGE_NAMES, type Language } from '@hemmia/shared';
 import { type AgentDraft, type AgentDraftRequest, AGENT_INSTRUCTIONS_MAX } from '@hemmia/shared';
+import { KEEP_ALIVE_SECONDS } from '../chat/reply.ts';
 import type { Scheduler } from '../jobs/scheduler.ts';
 import type { MemoryUnavailableError } from '../jobs/memory.ts';
 import { LlmError, type LlmClient } from '../llm/types.ts';
@@ -107,7 +108,7 @@ export async function draftAgent(
           think: false,
           contextTokens: 8192,
           maxOutputTokens: 1200,
-          keepAliveSeconds: model.unloadAfterUse ? 0 : 300,
+          keepAliveSeconds: model.unloadAfterUse ? 0 : KEEP_ALIVE_SECONDS,
           ...(format ? { format } : {}),
           signal,
         })) {

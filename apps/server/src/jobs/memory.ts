@@ -124,6 +124,17 @@ export function createMemoryManager(options: MemoryManagerOptions) {
       return unload;
     },
 
+    /** Whether `need` could be loaded now without unloading anything (or is loaded already). */
+    async fits(need: Need): Promise<boolean> {
+      if (options.paused?.()) return false;
+      try {
+        return planUnloads(await residents(), need, options.budgetGiB, owns).length === 0;
+      } catch (err) {
+        if (err instanceof MemoryUnavailableError) return false;
+        throw err;
+      }
+    },
+
     /** Unloads every model kchat owns (pause); returns what was unloaded. */
     async releaseOwned(): Promise<Resident[]> {
       const mine = (await residents()).filter(owns);

@@ -3,6 +3,11 @@
  * H3): a few kilobytes can inflate to gigabytes, and parsers keep inflated data outside the
  * worker's heap limit. Every entry is inflated here with a hard output limit, so what the
  * central directory declares is verified, not trusted. Owned by Claude (upload validation).
+ *
+ * The parsers (JSZip) must see exactly the entries checked here. JSZip ignores the declared
+ * number of entries and reads on while it finds entry signatures, and switches to a ZIP64
+ * directory when any end-record field is all ones. So the directory must end exactly at the
+ * end record, hold exactly the declared entries, and nothing may ask for ZIP64 (review 2026-12-28).
  */
 import { inflateRawSync } from 'node:zlib';
 
@@ -38,12 +43,16 @@ function check(buf: Buffer, limits: ZipLimits): boolean {
     }
   }
   if (eocd < 0) return false;
+  // Not split over disks, and the comment runs to the end of the file (one possible end record).
+  if (buf.readUInt16LE(eocd + 4) !== 0 || buf.readUInt16LE(eocd + 6) !== 0) return false;
+  if (eocd + 22 + buf.readUInt16LE(eocd + 20) !== buf.length) return false;
   const entries = buf.readUInt16LE(eocd + 10);
+  if (buf.readUInt16LE(eocd + 8) !== entries) return false;
   const dirSize = buf.readUInt32LE(eocd + 12);
   const dirOffset = buf.readUInt32LE(eocd + 16);
   // 0xffff / 0xffffffff mean ZIP64, which no Office file of an accepted size needs.
   if (entries === 0xffff || dirSize === 0xffffffff || dirOffset === 0xffffffff) return false;
-  if (entries > limits.maxEntries || dirOffset + dirSize > eocd) return false;
+  if (entries > limits.maxEntries || dirOffset + dirSize !== eocd) return false;
 
   let total = 0;
   let p = dirOffset;
@@ -77,5 +86,6 @@ function check(buf: Buffer, limits: ZipLimits): boolean {
       return false;
     }
   }
-  return true;
+  // Nothing after the declared entries: an undeclared one would be unpacked unchecked.
+  return p === eocd;
 }

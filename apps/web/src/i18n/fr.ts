@@ -690,6 +690,9 @@ export const fr: Messages = {
   'models.modeAll': 'Tout le monde',
   'models.cloudRule': 'Qui peut utiliser l’IA cloud',
   'models.rules': 'Qui peut utiliser quoi',
+  'models.preload': 'Charger le modèle à l’ouverture de Hemmia',
+  'models.preloadHint':
+    'La première réponse arrive plus vite. Le modèle reste 15 minutes dans la mémoire de cet ordinateur et ne remplace jamais celui que quelqu’un utilise.',
   'models.savesAtOnce': 'Les modifications sont enregistrées tout de suite.',
   'models.cloudModels': 'Modèles cloud dans la liste',
   'models.cloudNone': 'Pas configurée',

@@ -7,6 +7,7 @@ import { BusyError, createScheduler, type Scheduler } from '../jobs/scheduler.ts
 import { type ChatChunk, type ChatRequest, LlmError, type LlmClient } from '../llm/types.ts';
 import type { ResolvedChatModel } from '../models/types.ts';
 import { randomKey } from '../security/crypto.ts';
+import { expectedLoadMs } from './loadTimes.ts';
 import { pickAnswer, startReply } from './reply.ts';
 
 const MODEL: ResolvedChatModel = {
@@ -92,7 +93,19 @@ describe('startReply', () => {
     expect(stored).toEqual(['assistant:done:Hallo!', 'user:done:Hallo?']);
     // The model saw the system prompt and the user's message.
     expect(requests[0]?.messages.map((m) => m.role)).toEqual(['system', 'user']);
-    expect(requests[0]?.keepAliveSeconds).toBe(300);
+    expect(requests[0]?.keepAliveSeconds).toBe(900);
+  });
+
+  it('learns the load time up to the first word, not when the engine says it is loaded', async () => {
+    const { llm, requests } = fakeLlm(async function* () {
+      await new Promise((r) => setTimeout(r, 1200));
+      yield { type: 'content', text: 'Hi' };
+      yield { type: 'done', promptTokens: 1, outputTokens: 1, loadMs: 1000 };
+    });
+    const { reply } = run(llm);
+    await reply.finished;
+    expect(expectedLoadMs(requests[0]?.model ?? '', 20)).toBeGreaterThanOrEqual(1190);
+    expect(expectedLoadMs(requests[0]?.model ?? '', 20)).toBeLessThan(5000);
   });
 
   it('reports thinking without sending its text', async () => {

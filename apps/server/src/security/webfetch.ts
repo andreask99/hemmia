@@ -476,6 +476,8 @@ export function pageLinks(
   const lower = html.toLowerCase();
   const links: { text: string; url: string }[] = [];
   let i = 0;
+  /** No closing tag further on: don't search the rest of the page again for every link. */
+  let unclosed = false;
   while (links.length < max) {
     const start = lower.indexOf('<a', i);
     if (start === -1) break;
@@ -488,7 +490,8 @@ export function pageLinks(
     const href = /\shref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/i.exec(tag);
     const raw = decodeEntities(href?.[1] ?? href?.[2] ?? href?.[3] ?? '').trim();
     if (raw === '' || raw.startsWith('#')) continue;
-    const close = lower.indexOf('</a', i);
+    const close: number = unclosed ? -1 : lower.indexOf('</a', i);
+    unclosed = close === -1;
     const inner = close === -1 ? '' : html.slice(i, Math.min(close, i + 2000));
     if (close !== -1) i = close;
     // Anchor text without tags (alt text of a logo is lost; such links rarely matter).

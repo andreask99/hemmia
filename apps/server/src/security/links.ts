@@ -20,7 +20,8 @@ const MAX_URL_CHARS = 2000;
 /** Linear: one character class, no nested quantifiers. */
 const CANDIDATE = /\b(?:https?:\/\/|www\.)[^\s<>"'`]+/gi;
 const TRAILING = new Set(['.', ',', ';', ':', '!', '?', '*', '_', '~', '…']);
-const PAIRS: Record<string, string> = { ')': '(', ']': '[', '}': '{' };
+/** Opening bracket to its closing one. */
+const CLOSING: Record<string, string> = { '(': ')', '[': ']', '{': '}' };
 /** Reserved or local-only top-level names (RFC 2606, 6761, 6762, home routers, tailnets). */
 const LOCAL_SUFFIXES = [
   '.localhost',
@@ -73,30 +74,27 @@ function withoutCode(text: string): string {
   return out;
 }
 
-/** Drops trailing punctuation and closing brackets that don't close anything in the link. */
+/**
+ * Drops trailing punctuation and closing brackets that don't close anything in the link. One
+ * pass over the text, however many brackets it ends with.
+ */
 function trimEnd(raw: string): string {
-  let s = raw;
-  for (;;) {
-    const last = s.at(-1);
-    if (last === undefined) return s;
-    if (TRAILING.has(last)) {
-      s = s.slice(0, -1);
-      continue;
-    }
-    const open = PAIRS[last];
-    if (open !== undefined) {
-      let balance = 0;
-      for (const ch of s) {
-        if (ch === open) balance++;
-        else if (ch === last) balance--;
-      }
-      if (balance < 0) {
-        s = s.slice(0, -1);
-        continue;
-      }
-    }
-    return s;
+  /** Per closing bracket: how many are open minus how many close. */
+  const balance: Record<string, number> = { ')': 0, ']': 0, '}': 0 };
+  for (const ch of raw) {
+    const closing = CLOSING[ch];
+    if (closing !== undefined) balance[closing] = (balance[closing] ?? 0) + 1;
+    else if (ch in balance) balance[ch] = (balance[ch] ?? 0) - 1;
   }
+  let end = raw.length;
+  while (end > 0) {
+    const last = raw.charAt(end - 1);
+    const open = balance[last];
+    if (open !== undefined && open < 0) balance[last] = open + 1;
+    else if (!TRAILING.has(last)) break;
+    end--;
+  }
+  return raw.slice(0, end);
 }
 
 function publicLooking(host: string): boolean {

@@ -18,6 +18,15 @@ describe('findLinks', () => {
     ]);
   });
 
+  it('trims a very long run of brackets quickly (it would block the whole hub)', () => {
+    const start = performance.now();
+    expect(findLinks(`www.a.example${')'.repeat(300_000)}`)).toEqual([]);
+    expect(findLinks(`https://example.org/x${')].'.repeat(50_000)}`)).toEqual([
+      'https://example.org/x',
+    ]);
+    expect(performance.now() - start).toBeLessThan(5000);
+  });
+
   it('reads Markdown and angle-bracket links', () => {
     expect(
       findLinks('[AGB](https://shop.example.com/agb) and <https://news.example.net/>'),

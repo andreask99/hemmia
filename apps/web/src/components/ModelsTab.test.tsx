@@ -156,6 +156,7 @@ function setup(
     if (url === '/api/admin/models/updates') {
       return json({ updates: [], unseen: false, catalogCheck: true });
     }
+    if (url === '/api/admin/preload') return json(JSON.parse(init?.body as string));
     if (url === '/api/admin/web-search') return json(JSON.parse(init?.body as string));
     if (url === '/api/cloud') {
       return json({
@@ -196,6 +197,7 @@ describe('Settings → Models', () => {
       'Offer Gemma 4 26B',
       'Offer Qwen 3.8 27B',
       'Offer Pictures',
+      'Load the model when Hemmia opens',
     ]);
     expect(within(list).getByText('Family default')).toBeDefined();
     expect(within(list).getByText('sees pictures · uses tools · 18 GB')).toBeDefined();
@@ -224,8 +226,24 @@ describe('Settings → Models', () => {
         within(list)
           .getAllByRole('switch')
           .map((r) => r.getAttribute('aria-label')),
-      ).toEqual(['Offer Gemma 4 26B', 'Offer Qwen 3.8 27B']);
+      ).toEqual(['Offer Gemma 4 26B', 'Offer Qwen 3.8 27B', 'Load the model when Hemmia opens']);
     });
+  });
+
+  it('is asked to load the model when the app opens, and lets an admin switch that off', async () => {
+    const calls = setup();
+    renderRoute('/settings?tab=models');
+    const toggle = await screen.findByRole('switch', { name: 'Load the model when Hemmia opens' });
+    expect(calls.filter((c) => c.url === '/api/models/preload')).toHaveLength(1);
+    // Coming straight back to the app doesn't ask again.
+    document.dispatchEvent(new Event('visibilitychange'));
+    expect(calls.filter((c) => c.url === '/api/models/preload')).toHaveLength(1);
+    expect((toggle as HTMLInputElement).checked).toBe(true);
+    fireEvent.click(toggle);
+    await waitFor(() => {
+      expect((toggle as HTMLInputElement).checked).toBe(false);
+    });
+    expect(body(calls, '/api/admin/preload')).toEqual([{ on: false }]);
   });
 
   it('makes a model the family default and asks before deleting it', async () => {

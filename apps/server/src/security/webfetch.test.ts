@@ -262,6 +262,14 @@ describe('htmlToText', () => {
 });
 
 describe('pageLinks', () => {
+  it('reads a page full of unclosed links quickly (it would block the whole hub)', () => {
+    const start = performance.now();
+    const links = pageLinks('<a href=x>'.repeat(200_000), 'https://example.com/');
+    expect(links.map((l) => l.url)).toEqual(['https://example.com/x']);
+    // About 75 s before; well under a second now. Generous for slow machines.
+    expect(performance.now() - start).toBeLessThan(5000);
+  });
+
   it('lists links with text, absolute and deduplicated, including the footer', () => {
     const html = `<nav><a href="/">Start</a></nav><main><p>Text <a class="x" href='produkte?id=1#top'>Unsere <b>Produkte</b></a></p></main>
       <footer><a href="/impressum">Impressum</a> <a href=/datenschutz>Daten&shy;schutz</a>

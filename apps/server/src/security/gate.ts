@@ -73,7 +73,10 @@ export function createGate(o: { db: DB; secure: boolean; now?: () => number }) {
       : { name: 'hemmia_device', legacy: 'kchat_device', secure: false };
   }
   const byHash = o.db.prepare<[Buffer], DeviceRow & { revoked_at: number | null }>(
-    'SELECT id, user_id, label, created_at, last_seen_at, revoked_at FROM devices WHERE token_hash = ?',
+    // A disabled person's devices don't count (they work again if the account is enabled).
+    `SELECT d.id, d.user_id, d.label, d.created_at, d.last_seen_at, d.revoked_at
+     FROM devices d LEFT JOIN users u ON u.id = d.user_id
+     WHERE d.token_hash = ? AND u.disabled_at IS NULL`,
   );
   const touch = o.db.prepare('UPDATE devices SET last_seen_at = ? WHERE id = ?');
   const sessionDevice = o.db.prepare<[string], { device_id: string | null }>(

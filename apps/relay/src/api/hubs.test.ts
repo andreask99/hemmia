@@ -10,6 +10,7 @@ import {
 } from '@hemmia/relay-protocol';
 import { openDb, type RelayDb } from '../db.ts';
 import { apiRequest, DOMAIN, silent } from '../../test/helpers.ts';
+import { createDeletedOrders } from './deletedorders.ts';
 import { hubRoutes } from './hubs.ts';
 import { createApiHandler } from './server.ts';
 
@@ -30,6 +31,7 @@ beforeEach(async () => {
     log: silent,
     isConnected: (id) => id.startsWith('z'),
     closeTunnel: (id) => closed.push(id),
+    deletedOrders: createDeletedOrders({ now }),
     now,
   });
   server = http.createServer(

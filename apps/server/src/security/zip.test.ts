@@ -1,7 +1,13 @@
+import { createRequire } from 'node:module';
 import { deflateRawSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import { tinyXlsx } from './document-fixtures.ts';
 import { zipWithinLimits } from './zip.ts';
+
+/** The ZIP reader inside mammoth and exceljs (not a dependency of ours, so loaded untyped). */
+const JSZip = createRequire(import.meta.url)('jszip') as {
+  loadAsync: (buf: Buffer) => Promise<{ files: Record<string, unknown> }>;
+};
 
 /** A ZIP with deflated entries; `declare` overrides the inflated size written to the headers. */
 function zip(entries: { name: string; data: Buffer; declare?: number }[]): Buffer {
@@ -61,6 +67,47 @@ describe('zipWithinLimits', () => {
       Array.from({ length: 11 }, (_, i) => ({ name: `f${String(i)}`, data: Buffer.from('x') })),
     );
     expect(zipWithinLimits(many, { maxEntries: 10, maxTotalBytes: 1_000_000 })).toBe(false);
+  });
+
+  describe('with entries the parser sees but the end record hides', () => {
+    const END = 22;
+    const two = () =>
+      zip([
+        { name: 'a.xml', data: Buffer.from('<a/>') },
+        { name: 'hidden', data: Buffer.alloc(600_000) },
+      ]);
+    const limits = { maxEntries: 10, maxTotalBytes: 100_000 };
+
+    it('refuses more entries than declared', async () => {
+      const buf = two();
+      buf.writeUInt16LE(1, buf.length - END + 8);
+      buf.writeUInt16LE(1, buf.length - END + 10);
+      // The parser really reads the hidden entry.
+      expect(Object.keys((await JSZip.loadAsync(buf)).files)).toEqual(['a.xml', 'hidden']);
+      expect(zipWithinLimits(buf, limits)).toBe(false);
+    });
+
+    it('refuses a directory size that stops before the hidden entry', () => {
+      const buf = two();
+      buf.writeUInt16LE(1, buf.length - END + 8);
+      buf.writeUInt16LE(1, buf.length - END + 10);
+      buf.writeUInt32LE(46 + 'a.xml'.length, buf.length - END + 12);
+      expect(zipWithinLimits(buf, limits)).toBe(false);
+    });
+
+    it('refuses every field that makes the parser look for a ZIP64 directory', () => {
+      for (const field of [4, 6, 8, 10]) {
+        const buf = zip([{ name: 'a.xml', data: Buffer.from('<a/>') }]);
+        expect(zipWithinLimits(buf, limits)).toBe(true);
+        buf.writeUInt16LE(0xffff, buf.length - END + field);
+        expect(zipWithinLimits(buf, limits)).toBe(false);
+      }
+    });
+
+    it('refuses bytes after the end record', () => {
+      const buf = zip([{ name: 'a.xml', data: Buffer.from('<a/>') }]);
+      expect(zipWithinLimits(Buffer.concat([buf, Buffer.alloc(30)]), limits)).toBe(false);
+    });
   });
 
   it('refuses garbage without throwing', () => {

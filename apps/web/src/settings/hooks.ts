@@ -19,6 +19,7 @@ import {
 import {
   type AdminAddModelRequest,
   AdminPause,
+  AdminPreload,
   AdminModelsResponse,
   type AdminUpdateModelsRequest,
   type WebSearchMode,
@@ -238,6 +239,21 @@ export function useWebSearchMode() {
       queryClient.setQueryData<AdminModelsResponse>(['admin', 'models'], (old) => {
         if (!old) return old;
         return { ...old, webSearch: data.mode };
+      });
+    },
+  });
+}
+
+/** Load a person's default model when they open the app (admin switch). */
+export function usePreloadSwitch() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (on: boolean) =>
+      api('/admin/preload', { method: 'PUT', body: { on }, schema: AdminPreload }),
+    onSuccess: (data) => {
+      queryClient.setQueryData<AdminModelsResponse>(['admin', 'models'], (old) => {
+        if (!old) return old;
+        return { ...old, preload: data.on };
       });
     },
   });

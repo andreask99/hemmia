@@ -79,12 +79,12 @@ describe('createBriefingWarmer', () => {
     });
     expect(await warmer.check()).toEqual(['smart:27b', 'big:30b']);
     expect(calls).toEqual([{ date: '2026-10-11', time: '07:30' }]);
-    // An empty chat with the reply's context size, kept loaded until the phone asks.
+    // One word with the reply's context size (so the weights are read in), kept loaded until the phone asks.
     expect(requests.map((r) => [r.model, r.messages.length, r.contextTokens])).toEqual([
-      ['smart:27b', 0, 32768],
-      ['big:30b', 0, 32768],
+      ['smart:27b', 1, 32768],
+      ['big:30b', 1, 32768],
     ]);
-    expect(requests[0]?.keepAliveSeconds).toBe(600);
+    expect(requests[0]?.keepAliveSeconds).toBe(900);
     expect(await warmer.check()).toEqual([]);
     expect(requests).toHaveLength(2);
   });

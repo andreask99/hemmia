@@ -27,6 +27,7 @@ run('relay tunnels', () => {
   async function start(
     timings: Parameters<typeof startRelay>[1]['timings'] = {},
     monthlyGiB = '50',
+    httpTimeouts: Parameters<typeof startRelay>[1]['httpTimeouts'] = {},
   ) {
     db = openDb(':memory:');
     relay = await startRelay(testConfig({ RELAY_MONTHLY_GIB: monthlyGiB }), {
@@ -34,6 +35,7 @@ run('relay tunnels', () => {
       log: silent,
       tls: ca.issue([`api.${DOMAIN}`, `tunnel.${DOMAIN}`, `join.${DOMAIN}`]),
       timings,
+      httpTimeouts,
     });
   }
   afterEach(async () => {
@@ -216,6 +218,78 @@ run('relay tunnels', () => {
     );
     await expect(client(`${h.hubId}.h.${DOMAIN}`)).rejects.toThrow();
     expect(hub.opened).toEqual([]);
+  });
+
+  it('cuts a connection that is still open when the monthly quota is used up', async () => {
+    await start({}, '0.0001'); // ~100 KiB a month
+    const h = newHubKey();
+    registerInDb(db, h);
+    const hub = connectFakeHub(relay.port, ca.certPem, h);
+    hubs.push(hub);
+    await hub.ready;
+    const host = `${h.hubId}.h.${DOMAIN}`;
+    hub.onOpen((stream) => {
+      stream.on('error', () => undefined);
+      serveTls(stream, host, (s) => {
+        s.write(Buffer.alloc(60_000));
+        s.on('data', () => s.write(Buffer.alloc(60_000)));
+      });
+    });
+    const c = await client(host);
+    let got = 0;
+    const until = (n: number) =>
+      new Promise<void>((resolve) => {
+        const check = () => {
+          if (got >= n) resolve();
+          else c.once('data', check);
+        };
+        check();
+      });
+    c.on('data', (d: Buffer) => (got += d.length));
+    c.on('error', () => undefined);
+    const closed = new Promise<void>((r) =>
+      c.once('close', () => {
+        r();
+      }),
+    );
+    await until(60_000);
+    relay.tunnels.recheck();
+    c.write('more');
+    await until(120_000); // Under the limit: still open.
+    relay.tunnels.recheck();
+    await closed;
+    expect(relay.tunnels.isConnected(h.hubId)).toBe(true);
+    // Nothing is counted twice when the stream ends.
+    const used = relay.tunnels.quota.used(h.hubId);
+    expect(used).toBeGreaterThan(120_000);
+    expect(used).toBeLessThan(135_000);
+  });
+
+  it('closes API and join page connections that never finish a request', async () => {
+    await start({}, '50', {
+      headersTimeout: 200,
+      requestTimeout: 300,
+      connectionsCheckingInterval: 50,
+    });
+    const started = performance.now();
+    const stuck = async (name: string, text: string) => {
+      const s = await client(`${name}.${DOMAIN}`);
+      s.on('error', () => undefined);
+      s.resume();
+      if (text) s.write(text);
+      await new Promise<void>((r) =>
+        s.once('close', () => {
+          r();
+        }),
+      );
+    };
+    await Promise.all([
+      stuck('api', ''),
+      stuck('api', 'GET /v1/health HTTP/1.1\r\nhost: x\r\n'),
+      stuck('api', `POST /v1/hubs HTTP/1.1\r\nhost: api.${DOMAIN}\r\ncontent-length: 50\r\n\r\n{`),
+      stuck('join', 'GET / HTTP/1.1\r\n'),
+    ]);
+    expect(performance.now() - started).toBeLessThan(4000);
   });
 
   it('maps a hub RESET to closing the client and counts bytes', async () => {
