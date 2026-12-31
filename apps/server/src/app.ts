@@ -18,6 +18,7 @@ import { createLinkCodes } from './security/linkcodes.ts';
 import { createChatRepo } from './db/chats.ts';
 import { type DB, openDatabase } from './db/database.ts';
 import { createBriefings } from './chat/briefings.ts';
+import { createIdeas } from './chat/ideas.ts';
 import { createPreload } from './chat/preload.ts';
 import { createBriefingWarmer } from './chat/warm.ts';
 import { createLeakGuard } from './jobs/leakGuard.ts';
@@ -580,6 +581,18 @@ export async function buildApp(config: Config, overrides: AppOverrides = {}): Pr
               llm,
               scheduler,
               memory,
+              enabled: () => {
+                const o = modelOverrides.get();
+                return o.preload && !o.paused;
+              },
+              onNoRoom: (model) => {
+                app.log.info({ model }, 'not loaded ahead: another model is in use');
+              },
+            }),
+            ideas: createIdeas({
+              registry,
+              llm,
+              scheduler,
               enabled: () => {
                 const o = modelOverrides.get();
                 return o.preload && !o.paused;

@@ -240,6 +240,15 @@ a[href]:active {
 .hm-rise {
   animation: hm-rise-in 280ms ease-out 40ms backwards;
 }
+/* Half a turn of the "New ideas" arrows (they look the same afterwards). */
+@keyframes hm-turn {
+  from {
+    transform: rotate(-180deg);
+  }
+}
+.hm-turn {
+  animation: hm-turn 350ms ease-out;
+}
 /* Built and drawn, but not moving yet (motion.tsx). */
 [data-entering] {
   animation-play-state: paused;
@@ -337,6 +346,9 @@ input[type='checkbox'][role='switch']:disabled {
   .hm-menu,
   .hm-rise {
     animation-name: hm-fade-in;
+  }
+  .hm-turn {
+    animation: none;
   }
   input[type='checkbox'][role='switch']::before {
     transition: none;

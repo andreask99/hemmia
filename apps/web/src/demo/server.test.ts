@@ -69,6 +69,9 @@ describe('demo server', () => {
   it('accepts what the app asks for by itself on opening, and the preload switch', () => {
     const { server, options } = setup();
     expect(server.handle('POST', url('/models/preload'), undefined, null).status).toBe(204);
+    expect(server.handle('POST', url('/ideas'), { language: 'en', more: false }, null).status).toBe(
+      200,
+    );
     expect(server.handle('PUT', url('/admin/preload'), { on: false }, null).status).toBe(200);
     expect(options.onRefused).not.toHaveBeenCalled();
   });

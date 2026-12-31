@@ -129,8 +129,8 @@ for chats with a cloud model, that provider's API (see SECURITY.md).
   person's default model (their own, else the family's) by having it write one word (Ollama's
   MLX engine reports a model as loaded while most weights are still on disk; the first computed
   word brings them in), keep-alive 15 min as for replies; a loaded model only gets its 15 minutes again. Only Ollama models, only while the
-  GPU lane is idle and Hemmia isn't paused, and only when the model fits without unloading
-  another one (`memory.fits`). It is a `background` scheduler job (user `system:preload`): a
+  GPU lane is idle and Hemmia isn't paused. A model that is in the way goes only when no job
+  has used or loaded it for 5 minutes (`memory.fits`); else nothing is loaded, and the log says so. It is a `background` scheduler job (user `system:preload`): a
   job for another model stops it, a job for the same model waits for the rest of the load and
   shows the loading bar instead of a queue position. Admin switch in Settings → Models, on by
   default (`preload` in the model overrides, `PUT /admin/preload`).
@@ -166,8 +166,19 @@ for chats with a cloud model, that provider's API (see SECURITY.md).
   4000 in total (about 1000 tokens of context). Profiles are stored per user and optionally per
   agent (`profiles.agent_id`); today every chat uses the user's own profile, and
   `profileScopeFor()` in `db/profile.ts` is the one place to switch to per-agent profiles.
-- **Suggestions:** three random ideas from a pool of 24 per language on the start screen
-  (an agent's own example questions replace them).
+- **Suggestions:** three random ideas from a pool of 60 per language on the start screen
+  (an agent's own example questions replace them). "New ideas" under them shows three others: up
+  to two written by the model (next entry), the rest from the pool. The demo offers only ideas it
+  has replies for.
+- **Ideas from the model (`chat/ideas.ts`):** the start screen calls `POST /ideas`
+  (`{ language, more }`), which answers at once with the ideas there are (`{ ideas, pending }`).
+  When there are few, they are older than 12 hours or the app asks for more, the person's
+  default model writes nine **if it is in memory already** (qwen4: 3 to 4 s). Never loads a model; only when nobody has
+  used the GPU lane for a minute, at most every 3 minutes per language. It is a `spare` background
+  job (user `system:ideas`): any other job stops it at once, finished lines are kept. The prompt
+  holds the language, the month, random topics and the ideas already there, nothing about people.
+  Kept in memory only (27 per language, teen accounts apart); lines in other scripts or with
+  unsuitable words are dropped. Same admin switch as loading ahead.
 - **Model choice:** a chip under the chat title opens a sheet with the real models
   (name, size/speed, photo support) and a per-chat "think harder" switch. With a cloud key,
   the sheet has two groups, "On this Mac" and "Cloud (your own key)"; cloud models show ☁ and

@@ -212,6 +212,7 @@ export const en = {
   'chat.greeting': 'What can I help with?',
   'chat.hint': 'Ask anything, send a photo or a PDF, or ask for a picture.',
   'chat.hintNoPictures': 'Ask anything, or send a photo or a PDF.',
+  'chat.newIdeas': 'New ideas',
   'image.created': 'Created with {model}',
   'image.edited': 'Edited from your photo',
   'admin.installed': 'Installed in Ollama, not offered yet',
@@ -680,7 +681,7 @@ export const en = {
   'models.rules': 'Who can use what',
   'models.preload': 'Load the model when Hemmia opens',
   'models.preloadHint':
-    'The first answer starts sooner. The model stays in this computer’s memory for 15 minutes and never pushes out one that someone is using.',
+    'The first answer starts sooner. The model stays in this computer’s memory for 15 minutes and never pushes out one that someone is using. When it has nothing to do, it also writes new ideas for the start screen.',
   'models.savesAtOnce': 'Changes save at once.',
   'models.cloudModels': 'Cloud models in the list',
   'models.cloudNone': 'Not set up',

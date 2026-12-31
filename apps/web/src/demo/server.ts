@@ -447,6 +447,7 @@ const WORDS = new Set([
   'key',
   'keys',
   'links',
+  'ideas',
   'login',
   'logout',
   'logout-all',
@@ -990,6 +991,8 @@ export function createDemoServer(lang: Language, options: DemoServerOptions): De
       // --- chats
       case 'POST /models/preload':
         return empty();
+      case 'POST /ideas':
+        return json({ ideas: [], pending: false });
       case 'GET /models':
         return json(models());
       case 'GET /chats':

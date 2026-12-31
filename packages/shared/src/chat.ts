@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { ErrorCode, type Language } from './auth.ts';
+import { ErrorCode, Language } from './auth.ts';
 
 /** Text in every UI language. */
 /**
@@ -465,3 +465,21 @@ export type AdminPause = z.infer<typeof AdminPause>;
 /** PUT /api/admin/preload: request and response (load the default model when the app opens). */
 export const AdminPreload = z.object({ on: z.boolean() }).strict();
 export type AdminPreload = z.infer<typeof AdminPreload>;
+
+/** POST /api/ideas: ideas for the start screen, written by the hub's model in spare time. */
+export const IdeasRequest = z
+  .object({
+    language: Language,
+    /** The app has shown nearly all it knows: more are welcome. */
+    more: z.boolean().default(false),
+  })
+  .strict();
+export type IdeasRequest = z.infer<typeof IdeasRequest>;
+
+export const IdeasResponse = z.object({
+  /** Newest first; empty until the model has had time. */
+  ideas: z.array(z.string()),
+  /** Asking again in a while may bring new ones. */
+  pending: z.boolean(),
+});
+export type IdeasResponse = z.infer<typeof IdeasResponse>;

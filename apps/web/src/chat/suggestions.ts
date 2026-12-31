@@ -1,6 +1,7 @@
 /**
  * Start-screen suggestions: a pool per language, three picked at random each time the
- * empty chat opens, so the start screen doesn't always show the same ideas.
+ * empty chat opens, so the start screen doesn't always show the same ideas. "New ideas" moves
+ * on through the pool and mixes in ideas the hub's model wrote in its spare time (ideas.ts).
  */
 import type { Language } from '@hemmia/shared';
 
@@ -30,6 +31,42 @@ export const SUGGESTIONS: Record<Language, readonly string[]> = {
     'Help me understand my electricity bill',
     'Translate this into Spanish: Where is the nearest pharmacy?',
     'Give me three ideas for a family game night',
+    'Why is the sky blue?',
+    'Tell me a short bedtime story about a brave hedgehog',
+    'Give me a riddle and wait for my answer',
+    'Draw a dragon reading a book',
+    'Explain fractions with a pizza',
+    'How do I get a red wine stain out of a tablecloth?',
+    'Make a cleaning plan for a family of four',
+    'Practise small talk in Italian with me',
+    'Which stars can I see tonight without a telescope?',
+    'Help me write a speech for a wedding',
+    'Explain how a heat pump works',
+    'Three quick breakfasts for busy mornings',
+    'Quiz me on animals, ten questions',
+    'Draw a treasure map of a small island',
+    'How do I save energy at home this winter?',
+    'Compare an e-bike and a normal bike for my commute',
+    'Make my text shorter and friendlier',
+    'What was daily life like in ancient Rome?',
+    'Help me start running: a plan for beginners',
+    'Name ideas for a kitten',
+    'What can I bake without eggs?',
+    'Explain the offside rule',
+    'Plan a treasure hunt for a children’s party',
+    'How do I fix a dripping tap?',
+    'Draw our family as cartoon foxes',
+    'Suggest a film for tonight that suits everyone',
+    'Help me learn for a history test',
+    'Why do cats purr?',
+    'Give me five tips for better photos with my phone',
+    'Write a thank-you note to our neighbours',
+    'Explain how the internet gets to my phone',
+    'What should I plant on a sunny balcony?',
+    'Draw a postcard from the moon',
+    'Help me sort out my wardrobe, step by step',
+    'What questions should I ask when viewing a flat?',
+    'Teach me a card trick',
   ],
   de: [
     'Plane eine günstige und gesunde Woche Abendessen',
@@ -56,6 +93,42 @@ export const SUGGESTIONS: Record<Language, readonly string[]> = {
     'Hilf mir, meine Stromrechnung zu verstehen',
     'Übersetze ins Spanische: Wo ist die nächste Apotheke?',
     'Gib mir drei Ideen für einen Spieleabend mit der Familie',
+    'Warum ist der Himmel blau?',
+    'Erzähl mir eine kurze Gutenachtgeschichte über einen mutigen Igel',
+    'Stell mir ein Rätsel und warte auf meine Antwort',
+    'Zeichne einen Drachen, der ein Buch liest',
+    'Erklär Brüche mit einer Pizza',
+    'Wie bekomme ich einen Rotweinfleck aus der Tischdecke?',
+    'Erstelle einen Putzplan für eine vierköpfige Familie',
+    'Übe mit mir Smalltalk auf Italienisch',
+    'Welche Sterne sehe ich heute Nacht ohne Teleskop?',
+    'Hilf mir bei einer Hochzeitsrede',
+    'Erklär, wie eine Wärmepumpe funktioniert',
+    'Drei schnelle Frühstücke für hektische Morgen',
+    'Mach ein Tierquiz mit mir, zehn Fragen',
+    'Zeichne eine Schatzkarte einer kleinen Insel',
+    'Wie spare ich diesen Winter zu Hause Energie?',
+    'Vergleiche E-Bike und normales Rad für meinen Arbeitsweg',
+    'Mach meinen Text kürzer und freundlicher',
+    'Wie sah der Alltag im alten Rom aus?',
+    'Hilf mir beim Laufen: ein Plan für Anfänger',
+    'Namen für ein Kätzchen',
+    'Was kann ich ohne Ei backen?',
+    'Erklär die Abseitsregel',
+    'Plane eine Schatzsuche für den Kindergeburtstag',
+    'Wie repariere ich einen tropfenden Wasserhahn?',
+    'Zeichne unsere Familie als Comic-Füchse',
+    'Empfiehl einen Film für heute Abend, der allen gefällt',
+    'Hilf mir, für den Geschichtstest zu lernen',
+    'Warum schnurren Katzen?',
+    'Gib mir fünf Tipps, wie ich mit dem Handy besser fotografiere',
+    'Schreib eine Dankeskarte an unsere Nachbarn',
+    'Erklär, wie das Internet auf mein Handy kommt',
+    'Was pflanze ich auf einem sonnigen Balkon?',
+    'Zeichne eine Postkarte vom Mond',
+    'Hilf mir, meinen Kleiderschrank auszumisten, Schritt für Schritt',
+    'Welche Fragen stelle ich bei einer Wohnungsbesichtigung?',
+    'Bring mir einen Kartentrick bei',
   ],
   fr: [
     'Planifie une semaine de dîners bon marché et sains',
@@ -82,6 +155,42 @@ export const SUGGESTIONS: Record<Language, readonly string[]> = {
     'Aide-moi à comprendre ma facture d’électricité',
     'Traduis en espagnol : Où est la pharmacie la plus proche ?',
     'Donne-moi trois idées pour une soirée jeux en famille',
+    'Pourquoi le ciel est-il bleu ?',
+    'Raconte-moi une courte histoire du soir avec un hérisson courageux',
+    'Pose-moi une devinette et attends ma réponse',
+    'Dessine un dragon qui lit un livre',
+    'Explique les fractions avec une pizza',
+    'Comment enlever une tache de vin rouge sur une nappe ?',
+    'Fais un planning de ménage pour une famille de quatre',
+    'Entraîne-moi à bavarder en anglais',
+    'Quelles étoiles puis-je voir ce soir sans télescope ?',
+    'Aide-moi à écrire un discours de mariage',
+    'Explique comment fonctionne une pompe à chaleur',
+    'Trois petits-déjeuners rapides pour les matins pressés',
+    'Fais-moi un quiz sur les animaux, dix questions',
+    'Dessine la carte au trésor d’une petite île',
+    'Comment économiser l’énergie à la maison cet hiver ?',
+    'Compare un vélo électrique et un vélo normal pour aller au travail',
+    'Rends mon texte plus court et plus aimable',
+    'À quoi ressemblait la vie quotidienne dans la Rome antique ?',
+    'Aide-moi à me mettre à la course : un plan pour débuter',
+    'Des noms pour un chaton',
+    'Que puis-je préparer au four sans œufs ?',
+    'Explique la règle du hors-jeu',
+    'Organise une chasse au trésor pour une fête d’enfants',
+    'Comment réparer un robinet qui goutte ?',
+    'Dessine notre famille en renards de bande dessinée',
+    'Propose un film pour ce soir qui plaise à tout le monde',
+    'Aide-moi à réviser pour un contrôle d’histoire',
+    'Pourquoi les chats ronronnent-ils ?',
+    'Donne-moi cinq conseils pour mieux photographier avec mon téléphone',
+    'Écris un mot de remerciement à nos voisins',
+    'Explique comment Internet arrive sur mon téléphone',
+    'Que planter sur un balcon ensoleillé ?',
+    'Dessine une carte postale envoyée de la Lune',
+    'Aide-moi à trier ma garde-robe, étape par étape',
+    'Quelles questions poser en visitant un appartement ?',
+    'Apprends-moi un tour de cartes',
   ],
   it: [
     'Pianifica una settimana di cene economiche e sane',
@@ -108,6 +217,42 @@ export const SUGGESTIONS: Record<Language, readonly string[]> = {
     'Aiutami a capire la mia bolletta della luce',
     'Traduci in spagnolo: Dov’è la farmacia più vicina?',
     'Dammi tre idee per una serata giochi in famiglia',
+    'Perché il cielo è blu?',
+    'Raccontami una breve storia della buonanotte su un riccio coraggioso',
+    'Fammi un indovinello e aspetta la mia risposta',
+    'Disegna un drago che legge un libro',
+    'Spiega le frazioni con una pizza',
+    'Come tolgo una macchia di vino rosso dalla tovaglia?',
+    'Crea un piano delle pulizie per una famiglia di quattro persone',
+    'Fai pratica di conversazione in inglese con me',
+    'Quali stelle posso vedere stasera senza telescopio?',
+    'Aiutami a scrivere un discorso per un matrimonio',
+    'Spiega come funziona una pompa di calore',
+    'Tre colazioni veloci per mattine di corsa',
+    'Fammi un quiz sugli animali, dieci domande',
+    'Disegna la mappa del tesoro di un’isoletta',
+    'Come risparmio energia in casa quest’inverno?',
+    'Confronta una e-bike e una bici normale per andare al lavoro',
+    'Rendi il mio testo più breve e più cordiale',
+    'Com’era la vita quotidiana nell’antica Roma?',
+    'Aiutami a iniziare a correre: un piano per principianti',
+    'Nomi per un gattino',
+    'Cosa posso preparare in forno senza uova?',
+    'Spiega la regola del fuorigioco',
+    'Organizza una caccia al tesoro per una festa di bambini',
+    'Come riparo un rubinetto che gocciola?',
+    'Disegna la nostra famiglia come volpi dei fumetti',
+    'Consiglia un film per stasera che piaccia a tutti',
+    'Aiutami a studiare per una verifica di storia',
+    'Perché i gatti fanno le fusa?',
+    'Dammi cinque consigli per fotografare meglio con il telefono',
+    'Scrivi un biglietto di ringraziamento ai nostri vicini',
+    'Spiega come arriva Internet sul mio telefono',
+    'Cosa pianto su un balcone soleggiato?',
+    'Disegna una cartolina dalla Luna',
+    'Aiutami a riordinare l’armadio, passo dopo passo',
+    'Quali domande faccio quando visito un appartamento?',
+    'Insegnami un trucco con le carte',
   ],
 };
 
@@ -119,15 +264,34 @@ export const SUGGESTIONS: Record<Language, readonly string[]> = {
  * Ideas that need pictures (draw, turn a photo into a painting): left out when this hub can't
  * make pictures (8 GB Macs, VM test 2026-11-29). Same positions in every language.
  */
-export const PICTURE_SUGGESTIONS: ReadonlySet<number> = new Set([2, 8, 19]);
+export const PICTURE_SUGGESTIONS: ReadonlySet<number> = new Set([2, 8, 19, 27, 37, 48, 56]);
 
-/** `count` ideas from a shuffled order of all of them, without picture ideas when `pictures` is off. */
-export function visibleSuggestions(
+/**
+ * The demo answers only what it has replies for (demo/replies.ts, in all four languages), so it
+ * suggests only that.
+ */
+export const DEMO_SUGGESTIONS: ReadonlySet<number> = new Set([
+  0, 1, 2, 3, 4, 5, 6, 9, 10, 11, 16, 18, 20, 22, 23,
+]);
+
+/**
+ * `count` ideas of a shuffled order, starting at `from` and going round at the end; without
+ * picture ideas when `pictures` is off.
+ */
+export function ideasAt(
   order: readonly number[],
   pictures: boolean,
-  count = 3,
+  from: number,
+  count: number,
+  demo = import.meta.env.MODE === 'demo',
 ): number[] {
-  return order.filter((i) => pictures || !PICTURE_SUGGESTIONS.has(i)).slice(0, count);
+  const pool = order.filter(
+    (i) => (pictures || !PICTURE_SUGGESTIONS.has(i)) && (!demo || DEMO_SUGGESTIONS.has(i)),
+  );
+  return Array.from(
+    { length: Math.min(count, pool.length) },
+    (_, k) => pool[(from + k) % pool.length],
+  ).filter((i) => i !== undefined);
 }
 
 export function pickSuggestionIndexes(count = 3, random: () => number = Math.random): number[] {

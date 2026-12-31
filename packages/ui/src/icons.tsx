@@ -120,6 +120,13 @@ export const ArrowUpRightIcon = (p: IconProps) => (
   </Svg>
 );
 
+/** Two arrows in a circle: "show others". */
+export const RefreshIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M20 11a8 8 0 0 0-14.3-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14.3 4L20 15M20 20v-5h-5" />
+  </Svg>
+);
+
 export const ArrowLeftIcon = (p: IconProps) => (
   <Svg {...p}>
     <path d="M19 12H5M11 18l-6-6 6-6" />

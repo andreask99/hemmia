@@ -25,14 +25,15 @@ import { useDaily, useWeek } from '../daily/hooks.ts';
 import { Presence } from '@hemmia/ui';
 import { AgentChips, AgentSheet } from '../components/AgentPicker.tsx';
 import { ChatActions } from '../components/ChatActions.tsx';
-import { pickSuggestionIndexes, SUGGESTIONS, visibleSuggestions } from '../chat/suggestions.ts';
+import { pickSuggestionIndexes, SUGGESTIONS } from '../chat/suggestions.ts';
 import { Composer } from '../components/Composer.tsx';
-import { ArrowUpRightIcon, CloseIcon, SparkIcon } from '@hemmia/ui';
+import { CloseIcon, SparkIcon } from '@hemmia/ui';
 import { PageHeader } from '../components/layout.tsx';
 import { LoadingBar } from '@hemmia/ui';
 import { Markdown } from '@hemmia/ui';
 import { MessageBubble } from '../components/MessageBubble.tsx';
 import { NotedNotes } from '../components/NotedNotes.tsx';
+import { IdeaCard, StartIdeas } from '../components/StartIdeas.tsx';
 import { ShoppingAdded } from '../components/ShoppingAdded.tsx';
 import { ModelChip, ModelSheet } from '../components/ModelSheet.tsx';
 import { Logo } from '@hemmia/ui';
@@ -167,9 +168,6 @@ export function ChatPage() {
   const [suggestionOrder] = useState(() => pickSuggestionIndexes(SUGGESTIONS.en.length));
   // No drawing ideas on a hub that can't make pictures (null: off, or not for this account).
   const pictures = (models.data?.defaultImageModel ?? null) !== null;
-  const suggestions = visibleSuggestions(suggestionOrder, pictures).map(
-    (i) => SUGGESTIONS[language][i] ?? '',
-  );
 
   const listed = chatId ? chats.data?.chats.find((c) => c.id === chatId) : undefined;
   // Planner chats aren't in the list: load them on their own.
@@ -282,8 +280,9 @@ export function ChatPage() {
   }, []);
   useLayoutEffect(() => {
     const el = logRef.current;
-    if (el && nearBottom.current) el.scrollTop = el.scrollHeight;
-  }, [messages.length, reply.state.text, reply.state.phase]);
+    // The start screen (no chat yet) opens at the top, also where it is taller than the screen.
+    if (el && chatId && nearBottom.current) el.scrollTop = el.scrollHeight;
+  }, [chatId, messages.length, reply.state.text, reply.state.phase]);
 
   if (chatId && chats.isSuccess && !chat && single.isError) {
     return (
@@ -446,7 +445,11 @@ export function ChatPage() {
         }}
         className="flex-1 overflow-y-auto px-4 py-5"
       >
-        <div className="mx-auto flex max-w-3xl flex-col gap-5">
+        {/* The start screen is always a little taller than its frame, so it follows the finger and
+            springs back also when everything fits (iOS moves only what can scroll). */}
+        <div
+          className={`mx-auto flex max-w-3xl flex-col gap-5 ${empty && !chatId ? 'min-h-[calc(100%+1px)]' : ''}`}
+        >
           {messagesQuery.hasNextPage && (
             <button
               type="button"
@@ -459,7 +462,7 @@ export function ChatPage() {
             </button>
           )}
           {empty && (
-            <div className="mt-[8vh] flex flex-col items-center gap-4 text-center">
+            <div className="mt-[4vh] [@media(max-height:700px)]:mt-0 flex flex-col items-center gap-4 text-center">
               {agent ? (
                 <span aria-hidden="true" className="text-5xl leading-none">
                   {agent.emoji}
@@ -501,7 +504,6 @@ export function ChatPage() {
                           {t('planner.progress', { done: weekDone, total: weekGoals.length })}
                         </span>
                       )}
-                      <ArrowUpRightIcon size={16} className="shrink-0" />
                     </button>
                     <button
                       type="button"
@@ -514,23 +516,19 @@ export function ChatPage() {
                     </button>
                   </li>
                 )}
-                {(agent && agent.examples.length > 0 ? agent.examples : suggestions).map((text) => (
-                  <li key={text}>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setComposerSeed(text);
-                      }}
-                      className="group flex min-h-12 w-full items-center gap-3 rounded-2xl border border-line bg-card px-4 py-2.5 text-left text-[15px] text-ink transition-colors hover:border-forest/50"
-                    >
-                      <span className="flex-1">{text}</span>
-                      <ArrowUpRightIcon
-                        size={16}
-                        className="shrink-0 text-muted transition-colors group-hover:text-forest"
-                      />
-                    </button>
-                  </li>
-                ))}
+                {agent && agent.examples.length > 0 ? (
+                  agent.examples.map((text) => (
+                    <IdeaCard key={text} text={text} onPick={setComposerSeed} />
+                  ))
+                ) : (
+                  <StartIdeas
+                    key={language}
+                    order={suggestionOrder}
+                    pictures={pictures}
+                    language={language}
+                    onPick={setComposerSeed}
+                  />
+                )}
               </ul>
             </div>
           )}

@@ -263,6 +263,57 @@ describe('background jobs', () => {
   });
 });
 
+describe('spare-time jobs', () => {
+  const spare = (extra: Partial<JobSpec> = {}) =>
+    controllable('ideas', { background: true, spare: true, ...extra });
+
+  it('stop at once for any job, also one for the same model', async () => {
+    const s = createScheduler({ memory: fakeMemory().memory });
+    const h = s.submit(spare().spec);
+    await tick();
+    const warming: number[] = [];
+    const a = controllable('anna', { onWarming: (ms) => warming.push(ms) });
+    s.submit(a.spec);
+    await expect(h.finished).resolves.toBe('cancelled');
+    await tick();
+    expect(a.started()).toBe(true);
+    expect(a.positions).toEqual([]);
+    expect(warming).toEqual([]);
+    a.finish();
+  });
+
+  it('give way to loading a model ahead, and never start beside it', async () => {
+    const s = createScheduler({ memory: fakeMemory().memory });
+    const h = s.submit(spare().spec);
+    await tick();
+    expect([s.idle(), s.free()]).toEqual([false, true]);
+    const load = controllable('load', { background: true });
+    s.submit(load.spec);
+    await expect(h.finished).resolves.toBe('cancelled');
+    await tick();
+    expect(load.started()).toBe(true);
+    expect(s.free()).toBe(false);
+    expect(() => s.submit(spare().spec)).toThrow(BusyError);
+    load.finish();
+  });
+
+  it('know how long nobody has waited; background jobs do not count', async () => {
+    const s = createScheduler({ memory: fakeMemory().memory });
+    const bg = spare();
+    const h = s.submit(bg.spec);
+    await tick();
+    bg.finish();
+    await h.finished;
+    expect(s.quietMs()).toBe(Infinity);
+    const a = controllable('anna');
+    const ha = s.submit(a.spec);
+    await tick();
+    a.finish();
+    await ha.finished;
+    expect(s.quietMs()).toBeLessThan(5000);
+  });
+});
+
 describe('memory unavailable', () => {
   it('tells the job why, runs nothing, and does not log an error', async () => {
     const errors: unknown[] = [];

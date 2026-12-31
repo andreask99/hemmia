@@ -8,6 +8,7 @@ order: 300
 
 # Neuigkeiten
 
+- **31. Dezember 2026:** [Hemmia 0.5.7: neue Ideen auf dem Startbildschirm](/de/news/hemmia-0-5-7/)
 - **28. Dezember 2026:** [Hemmia 0.5.6: schnellere erste Antworten und mehr Sicherheit](/de/news/hemmia-0-5-6/)
 - **24. Dezember 2026:** [Hemmia 0.5.5: flüssiger, mit Wischen und neuem Wiederherstellungscode](/de/news/hemmia-0-5-5/)
 - **20. Dezember 2026:** [Hemmia 0.5.4: Qwen 4 und zuverlässigere Mitteilungen](/de/news/hemmia-0-5-4/)

@@ -465,6 +465,11 @@ restarted with backoff. A SearXNG that already answers is used as it is.
   Loading the default model when the app opens (`POST /api/models/preload`, signed-in users)
   works the same way: no key, no content, never a cloud model, one load at a time for the
   whole hub, and always the same answer (204), so it tells nothing about what others do.
+- Ideas for the start screen (`POST /api/ideas`, signed-in users) are shared by everyone with the
+  same language, so nothing personal may enter the prompt: only language, month, random topics and
+  earlier ideas (`chat/ideas.ts`, tested). In memory only, never logged. Teen accounts have their
+  own, written by models they may use; a word filter backs up the prompt. The app shows an idea as
+  plain text and puts it in the message field; nothing is sent until the person sends it.
 - Plans and goals are created by the chat model (planner tools) or the planner page for the
   signed-in user only; every query is scoped by user id, changes to someone else's goal or
   plan get 404. Limits: 500 plans, 5 goals per area and week; plans older than 30 days and

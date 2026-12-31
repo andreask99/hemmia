@@ -13,6 +13,7 @@
  * Background jobs (loading a model ahead when someone opens the app) start only while the GPU
  * lane is free and give way: a job that needs another model stops them, a job that needs the
  * same model waits for the rest of the load (`onWarming`) and is not told it is in a queue.
+ * Spare-time jobs (writing ideas for the start screen) go further: any other job stops them.
  */
 import { randomUUID } from 'node:crypto';
 import { type MemoryManager, MemoryUnavailableError, type Need } from './memory.ts';
@@ -38,6 +39,8 @@ export interface JobSpec {
    * free, and stopped when a job arrives that needs another model.
    */
   background?: boolean;
+  /** A background job with nothing in it for whoever comes next: any other job stops it. */
+  spare?: boolean;
   /** Unload the model as soon as the job finishes (MLX models leak memory in Ollama). */
   releaseAfter?: boolean;
   timeoutMs: number;
@@ -95,6 +98,8 @@ export function createScheduler(options: SchedulerOptions) {
   /** Cloud jobs running now (no GPU, no queue). */
   const cloud = new Set<Job>();
   let stopped = false;
+  /** When the last job somebody waited for ended. */
+  let lastUsedAt = -Infinity;
   /** The job a user sees: a GPU turn stands for its cloud job. */
   const owner = (job: Job): Job => job.parent ?? job;
 
@@ -163,7 +168,7 @@ export function createScheduler(options: SchedulerOptions) {
       job.spec.onQueued?.(index + 1);
     } else if (index > 0) {
       job.spec.onQueued?.(index);
-    } else if (sameModel(job.spec.need, running.spec.need)) {
+    } else if (!running.spec.spare && sameModel(job.spec.need, running.spec.need)) {
       job.spec.onWarming?.(Date.now() - (running.startedAt ?? Date.now()));
     }
   }
@@ -173,11 +178,11 @@ export function createScheduler(options: SchedulerOptions) {
     yieldBackground();
   }
 
-  /** Stops a running background job when the next job needs another model. */
+  /** Stops a running background job when the next job needs another model (spare: always). */
   function yieldBackground(): void {
     const next = queue[0];
     if (!next || !running?.spec.background || running.cancelled) return;
-    if (sameModel(next.spec.need, running.spec.need)) return;
+    if (!running.spec.spare && sameModel(next.spec.need, running.spec.need)) return;
     running.cancelled = true;
     running.controller.abort(new Error('cancelled'));
   }
@@ -248,6 +253,7 @@ export function createScheduler(options: SchedulerOptions) {
     notifyPositions();
     const outcome = await runJob(next);
     running = null;
+    if (!next.spec.background) lastUsedAt = Date.now();
     next.resolve(outcome);
     void pump();
   }
@@ -273,6 +279,10 @@ export function createScheduler(options: SchedulerOptions) {
     for (const j of queue) yield owner(j);
   }
 
+  const isIdle = (): boolean => running === null && queue.length === 0;
+  const isFree = (): boolean =>
+    queue.length === 0 && (running === null || running.spec.spare === true);
+
   return {
     /**
      * Queues a job. Throws BusyError if this user already has a queued or running job,
@@ -280,7 +290,7 @@ export function createScheduler(options: SchedulerOptions) {
      */
     submit(spec: JobSpec): JobHandle {
       if (stopped) throw new BusyError();
-      if (spec.background && (running !== null || queue.length > 0)) throw new BusyError();
+      if (spec.background && !(spec.spare ? isIdle() : isFree())) throw new BusyError();
       for (const j of jobs()) if (j.spec.userId === spec.userId) throw new BusyError();
       let resolve: (outcome: JobOutcome) => void = () => undefined;
       const finished = new Promise<JobOutcome>((r) => {
@@ -339,7 +349,17 @@ export function createScheduler(options: SchedulerOptions) {
 
     /** True when no job runs or waits for the GPU (cloud jobs don't use the Mac). */
     idle(): boolean {
-      return running === null && queue.length === 0;
+      return isIdle();
+    },
+
+    /** Like idle(), but spare-time work doesn't count: it gives way to anything. */
+    free(): boolean {
+      return isFree();
+    },
+
+    /** How long nobody has waited for the GPU lane (Infinity: not since the start). */
+    quietMs(): number {
+      return Date.now() - lastUsedAt;
     },
 
     /** The user's current job id, if any (for "a reply is still running"). */

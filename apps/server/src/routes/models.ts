@@ -1,14 +1,20 @@
 import type { FastifyInstance } from 'fastify';
-import type { ModelsResponse } from '@hemmia/shared';
+import { IdeasRequest, type IdeasResponse, type ModelsResponse } from '@hemmia/shared';
 import type { LlmClient } from '../llm/types.ts';
 import type { ModelRegistry } from '../models/types.ts';
+import type { Ideas } from '../chat/ideas.ts';
 import type { Preload } from '../chat/preload.ts';
 import { LlmError } from '../llm/types.ts';
 import { currentUser, requireUser } from '../security/http.ts';
 
 export function registerModelRoutes(
   app: FastifyInstance,
-  deps: { registry: ModelRegistry; llm?: Pick<LlmClient, 'loaded'>; preload?: Preload },
+  deps: {
+    registry: ModelRegistry;
+    llm?: Pick<LlmClient, 'loaded'>;
+    preload?: Preload;
+    ideas?: Ideas;
+  },
 ): void {
   app.get('/api/models', { preHandler: requireUser }, async (req): Promise<ModelsResponse> => {
     const list = await deps.registry.list(currentUser(req));
@@ -38,5 +44,25 @@ export function registerModelRoutes(
         app.log.error({ err }, 'loading the default model ahead failed');
       });
     return reply.code(204).send();
+  });
+
+  // Ideas for the start screen (chat/ideas.ts). Answers at once with those there are; asking
+  // may have the model write more, which a later call returns.
+  app.post('/api/ideas', { preHandler: requireUser }, (req): IdeasResponse => {
+    const user = currentUser(req);
+    const request = IdeasRequest.parse(req.body);
+    const res = deps.ideas?.(
+      {
+        userId: user.userId,
+        restricted: user.restricted,
+        defaultModelId: user.defaultModelId,
+      },
+      request,
+    );
+    res?.written.catch((err: unknown) => {
+      if (err instanceof LlmError && err.code === 'unavailable') return;
+      app.log.error({ err }, 'writing start-screen ideas failed');
+    });
+    return { ideas: res?.ideas ?? [], pending: res?.pending ?? false };
   });
 }

@@ -213,6 +213,7 @@ export const fr: Messages = {
   'chat.greeting': 'Comment puis-je t’aider ?',
   'chat.hint': 'Pose n’importe quelle question, envoie une photo ou un PDF, ou demande une image.',
   'chat.hintNoPictures': 'Pose n’importe quelle question ou envoie une photo ou un PDF.',
+  'chat.newIdeas': 'Nouvelles idées',
   'image.created': 'Créé avec {model}',
   'image.edited': 'Modifié à partir de ta photo',
   'admin.installed': 'Installé dans Ollama, pas encore proposé',
@@ -692,7 +693,7 @@ export const fr: Messages = {
   'models.rules': 'Qui peut utiliser quoi',
   'models.preload': 'Charger le modèle à l’ouverture de Hemmia',
   'models.preloadHint':
-    'La première réponse arrive plus vite. Le modèle reste 15 minutes dans la mémoire de cet ordinateur et ne remplace jamais celui que quelqu’un utilise.',
+    'La première réponse arrive plus vite. Le modèle reste 15 minutes dans la mémoire de cet ordinateur et ne remplace jamais celui que quelqu’un utilise. Quand il n’a rien à faire, il écrit aussi de nouvelles idées pour l’écran d’accueil.',
   'models.savesAtOnce': 'Les modifications sont enregistrées tout de suite.',
   'models.cloudModels': 'Modèles cloud dans la liste',
   'models.cloudNone': 'Pas configurée',

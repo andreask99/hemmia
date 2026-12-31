@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { FastifyInstance } from 'fastify';
 import { AdminModelsResponse, StreamEvent } from '@hemmia/shared';
 import { type App, buildApp } from '../app.ts';
@@ -39,7 +39,10 @@ async function setup(o: { loaded?: { model: string; memoryGiB: number }[] } = {}
       yield { type: 'done', promptTokens: 0, outputTokens: 0, loadMs: 0 };
     },
     loaded: () => Promise.resolve(loaded),
-    unload: () => Promise.resolve(),
+    unload: (model) => {
+      loaded.splice(0, loaded.length, ...loaded.filter((m) => m.model !== model));
+      return Promise.resolve();
+    },
     capabilities: () => Promise.resolve({ vision: false, thinking: false, tools: false }),
     installed: () => Promise.resolve([]),
   };
@@ -113,6 +116,40 @@ describe('POST /api/models/preload', () => {
     expect(requests).toHaveLength(1);
   });
 
+  it('replaces a model that was only loaded ahead for someone else, or not used for 5 minutes', async () => {
+    // Before the app is built: its parts keep the clock they find.
+    const real = Date.now;
+    let ahead = 0;
+    const clock = vi.spyOn(Date, 'now').mockImplementation(() => real() + ahead);
+    const { requests, call, signUp, open, chatWith } = await setup();
+    const anna = await signUp('anna', 'member');
+    const ben = await signUp('ben', 'member');
+    await call('PATCH', '/api/me', ben, { defaultModelId: 'gemma4-12b' });
+    const last = () => requests.at(-1)?.model;
+    try {
+      await open(anna);
+      // Anna may be typing her first message.
+      ahead = 4 * 60_000;
+      await open(ben);
+      expect(last()).toBe('gemma4:26b');
+      ahead = 6 * 60_000;
+      await open(ben);
+      expect(last()).toBe('gemma4:12b');
+      // Used for a message: five minutes from then.
+      const chatId = chatWith(ben, 'gemma4-12b');
+      ahead = 10 * 60_000;
+      await call('POST', `/api/chats/${chatId}/messages`, ben, { content: 'Hello' });
+      ahead = 13 * 60_000;
+      await open(anna);
+      expect(last()).toBe('gemma4:12b');
+      ahead = 16 * 60_000;
+      await open(anna);
+      expect(last()).toBe('gemma4:26b');
+    } finally {
+      clock.mockRestore();
+    }
+  });
+
   it('needs a session', async () => {
     const { requests, call } = await setup();
     expect((await call('POST', '/api/models/preload')).statusCode).toBe(401);
@@ -168,5 +205,19 @@ describe('POST /api/models/preload', () => {
     const res = await call('POST', `/api/chats/${chatId}/messages`, anna, { content: 'Hello' });
     expect(events(res.body).at(-1)?.type).toBe('done');
     expect(requests[0]?.signal.aborted).toBe(true);
+  });
+});
+
+describe('POST /api/ideas', () => {
+  it('needs a session and a known language, and answers at once', async () => {
+    const { call, signUp } = await setup();
+    const body = { language: 'en', more: false };
+    expect((await call('POST', '/api/ideas', '', body)).statusCode).toBe(401);
+    const anna = await signUp('anna', 'member');
+    expect((await call('POST', '/api/ideas', anna, { language: 'xx' })).statusCode).toBe(400);
+    expect((await call('POST', '/api/ideas', anna, body)).json()).toEqual({
+      ideas: [],
+      pending: true,
+    });
   });
 });

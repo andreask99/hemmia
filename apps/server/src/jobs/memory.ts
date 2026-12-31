@@ -124,11 +124,15 @@ export function createMemoryManager(options: MemoryManagerOptions) {
       return unload;
     },
 
-    /** Whether `need` could be loaded now without unloading anything (or is loaded already). */
-    async fits(need: Need): Promise<boolean> {
+    /**
+     * Whether `need` could be loaded now without unloading anything (or is loaded already).
+     * With `idleMs`, models no job has started with for that long don't count as in the way.
+     */
+    async fits(need: Need, idleMs = Infinity): Promise<boolean> {
       if (options.paused?.()) return false;
       try {
-        return planUnloads(await residents(), need, options.budgetGiB, owns).length === 0;
+        const inTheWay = planUnloads(await residents(), need, options.budgetGiB, owns);
+        return inTheWay.every((r) => now() - r.lastUsedAt >= idleMs);
       } catch (err) {
         if (err instanceof MemoryUnavailableError) return false;
         throw err;
