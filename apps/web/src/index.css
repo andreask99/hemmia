@@ -97,6 +97,193 @@ html.app-frame body {
   }
 }
 
+/* The shopping list's basket and ghost (components/basket.ts). */
+.kc-basket {
+  position: absolute;
+  left: calc(50% - 44px);
+  bottom: calc(env(safe-area-inset-bottom) + 14px);
+  width: 88px;
+  transition:
+    transform 280ms ease-in,
+    opacity 280ms ease-in;
+  animation: kc-basket-in 320ms cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+.kc-basket.kc-leaving {
+  transform: translateY(130px);
+  opacity: 0;
+}
+@keyframes kc-basket-in {
+  from {
+    transform: translateY(130px);
+  }
+}
+.kc-basket-body {
+  position: relative;
+  width: 88px;
+  height: 72px;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.22));
+}
+.kc-basket-part {
+  position: absolute;
+  inset: 0;
+}
+.kc-basket-items {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 8px;
+  display: flex;
+  justify-content: center;
+}
+.kc-basket-item {
+  width: 30px;
+  height: 30px;
+  margin: 0 -6.5px;
+}
+.kc-basket-item:nth-child(odd) {
+  transform: translateY(3px) rotate(-14deg);
+}
+.kc-basket-item:nth-child(even) {
+  transform: translateY(-2px) rotate(12deg);
+}
+.kc-basket-count {
+  width: max-content;
+  min-height: 24px;
+  margin: 8px 0 0 50%;
+  padding: 2px 10px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: var(--forest);
+  color: var(--on-forest);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.kc-hop {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+}
+.kc-ghost {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 138px;
+  height: 120px;
+}
+.kc-held {
+  position: absolute;
+  left: 11px;
+  top: 82px;
+  visibility: hidden;
+}
+.kc-carrying .kc-held {
+  visibility: visible;
+}
+.kc-wink,
+.kc-thumb,
+.kc-thumbs-up .kc-eye {
+  visibility: hidden;
+}
+.kc-thumbs-up .kc-wink,
+.kc-thumbs-up .kc-thumb {
+  visibility: visible;
+}
+.kc-thumb {
+  transform-origin: 51px 45px;
+}
+.kc-thumbs-up .kc-thumb {
+  animation: kc-thumb 480ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+@keyframes kc-thumb {
+  from {
+    transform: rotate(70deg) scale(0.2);
+  }
+  55% {
+    transform: rotate(-12deg) scale(1.25);
+  }
+}
+.kc-ghost-cheer {
+  position: absolute;
+  top: calc(40% + 190px);
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 10px 18px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: var(--forest);
+  color: var(--on-forest);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
+  animation: kc-ghost-cheer 1.65s ease forwards;
+}
+@keyframes kc-ghost-cheer {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.85);
+  }
+  14%,
+  82% {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+}
+/* A ticked row stays a moment: the box pops and a line is drawn through the name. */
+.kc-check-pop {
+  animation: kc-check-pop 320ms ease-out;
+}
+@keyframes kc-check-pop {
+  40% {
+    transform: scale(1.35);
+  }
+}
+.kc-strike {
+  background: linear-gradient(currentcolor, currentcolor) no-repeat 0 55% / 100% 1.5px;
+  animation: kc-strike 320ms ease-out;
+}
+@keyframes kc-strike {
+  from {
+    background-size: 0 1.5px;
+  }
+}
+.kc-ghost.kc-still {
+  left: calc(50% - 69px);
+  top: calc(40% - 60px);
+  animation: kc-still 2.6s ease both;
+}
+.kc-ghost-cheer.kc-still {
+  animation: kc-still 2.6s ease both;
+}
+@keyframes kc-still {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  12%,
+  85% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kc-basket,
+  .kc-check-pop,
+  .kc-strike,
+  .kc-thumbs-up .kc-thumb {
+    animation: none;
+  }
+  .kc-basket {
+    transition: none;
+  }
+}
+
 /* Code highlighting (rehype-highlight emits hljs-* classes). Code blocks are always dark. */
 .hljs-comment,
 .hljs-quote {

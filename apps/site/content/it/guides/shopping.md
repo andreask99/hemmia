@@ -23,7 +23,7 @@ Sotto la risposta Hemmia mostra quanti articoli ha aggiunto e quali prodotti ha 
 
 ## La lista
 
-Apri **Lista della spesa** nel menu. Gli articoli sono ordinati per reparto. Spunta un articolo quando è nel carrello; il comprato scende in fondo e **Togli il comprato** lo rimuove. Aggiungi tu quello che vuoi nel campo in alto, con o senza quantità: «latte», «2 l latte», «500 g carne macinata».
+Apri **Lista della spesa** nel menu. Gli articoli sono ordinati per reparto. Spunta un articolo quando è nel carrello; il comprato scende in fondo e **Togli il comprato** lo rimuove. Aggiungi tu quello che vuoi nel campo in alto, con o senza quantità: «latte», «2 l latte», «500 g carne macinata». Ogni articolo che spunti salta in un cestino che mostra a che punto sei, e all’ultimo il fantasma di Hemmia viene a prenderlo.
 
 Le ricette della lista sono in alto. Cambia le porzioni con **−** e **+** e le quantità si adeguano; **×** toglie una ricetta con i suoi ingredienti.
 

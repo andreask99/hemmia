@@ -7,7 +7,7 @@
 
 const COLORS = ['var(--forest)', '#d4a73a', '#e07a5f', '#6fa8c9', '#9bc59d', '#e9c46a'];
 
-function reducedMotion(): boolean {
+export function reducedMotion(): boolean {
   return typeof window.matchMedia === 'function'
     ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
     : false;

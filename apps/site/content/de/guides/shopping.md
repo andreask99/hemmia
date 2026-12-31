@@ -23,7 +23,7 @@ Unter der Antwort zeigt Hemmia, wie viele Sachen dazugekommen sind und welche Pr
 
 ## Die Liste
 
-Öffne **Einkaufsliste** im Menü. Die Sachen sind nach Regalen im Laden sortiert. Hak ab, was im Korb liegt; Gekauftes rutscht nach unten, und **Gekauftes entfernen** räumt es weg. Oben im Feld fügst du selbst etwas hinzu, mit oder ohne Menge: „Milch“, „2 l Milch“, „500 g Hackfleisch“.
+Öffne **Einkaufsliste** im Menü. Die Sachen sind nach Regalen im Laden sortiert. Hak ab, was im Korb liegt; Gekauftes rutscht nach unten, und **Gekauftes entfernen** räumt es weg. Oben im Feld fügst du selbst etwas hinzu, mit oder ohne Menge: „Milch“, „2 l Milch“, „500 g Hackfleisch“. Alles, was du abhakst, hüpft in einen Korb, der zeigt, wie weit du bist. Beim letzten Haken holt ihn der Hemmia-Geist ab.
 
 Die Rezepte auf der Liste stehen oben. Ändere die Portionen mit **−** und **+**, und die Mengen ziehen mit; **×** nimmt ein Rezept samt Zutaten herunter.
 

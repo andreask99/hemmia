@@ -23,7 +23,7 @@ Sous la réponse, Hemmia indique combien d’articles il a ajoutés et quels pro
 
 ## La liste
 
-Ouvre **Liste de courses** dans le menu. Les articles sont triés par rayon. Coche un article quand il est dans ton panier ; les achats descendent, et **Retirer les achats** les enlève. Ajoute toi-même ce que tu veux dans le champ en haut, avec ou sans quantité : « lait », « 2 l de lait », « 500 g de viande hachée ».
+Ouvre **Liste de courses** dans le menu. Les articles sont triés par rayon. Coche un article quand il est dans ton panier ; les achats descendent, et **Retirer les achats** les enlève. Ajoute toi-même ce que tu veux dans le champ en haut, avec ou sans quantité : « lait », « 2 l de lait », « 500 g de viande hachée ». Chaque article coché saute dans un panier qui montre où tu en es, et au dernier, le fantôme Hemmia vient le chercher.
 
 Les recettes de la liste sont en haut. Change le nombre de portions avec **−** et **+** et les quantités suivent ; **×** retire une recette avec ses ingrédients.
 

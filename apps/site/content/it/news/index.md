@@ -8,6 +8,7 @@ order: 300
 
 # Novità
 
+- **31 dicembre 2026:** [Hemmia 0.5.8: un cestino e un fantasma per la lista della spesa](/it/news/hemmia-0-5-8/)
 - **31 dicembre 2026:** [Hemmia 0.5.7: nuove idee nella schermata iniziale](/it/news/hemmia-0-5-7/)
 - **28 dicembre 2026:** [Hemmia 0.5.6: prime risposte più rapide e più sicurezza](/it/news/hemmia-0-5-6/)
 - **24 dicembre 2026:** [Hemmia 0.5.5: più fluida, con lo scorrimento e un nuovo codice di recupero](/it/news/hemmia-0-5-5/)

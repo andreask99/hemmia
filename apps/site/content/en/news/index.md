@@ -8,6 +8,7 @@ order: 300
 
 # News
 
+- **31 December 2026:** [Hemmia 0.5.8: a basket and a ghost for your shopping list](/news/hemmia-0-5-8/)
 - **31 December 2026:** [Hemmia 0.5.7: new ideas on the start screen](/news/hemmia-0-5-7/)
 - **28 December 2026:** [Hemmia 0.5.6: faster first answers and security fixes](/news/hemmia-0-5-6/)
 - **24 December 2026:** [Hemmia 0.5.5: smoother, with swiping and a new recovery code](/news/hemmia-0-5-5/)

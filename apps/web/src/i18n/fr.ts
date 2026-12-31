@@ -929,6 +929,8 @@ export const fr: Messages = {
   'shopping.family': 'Famille',
   'shopping.mine': 'Perso',
   'shopping.onlyYou': 'Vous seul voyez cette liste.',
+  'shopping.basketCount': '{done} sur {n}',
+  'shopping.basketFull': 'Tout est dans le panier !',
   'shopping.finishedTitle': 'Tout est coché',
   'shopping.finishedText': 'La liste est maintenant dans « Listes précédentes ».',
   'shopping.pastLists': 'Listes précédentes',

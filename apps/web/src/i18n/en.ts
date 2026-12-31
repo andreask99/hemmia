@@ -909,6 +909,8 @@ export const en = {
   'shopping.family': 'Family',
   'shopping.mine': 'Mine',
   'shopping.onlyYou': 'Only you can see this list.',
+  'shopping.basketCount': '{done} of {n}',
+  'shopping.basketFull': 'All in the basket!',
   'shopping.finishedTitle': 'All ticked off',
   'shopping.finishedText': 'The list is now under Past lists.',
   'shopping.pastLists': 'Past lists',

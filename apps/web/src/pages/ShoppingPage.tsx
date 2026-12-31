@@ -11,12 +11,14 @@ import {
 } from '@hemmia/shared';
 import { ApiError } from '../api/client.ts';
 import { useMe } from '../auth/hooks.ts';
+import { clearBasket, dropInBasket, finishBasket } from '../components/basket.ts';
 import { PageHeader } from '../components/layout.tsx';
 import { ShoppingPastLists } from '../components/ShoppingPastLists.tsx';
 import { type MessageKey, useI18n } from '../i18n/index.tsx';
 import { formatBuy, formatNeed } from '../shopping/format.ts';
 import { dismissShare, lastList, rememberList, shareDismissed } from '../shopping/lastList.ts';
 import {
+  type OnFinished,
   useAddShoppingItem,
   useClearShopping,
   useMoveShopping,
@@ -95,6 +97,31 @@ function useJustAdded(data: ShoppingListResponse | undefined, me: string | undef
   return fresh;
 }
 
+/** How long ticked rows stay where they are; they move to "Bought" together after the last tick. */
+const TICKED_STAYS_MS = 700;
+
+/** Keys of the rows the user just ticked. */
+function useJustTicked() {
+  const [keys, setKeys] = useState<ReadonlySet<string>>(new Set());
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const clear = () => {
+    clearTimeout(timer.current);
+    setKeys(new Set());
+  };
+  useEffect(
+    () => () => {
+      clearTimeout(timer.current);
+    },
+    [],
+  );
+  const tick = (key: string) => {
+    setKeys((k) => new Set([...k, key]));
+    clearTimeout(timer.current);
+    timer.current = setTimeout(clear, TICKED_STAYS_MS);
+  };
+  return { keys, tick, clear };
+}
+
 /**
  * The shopping lists, family and own: recipes, items by aisle, at home, bought (P12). Ticking
  * off the last item archives the list (P12.8): a card offers Undo, past lists are below.
@@ -118,7 +145,9 @@ export function ShoppingPage() {
   /** The past list the user's last tick made, for its Undo. */
   const [finished, setFinished] = useState<{ list: ShoppingListName; id: string } | null>(null);
   const restore = useRestoreShopping(list);
-  const onFinished = (id: string) => {
+  const justTicked = useJustTicked();
+  const onFinished: OnFinished = (id, ticked) => {
+    if (ticked) finishBasket(t('shopping.basketFull'));
     setFinished({ list, id });
     setOpen(null);
     setConfirmClear(false);
@@ -129,6 +158,8 @@ export function ShoppingPage() {
     setOpen(null);
     setConfirmClear(false);
     setFinished(null);
+    justTicked.clear();
+    clearBasket();
     add.reset();
     rememberList(next);
   };
@@ -183,7 +214,20 @@ export function ShoppingPage() {
 
   const toBuy = data.items.filter((i) => i.status === 'open');
   const atHome = data.items.filter((i) => i.status === 'home');
-  const bought = data.items.filter((i) => i.status === 'bought');
+  const allBought = data.items.filter((i) => i.status === 'bought');
+  const staying = (i: ShoppingItem) => i.status === 'bought' && justTicked.keys.has(i.key);
+  const bought = allBought.filter((i) => !staying(i));
+  const onTick = (item: ShoppingItem, box: Element) => {
+    justTicked.tick(item.key);
+    dropInBasket({
+      from: box,
+      aisles: [...allBought.map((i) => i.aisle), item.aisle],
+      count: t('shopping.basketCount', {
+        done: allBought.length + 1,
+        n: allBought.length + toBuy.length,
+      }),
+    });
+  };
   const onAdd = (e: SubmitEvent) => {
     e.preventDefault();
     const value = text.trim();
@@ -206,6 +250,8 @@ export function ShoppingPage() {
       onToggleOpen={() => {
         setOpen((o) => (o === item.key ? null : item.key));
       }}
+      justTicked={staying(item)}
+      onTick={onTick}
       onFinished={onFinished}
     />
   );
@@ -336,6 +382,7 @@ export function ShoppingPage() {
                 type="button"
                 disabled={restore.isPending}
                 onClick={() => {
+                  clearBasket();
                   restore.mutate(
                     { id: finished.id, as: 'undo' },
                     {
@@ -371,7 +418,9 @@ export function ShoppingPage() {
           )}
 
           {AISLES.map((aisle) => {
-            const here = toBuy.filter((i) => i.aisle === aisle);
+            const here = data.items.filter(
+              (i) => i.aisle === aisle && (i.status === 'open' || staying(i)),
+            );
             if (here.length === 0) return null;
             return (
               <section key={aisle} aria-labelledby={`aisle-${aisle}`}>
@@ -568,6 +617,8 @@ function ItemRow({
   country,
   open,
   onToggleOpen,
+  justTicked,
+  onTick,
   onFinished,
 }: {
   item: ShoppingItem;
@@ -577,8 +628,12 @@ function ItemRow({
   country: Country;
   open: boolean;
   onToggleOpen: () => void;
+  /** Ticked a moment ago and still in its aisle. */
+  justTicked: boolean;
+  /** The user ticks the item off with this checkbox. */
+  onTick: (item: ShoppingItem, box: Element) => void;
   /** The change finished the list: it was archived as this past list. */
-  onFinished: (id: string) => void;
+  onFinished: OnFinished;
 }) {
   const { t, language } = useI18n();
   const update = useUpdateShoppingItem(list, onFinished);
@@ -626,12 +681,14 @@ function ItemRow({
             role="checkbox"
             aria-checked={done}
             aria-label={t('shopping.markBought', { name: item.name })}
-            onClick={() => {
+            onClick={(e) => {
+              if (done) clearBasket();
+              else onTick(item, e.currentTarget);
               update.mutate({ key: item.key, status: done ? 'open' : 'bought' });
             }}
             className={`flex size-6 shrink-0 items-center justify-center rounded-md border-2 ${
               done ? 'border-forest bg-forest text-on-forest' : 'border-muted'
-            }`}
+            } ${justTicked ? 'kc-check-pop' : ''}`}
           >
             {done && <CheckIcon size={15} />}
           </button>
@@ -643,8 +700,10 @@ function ItemRow({
           className="flex min-w-0 flex-1 items-center justify-between gap-3 text-left"
         >
           <span className="min-w-0">
-            <span className={`block truncate font-medium ${done ? 'text-muted line-through' : ''}`}>
-              {item.name}
+            <span
+              className={`block truncate font-medium ${done ? 'text-muted' : ''} ${done && !justTicked ? 'line-through' : ''}`}
+            >
+              {justTicked ? <span className="kc-strike">{item.name}</span> : item.name}
             </span>
             {meta.length > 0 && (
               <span className="block truncate text-xs text-muted">{meta.join(' · ')}</span>

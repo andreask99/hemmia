@@ -923,6 +923,8 @@ export const it: Messages = {
   'shopping.family': 'Famiglia',
   'shopping.mine': 'Mia',
   'shopping.onlyYou': 'Questa lista la vedi solo tu.',
+  'shopping.basketCount': '{done} di {n}',
+  'shopping.basketFull': 'Spesa completata!',
   'shopping.finishedTitle': 'Tutto spuntato',
   'shopping.finishedText': 'La lista ora è in «Liste precedenti».',
   'shopping.pastLists': 'Liste precedenti',

@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { clearBasket } from '../components/basket.ts';
 import { json, ME, renderRoute, stubFetch } from '../test-utils.tsx';
 
 const item = (key: string, name: string, extra: object = {}) => ({
@@ -116,6 +117,7 @@ beforeEach(() => {
   localStorage.clear();
 });
 afterEach(() => {
+  clearBasket();
   vi.unstubAllGlobals();
 });
 
@@ -250,6 +252,57 @@ describe('ShoppingPage', () => {
     await waitFor(() => {
       expect(screen.queryByRole('status')).toBeNull();
     });
+  });
+
+  it('puts a ticked item in the basket, and brings no ghost while items are left', async () => {
+    setup();
+    renderRoute('/shopping');
+    fireEvent.click(await screen.findByRole('checkbox', { name: 'Hähnchenbrust bought' }));
+    // Eggs are bought already; the item at home doesn't count.
+    expect(document.querySelector('.kc-basket-count')?.textContent).toBe('2 of 5');
+    expect(document.querySelectorAll('.kc-hop')).toHaveLength(1);
+    // Someone who can't see the basket hears about the tick from the checkbox only.
+    expect(document.querySelector('.kc-celebration')?.getAttribute('aria-hidden')).toBe('true');
+    await new Promise((r) => setTimeout(r, 300));
+    expect(document.querySelectorAll('.kc-celebration')).toHaveLength(1);
+    // Unticking takes the basket away.
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Eier bought' }));
+    expect(document.querySelector('.kc-celebration')).toBeNull();
+  });
+
+  it('sends the ghost when a tick finished the list, not when a removal did', async () => {
+    setup({ archived: 'p2' });
+    renderRoute('/shopping');
+    fireEvent.click(await screen.findByRole('button', { name: /Hähnchenbrust/, expanded: false }));
+    fireEvent.click(screen.getByRole('button', { name: 'Remove' }));
+    await screen.findByText('All ticked off');
+    expect(document.querySelector('.kc-celebration')).toBeNull();
+
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Schlagsahne bought' }));
+    await waitFor(
+      () => {
+        expect(document.querySelector('.kc-ghost')).not.toBeNull();
+      },
+      { timeout: 3000 },
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
+    expect(document.querySelector('.kc-celebration')).toBeNull();
+  });
+
+  it('with reduced motion nothing flies and the ghost just appears', async () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query.includes('reduce'),
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    }));
+    setup({ archived: 'p2' });
+    renderRoute('/shopping');
+    fireEvent.click(await screen.findByRole('checkbox', { name: 'Hähnchenbrust bought' }));
+    expect(document.querySelector('.kc-hop')).toBeNull();
+    await waitFor(() => {
+      expect(document.querySelector('.kc-ghost.kc-still.kc-thumbs-up')).not.toBeNull();
+    });
+    expect(document.querySelector('.kc-ghost-cheer')?.textContent).toBe('All in the basket!');
   });
 
   it('shows past lists, shops for one again and deletes one', async () => {

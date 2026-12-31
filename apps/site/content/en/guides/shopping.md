@@ -23,7 +23,7 @@ Under the answer Hemmia shows how many items it added and any products it swappe
 
 ## The list
 
-Open **Shopping list** in the menu. Items are sorted by shop aisle. Tick an item when it's in your basket; bought items move down, and **Clear bought** removes them. Add anything yourself in the field at the top, with or without an amount: "milk", "2 l milk", "500 g minced beef".
+Open **Shopping list** in the menu. Items are sorted by shop aisle. Tick an item when it's in your basket; bought items move down, and **Clear bought** removes them. Add anything yourself in the field at the top, with or without an amount: "milk", "2 l milk", "500 g minced beef". Each item you tick hops into a basket that shows how far you are, and when you tick off the last one, the Hemmia ghost comes to collect it.
 
 The recipes on the list are shown at the top. Change the number of servings with **−** and **+** and the amounts follow; **×** takes a recipe off with its ingredients.
 

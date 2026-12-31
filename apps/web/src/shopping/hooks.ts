@@ -38,7 +38,7 @@ function useListChange<V, R = unknown>(
   list: ShoppingListName,
   call: (v: V) => Promise<R>,
   apply?: (data: ShoppingListResponse, v: V) => ShoppingListResponse,
-  onSuccess?: (r: R) => void,
+  onSuccess?: (r: R, v: V) => void,
 ) {
   const queryClient = useQueryClient();
   const key = keyOf(list);
@@ -70,14 +70,10 @@ export function useAddShoppingItem(list: ShoppingListName) {
   );
 }
 
-/** Calls `onFinished` with the past list's id when a change finished (archived) the list. */
-const finishedBy =
-  (onFinished?: (id: string) => void) =>
-  (r: ShoppingChangeResponse): void => {
-    if (r.archived && onFinished) onFinished(r.archived);
-  };
+/** Told the past list's id when a change finished (archived) the list, and whether by a tick. */
+export type OnFinished = (id: string, ticked: boolean) => void;
 
-export function useUpdateShoppingItem(list: ShoppingListName, onFinished?: (id: string) => void) {
+export function useUpdateShoppingItem(list: ShoppingListName, onFinished?: OnFinished) {
   return useListChange(
     list,
     ({ key, ...body }: UpdateShoppingItemRequest & { key: string }) =>
@@ -96,16 +92,20 @@ export function useUpdateShoppingItem(list: ShoppingListName, onFinished?: (id: 
             },
       ),
     }),
-    finishedBy(onFinished),
+    (r, v) => {
+      if (r.archived) onFinished?.(r.archived, v.status === 'bought');
+    },
   );
 }
 
-export function useRemoveShoppingItem(list: ShoppingListName, onFinished?: (id: string) => void) {
+export function useRemoveShoppingItem(list: ShoppingListName, onFinished?: OnFinished) {
   return useListChange(
     list,
     (key: string) => api(itemPath(list, key), { method: 'DELETE', schema: ShoppingChangeResponse }),
     (data, key) => ({ ...data, items: data.items.filter((i) => i.key !== key) }),
-    finishedBy(onFinished),
+    (r) => {
+      if (r.archived) onFinished?.(r.archived, false);
+    },
   );
 }
 
